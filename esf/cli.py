@@ -1,0 +1,115 @@
+"""Command line entry point: `esf <step>` or `esf etl-macro` for the whole Phase 1 run."""
+
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+
+import polars as pl
+
+from esf.config import paths
+
+log = logging.getLogger("esf")
+
+
+def _write(df: pl.DataFrame, table: str) -> None:
+    dest = paths().parquet / table / "data.parquet"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    df.write_parquet(dest)
+    log.info("%s -> %s (%d rows)", table, dest, df.height)
+
+
+def step_faostat(args) -> None:
+    from esf.etl import faostat
+    faostat.run(refresh=args.refresh)
+
+
+def step_dims(args) -> None:
+    from esf.dims import geography, product_crosswalk
+    from esf.etl import faostat, references
+
+    m49 = references.fetch_m49(refresh=args.refresh)
+    reporters = references.fetch_comtrade_reporters(refresh=args.refresh)
+    fao_areas = faostat.area_codes()
+    geo = geography.build(m49, reporters, fao_areas)
+    problems = geography.validate(geo)
+    for p in problems:
+        log.warning("dim_geography: %s", p)
+    _write(geo, "dim_geography")
+
+    products = product_crosswalk.load_products()
+    templates = product_crosswalk.load_templates(products)
+    hs_ref = references.fetch_comtrade_hs(refresh=args.refresh)
+    fao_items_path = paths().parquet / "fao_items"
+    fao_items = (pl.read_parquet(fao_items_path / "**" / "*.parquet", hive_partitioning=True)
+                 if fao_items_path.exists() else None)
+    for w in product_crosswalk.check_against_references(products, hs_ref, fao_items):
+        log.warning("dim_product_crosswalk: %s", w)
+    _write(products, "dim_product_crosswalk")
+    _write(templates, "conversion_templates")
+
+
+def step_comtrade(args) -> None:
+    from esf.dims import product_crosswalk
+    from esf.etl import comtrade
+
+    geo = pl.read_parquet(paths().parquet / "dim_geography" / "data.parquet")
+    products = pl.read_parquet(paths().parquet / "dim_product_crosswalk" / "data.parquet")
+    partners = geo.filter("is_africa_in_scope")["comtrade_code"].drop_nulls().to_list()
+    comtrade.run(product_crosswalk.all_hs6(products), partners, refresh=args.refresh)
+
+
+def step_wdi(args) -> None:
+    from esf.etl import wdi
+    wdi.run(refresh=args.refresh)
+
+
+def step_wto(args) -> None:
+    from esf.dims import product_crosswalk
+    from esf.etl import wto
+    products = pl.read_parquet(paths().parquet / "dim_product_crosswalk" / "data.parquet")
+    wto.run(product_crosswalk.all_hs6(products), refresh=args.refresh)
+
+
+def step_rank(args) -> None:
+    from esf.rankings import paper_boom
+    paper_boom.run()
+
+
+def step_warehouse(args) -> None:
+    from esf import warehouse
+    warehouse.build()
+
+
+STEPS = {
+    "faostat": step_faostat,
+    "dims": step_dims,
+    "comtrade": step_comtrade,
+    "wdi": step_wdi,
+    "wto": step_wto,
+    "rank": step_rank,
+    "warehouse": step_warehouse,
+}
+MACRO_ORDER = ["faostat", "dims", "comtrade", "wdi", "wto", "rank", "warehouse"]
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="esf")
+    parser.add_argument("step", choices=[*STEPS, "etl-macro"])
+    parser.add_argument("--refresh", action="store_true",
+                        help="ignore cached raw downloads and fetch again")
+    parser.add_argument("-v", "--verbose", action="store_true")
+    args = parser.parse_args(argv)
+    logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
+                        format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    steps = MACRO_ORDER if args.step == "etl-macro" else [args.step]
+    for name in steps:
+        log.info("== %s", name)
+        STEPS[name](args)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
