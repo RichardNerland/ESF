@@ -49,3 +49,14 @@ paper_boom:
     max_current_target_export_share: 0.02 # PRD: < 2% global export share
     min_target_unit_value_usd_per_t: 400  # GUESS: value-density flag (freight distance TODO)
   top_n: 100
+
+atlas:
+  # Harvard Growth Lab Atlas of Economic Complexity GraphQL API (public, no key).
+  # Host atlas.hks.harvard.edu must be on the cloud environment's network allowlist.
+  api_url: https://atlas.hks.harvard.edu/api/graphql
+  product_class: HS92      # HS92 has the longest series (1995+); HS12 / SITC also supported
+  product_level: 6         # UNVERIFIED that the API serves HS92 at 6 digits; use 4 if not
+  year_min: 2015
+  year_max: 2023           # UNVERIFIED latest Atlas year; check against countryYear output
+  country_batch_size: 25   # countries per aliased countryYear request
+  request_pause_s: 0.6     # API limit is 120 requests/minute

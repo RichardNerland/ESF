@@ -33,6 +33,7 @@ Optional keys go in `.env` (see `.env.example`); nothing else needs configuring:
 | `comtrade_hs6` | UN Comtrade v1 | Reported exports to World + mirror imports from the 54 African states, for every HS6 in the crosswalk |
 | `wdi` | World Bank API | GDP per capita, GDP, population, electricity access, LPI, exports |
 | `wto_tariffs` | WTO Timeseries API | Only with `WTO_API_KEY`; indicator codes still unverified |
+| `atlas_products`, `atlas_country_year`, `atlas_country_product_year` | Harvard Growth Lab Atlas of Economic Complexity GraphQL API (public, no key) | Country ECI and GDP per capita for all countries; for the 54 African states, exports, RCA, world market share, distance, COG and normalized PCI per HS92 product. Needs `atlas.hks.harvard.edu` on the network allowlist; the step is skipped with a warning inside `etl-macro` if it can't be reached. View `v_africa_atlas_complexity` joins it to `dim_geography`. |
 | `dim_geography` | UN M49 page + Comtrade reporters + FAOSTAT area codes + `seeds/african_countries.csv` | ISO-3 ↔ M49 ↔ Comtrade code ↔ FAO area code. Comtrade codes differ from M49 for a few countries (USA 842, FRA 251, IND 699). |
 | `dim_product_crosswalk` | `seeds/product_crosswalk.csv` | FAO item ↔ HS6 ↔ niche-split ids, Pydantic-validated and checked against the Comtrade HS and FAOSTAT item lists |
 | `conversion_templates` | `seeds/conversion_templates.csv` | Feedstock → process → target product, with yield and comparator country |
