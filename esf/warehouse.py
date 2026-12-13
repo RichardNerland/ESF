@@ -34,7 +34,8 @@ EXTRA_VIEWS = {
         WHERE g.is_africa_in_scope
     """,
     "v_africa_atlas_complexity": """
-        SELECT g.iso3, g.short_name, a.product_class, a.code, a.hs6, p.name AS product,
+        SELECT g.iso3, g.short_name, a.product_class, a.product_level, a.code, a.hs4, a.hs6,
+               p.name AS product,
                a.year, a.export_value, a.export_rca, a.global_market_share, a.distance,
                a.cog, a.normalized_pci
         FROM atlas_country_product_year a

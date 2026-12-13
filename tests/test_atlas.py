@@ -5,14 +5,14 @@ import polars as pl
 from esf.etl import atlas
 
 COUNTRIES = {"locationCountry": [
-    {"countryId": 404, "iso3Code": "KEN", "nameEn": "Kenya"},
-    {"countryId": 231, "iso3Code": "ETH", "nameEn": "Ethiopia"},
-    {"countryId": 840, "iso3Code": "USA", "nameEn": "United States"},
+    {"countryId": "country-404", "iso3Code": "KEN", "nameEn": "Kenya"},
+    {"countryId": "country-231", "iso3Code": "ETH", "nameEn": "Ethiopia"},
+    {"countryId": "country-840", "iso3Code": "USA", "nameEn": "United States"},
 ]}
 PRODUCTS = {"productHs92": [
-    {"productId": 1, "code": "090111", "nameEn": "Coffee, not roasted", "productLevel": 6,
+    {"productId": "product-HS92-1", "code": "090111", "nameEn": "Coffee, not roasted", "productLevel": 6,
      "naturalResource": False, "greenProduct": False},
-    {"productId": 2, "code": "90121", "nameEn": "Coffee, roasted", "productLevel": 6,
+    {"productId": "product-HS92-2", "code": "90121", "nameEn": "Coffee, roasted", "productLevel": 6,
      "naturalResource": False, "greenProduct": None},
 ]}
 
@@ -23,7 +23,7 @@ def _cy(cid, year):
 
 
 def _cpy(pid, year, value):
-    return {"productId": pid, "year": year, "exportValue": value, "exportRca": 3.2,
+    return {"productId": f"product-HS92-{pid}", "year": year, "exportValue": value, "exportRca": 3.2,
             "globalMarketShare": 0.01, "distance": 0.8, "cog": 0.1, "normalizedPci": 0.4}
 
 
@@ -60,7 +60,7 @@ def test_parse_products_zero_pads_hs6():
 
 def test_run_writes_tables_for_african_scope_only(monkeypatch):
     monkeypatch.setattr(atlas, "settings", lambda: {"atlas": {
-        "api_url": "x", "product_class": "HS92", "product_level": 6, "year_min": 2022,
+        "api_url": "x", "product_class": "HS92", "product_levels": [6], "year_min": 2022,
         "year_max": 2022, "country_batch_size": 2}})
     calls = []
     out = atlas.run(["KEN", "ETH", "SDN"], fetch=fake_fetch_factory(calls))
@@ -83,3 +83,30 @@ def test_graphql_errors_raise(monkeypatch, tmp_path):
         assert "bad" in str(exc)
     else:
         raise AssertionError("expected AtlasError")
+
+
+def test_warehouse_view_joins_atlas_to_geography():
+    import duckdb
+
+    from esf import warehouse
+    from esf.config import paths
+
+    def write(df, table):
+        dest = paths().parquet / table / "data.parquet"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        df.write_parquet(dest)
+
+    write(pl.DataFrame({"iso3": ["KEN", "USA"], "short_name": ["Kenya", "USA"],
+                        "is_africa_in_scope": [True, False]}), "dim_geography")
+    write(pl.DataFrame({"product_id": [1], "name": ["Coffee"]}), "atlas_products")
+    write(pl.DataFrame({
+        "iso3": ["KEN", "USA"], "product_id": [1, 1], "product_class": ["HS12"] * 2,
+        "product_level": [4, 4], "code": ["0901"] * 2, "hs4": ["0901"] * 2, "hs6": [None, None],
+        "year": [2023, 2023], "export_value": [1.0, 2.0], "export_rca": [3.0, 0.1],
+        "global_market_share": [0.1, 0.2], "distance": [0.5, 0.6], "cog": [0.0, 0.0],
+        "normalized_pci": [-1.0, -1.0]}, schema_overrides={"hs6": pl.Utf8}),
+        "atlas_country_product_year")
+    db = warehouse.build()
+    rows = duckdb.connect(str(db)).execute(
+        "select iso3, product, export_rca from v_africa_atlas_complexity").fetchall()
+    assert rows == [("KEN", "Coffee", 3.0)]

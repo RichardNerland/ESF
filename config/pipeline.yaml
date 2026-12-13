@@ -54,9 +54,12 @@ atlas:
   # Harvard Growth Lab Atlas of Economic Complexity GraphQL API (public, no key).
   # Host atlas.hks.harvard.edu must be on the cloud environment's network allowlist.
   api_url: https://atlas.hks.harvard.edu/api/graphql
-  product_class: HS92      # HS92 has the longest series (1995+); HS12 / SITC also supported
-  product_level: 6         # UNVERIFIED that the API serves HS92 at 6 digits; use 4 if not
+  # HS12 (2012+) matches the modern HS6 codes in seeds/product_crosswalk.csv; HS92 (1995+)
+  # has the longer series but lacks e.g. cashew 080131/080132. SITC also supported.
+  product_class: HS12
+  # 4 = RCA, distance, COG, PCI (only published at 4 digits); 6 = exports joinable on hs6.
+  product_levels: [4, 6]
   year_min: 2015
-  year_max: 2023           # UNVERIFIED latest Atlas year; check against countryYear output
+  year_max: 2024           # latest year per the API's dataAvailability query (checked 2026-12)
   country_batch_size: 25   # countries per aliased countryYear request
   request_pause_s: 0.6     # API limit is 120 requests/minute
