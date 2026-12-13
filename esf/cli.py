@@ -72,6 +72,17 @@ def step_wto(args) -> None:
     wto.run(product_crosswalk.all_hs6(products), refresh=args.refresh)
 
 
+def step_atlas(args) -> None:
+    from esf.etl import atlas
+    geo = pl.read_parquet(paths().parquet / "dim_geography" / "data.parquet")
+    try:
+        atlas.run(geo.filter("is_africa_in_scope")["iso3"].to_list(), refresh=args.refresh)
+    except Exception as exc:  # network/API drift should not sink the rest of the macro run
+        if args.step == "atlas":
+            raise
+        log.warning("atlas step skipped: %s", exc)
+
+
 def step_rank(args) -> None:
     from esf.rankings import paper_boom
     paper_boom.run()
@@ -88,10 +99,13 @@ STEPS = {
     "comtrade": step_comtrade,
     "wdi": step_wdi,
     "wto": step_wto,
+    "atlas": step_atlas,
     "rank": step_rank,
     "warehouse": step_warehouse,
 }
-MACRO_ORDER = ["faostat", "dims", "comtrade", "wdi", "wto", "rank", "warehouse"]
+MACRO_ORDER = [
+    "faostat", "dims", "comtrade", "wdi", "wto", "atlas", "rank", "warehouse",
+]
 
 
 def main(argv: list[str] | None = None) -> int:

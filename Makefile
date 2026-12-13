@@ -1,4 +1,4 @@
-.PHONY: setup etl-macro faostat dims comtrade wdi wto rank warehouse refresh test lint clean
+.PHONY: setup etl-macro faostat dims comtrade wdi wto atlas rank warehouse refresh test lint clean
 
 UV ?= uv
 ESF = $(UV) run esf
@@ -11,7 +11,7 @@ setup:
 etl-macro: setup
 	$(ESF) etl-macro
 
-faostat dims comtrade wdi wto rank warehouse: setup
+faostat dims comtrade wdi wto atlas rank warehouse: setup
 	$(ESF) $@
 
 ## Same as etl-macro but ignores cached downloads (scheduled quarterly refresh).

@@ -126,3 +126,48 @@ def get_json_cached(
     payload = resp.json()
     path.write_text(json.dumps({"_request": {"url": url, "params": params}, "body": payload}))
     return {"_request": {"url": url, "params": params}, "body": payload}, False
+
+
+def post_json_cached(
+    url: str,
+    cache_dir: Path,
+    *,
+    json_body: dict[str, Any],
+    retries: int = 5,
+    backoff_s: float = 2.0,
+    refresh: bool = False,
+    http: httpx.Client | None = None,
+) -> tuple[Any, bool]:
+    """POST a JSON body (e.g. a GraphQL query) with retries; cache like get_json_cached."""
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    path = cache_dir / f"{cache_key(url, json_body)}.json"
+    if path.exists() and not refresh:
+        return json.loads(path.read_text()), True
+    own = http is None
+    http = http or client()
+    try:
+        last: Exception | None = None
+        for attempt in range(retries):
+            try:
+                resp = http.post(url, json=json_body)
+                if resp.status_code == 429 or resp.status_code >= 500:
+                    raise HttpError(f"HTTP {resp.status_code} from {url}")
+                if resp.status_code >= 400:
+                    raise HttpError(f"HTTP {resp.status_code} from {url}: {resp.text[:300]}")
+                break
+            except (httpx.TransportError, HttpError) as exc:
+                if isinstance(exc, HttpError) and "HTTP 4" in str(exc) and "429" not in str(exc):
+                    raise
+                last = exc
+                wait = backoff_s * (2**attempt)
+                log.warning("POST %s failed (%s); retry %d/%d in %.0fs", url, exc, attempt + 1,
+                            retries, wait)
+                time.sleep(wait)
+        else:
+            raise HttpError(f"giving up on {url}: {last}")
+    finally:
+        if own:
+            http.close()
+    out = {"_request": {"url": url, "json": json_body}, "body": resp.json()}
+    path.write_text(json.dumps(out))
+    return out, False

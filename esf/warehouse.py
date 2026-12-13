@@ -17,6 +17,9 @@ TABLES = {
     "comtrade_hs6": "comtrade_hs6/*.parquet",
     "wdi": "wdi/*.parquet",
     "wto_tariffs": "wto_tariffs/*.parquet",
+    "atlas_products": "atlas_products/*.parquet",
+    "atlas_country_year": "atlas_country_year/*.parquet",
+    "atlas_country_product_year": "atlas_country_product_year/*.parquet",
     "dim_geography": "dim_geography/*.parquet",
     "dim_product_crosswalk": "dim_product_crosswalk/*.parquet",
     "conversion_templates": "conversion_templates/*.parquet",
@@ -28,6 +31,16 @@ EXTRA_VIEWS = {
         SELECT g.iso3, g.short_name, f.dataset, f.item_code, f.item, f.element, f.year,
                f.unit, f.value
         FROM fao_production f JOIN dim_geography g USING (fao_area_code)
+        WHERE g.is_africa_in_scope
+    """,
+    "v_africa_atlas_complexity": """
+        SELECT g.iso3, g.short_name, a.product_class, a.product_level, a.code, a.hs4, a.hs6,
+               p.name AS product,
+               a.year, a.export_value, a.export_rca, a.global_market_share, a.distance,
+               a.cog, a.normalized_pci
+        FROM atlas_country_product_year a
+        JOIN dim_geography g USING (iso3)
+        LEFT JOIN atlas_products p USING (product_id)
         WHERE g.is_africa_in_scope
     """,
     "v_paper_boom_top": """
