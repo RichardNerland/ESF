@@ -24,6 +24,9 @@ TABLES = {
     "dim_product_crosswalk": "dim_product_crosswalk/*.parquet",
     "conversion_templates": "conversion_templates/*.parquet",
     "paper_boom_candidates": "paper_boom_candidates/*.parquet",
+    "report_documents": "report_documents/*.parquet",
+    "extracted_benchmarks": "extracted_benchmarks/*.parquet",
+    "benchmark_rejects": "benchmark_rejects/*.parquet",
 }
 
 EXTRA_VIEWS = {

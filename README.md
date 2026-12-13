@@ -96,6 +96,28 @@ reports/                 committed snapshot of the top-100 ranking
 tests/                   offline unit tests (`make test`)
 ```
 
+## Phase 2: report benchmarks (datamint)
+
+The PDF extraction itself runs in [datamint](https://datamint.ing/). This repo holds what goes
+around it:
+
+- **Codebook:** `seeds/benchmark_codebook.yaml` lists the benchmark variables from the PRD,
+  plus capex per tonne, yields, prices, jobs and lending rates. `make codebook` renders it to
+  `data/outputs/datamint_codebook.md` for pasting into datamint.
+- **Document registry:** `seeds/report_documents.csv` records each report's `doc_id`,
+  publisher, URL and local PDF file name.
+- **Loading:** put datamint CSV exports in `data/raw/datamint/`. Team-entered values go in
+  `seeds/manual_benchmarks.csv`, using the same columns. Then run `make etl-reports`.
+- **Validation:** `esf/extraction/schema.py` rejects any value that is missing a document,
+  page number or verbatim quote containing a number. It also rejects values with the wrong
+  unit, values outside the variable's sane range, and unknown documents. Rejected rows go to
+  `benchmark_rejects` with the reason.
+- **Quote check:** when the PDF is in `data/raw/reports/`, each quote is checked against its
+  stated page (`quote_on_stated_page`, `quote_found_on_pages`).
+- **Column names:** datamint's export column names are mapped in `config/pipeline.yaml` →
+  `datamint.columns`. They are placeholders until we see a real export.
+- **Postgres:** the matching tables are in `db/postgres/001_phase2_benchmarks.sql`.
+
 ## API limits
 
 Each data API's rate limits, row caps, quotas and pagination rules are documented in
