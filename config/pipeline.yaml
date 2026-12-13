@@ -1,3 +1,18 @@
+# Per-host API rules enforced by esf.http (pacing between network calls and a daily call
+# budget). Cached responses never count. See .claude/skills/esf-data-apis/ for the evidence.
+api_limits:
+  comtradeapi.un.org:
+    min_interval_s: 1.1    # x-ratelimit-limit: 1 (per second); preview 429s at a faster pace
+    daily_budget: 480      # free key: 500 calls/day; keep a margin for manual checks
+  api.wto.org:
+    min_interval_s: 1.0    # undocumented; be polite
+  api.worldbank.org:
+    min_interval_s: 0.2
+  atlas.hks.harvard.edu:
+    min_interval_s: 0.55   # documented: 120 requests/minute
+  unstats.un.org:
+    min_interval_s: 1.0
+
 # Phase 1 macro ETL + paper-boom baseline. Values marked GUESS are placeholders
 # to be replaced by Phase 2 PDF benchmarks / Phase 4 expert markups.
 
@@ -18,7 +33,7 @@ comtrade:
   # auto = all_hs6_africa when a key is set, else crosswalk.
   scope: auto
   mirror: true             # importer-reported imports from African partners
-  request_pause_s: 1.2     # public preview rate limit is undocumented; be polite
+  max_rows_per_call: 100000  # free key cap; 250000 for premium keys. Full pages get split.
   cmd_batch_size: 2        # HS6 codes per preview call (500-row cap)
 
 wdi:
@@ -35,6 +50,8 @@ wdi:
 wto:
   base_url: https://api.wto.org/timeseries/v1
   first_year: 2015
+  # /data silently stops at `max` rows; the loader checks /data_count first and splits.
+  max_rows_per_call: 1000000
   # Verified against GET /indicators on 2026-12-13.
   mfn_indicators:
     HS_A_0010: mfn_applied_simple_avg       # all importing economies
