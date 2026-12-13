@@ -1,0 +1,51 @@
+# Phase 1 macro ETL + paper-boom baseline. Values marked GUESS are placeholders
+# to be replaced by Phase 2 PDF benchmarks / Phase 4 expert markups.
+
+faostat:
+  bulk_base_url: https://bulks-faostat.fao.org/production
+  datasets:
+    QCL: "Production_Crops_Livestock_E_All_Data_(Normalized).zip"   # crops & livestock
+    FO:  "Forestry_E_All_Data_(Normalized).zip"                      # forestry
+    PP:  "Prices_E_All_Data_(Normalized).zip"                        # producer prices
+  first_year: 2000
+
+comtrade:
+  # Calendar years to pull. Preview allows one period per call.
+  years: [2022, 2023]
+  # crosswalk = every HS6 in seeds/product_crosswalk.csv (works without a key).
+  # all_hs6_africa = every HS6 exported by each African reporter (needs COMTRADE_API_KEY).
+  scope: crosswalk
+  mirror: true             # importer-reported imports from African partners
+  request_pause_s: 1.2     # public preview rate limit is undocumented; be polite
+  cmd_batch_size: 2        # HS6 codes per preview call (500-row cap)
+
+wdi:
+  first_year: 2000
+  indicators:
+    NY.GDP.PCAP.CD: gdp_per_capita_usd
+    NY.GDP.MKTP.CD: gdp_usd
+    SP.POP.TOTL: population
+    EG.ELC.ACCS.ZS: electricity_access_pct
+    LP.LPI.OVRL.XQ: lpi_overall
+    NE.EXP.GNFS.CD: exports_gns_usd
+  # Electricity cost is not in WDI (Doing Business was discontinued). TODO Phase 2.
+
+wto:
+  base_url: https://api.wto.org/timeseries/v1
+  # Indicator codes below are UNVERIFIED (no key available while building). Check
+  # with `GET /indicators` once WTO_API_KEY is set.
+  indicators:
+    HS_A_0010: mfn_applied_simple_avg   # GUESS: MFN applied duty, HS6
+  reporters: [EU, USA, CHN]            # importing markets of interest; AfCFTA TBD
+
+paper_boom:
+  production_window_years: 3       # average the last N FAOSTAT years
+  processing_share: 0.5            # GUESS: share of feedstock that could be processed domestically
+  market_capture_cap: 0.25         # GUESS: potential capped at this share of world exports of target
+  mirror_cif_to_fob: 0.94          # GUESS: mirror (importer CIF) values scaled to FOB
+  wood_density_t_per_m3: 0.65      # GUESS: tropical hardwood average
+  pruning:
+    min_feedstock_tonnes: 10000           # GUESS
+    max_current_target_export_share: 0.02 # PRD: < 2% global export share
+    min_target_unit_value_usd_per_t: 400  # GUESS: value-density flag (freight distance TODO)
+  top_n: 100

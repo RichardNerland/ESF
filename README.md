@@ -1,0 +1,99 @@
+# ESF: Africa export-boom tree search & slippage DB
+
+A deterministic pipeline that searches for high-impact African industrial, non-food and novel
+value-add export booms, `(country × feedstock × upgraded product)`, and, in later phases,
+tracks how far "paper" estimates slip once experts and field fellows check them.
+
+This repo currently implements **Phase 1: macro ETL and the DuckDB core**.
+
+## Quick start
+
+```bash
+make etl-macro          # needs uv (https://docs.astral.sh/uv/) and Python 3.12+
+duckdb data/esf.duckdb "select * from v_paper_boom_top limit 20"
+```
+
+`make etl-macro` downloads, normalizes and ranks with no manual steps. Raw downloads are
+cached under `data/raw/`, so a rerun is offline and reproducible; `make refresh` ignores the
+cache (use it for the quarterly refresh). The top 100 ranked branches are also written to
+`reports/paper_boom_top100.csv`, which is committed so ranking changes show up in diffs.
+
+Optional keys go in `.env` (see `.env.example`); nothing else needs configuring:
+
+| Variable | Effect when set | Without it |
+| --- | --- | --- |
+| `COMTRADE_API_KEY` | Comtrade data API: large pages, multi-year calls | Public preview endpoint (500 rows and one year per call). Covers the crosswalk scope, just slower. |
+| `WTO_API_KEY` | WTO tariff pull | WTO step is skipped with a warning |
+
+## What Phase 1 builds
+
+| Table (Parquet + DuckDB view) | Source | Notes |
+| --- | --- | --- |
+| `fao_production` | FAOSTAT bulk: QCL crops/livestock, FO forestry, PP producer prices | All countries (world totals needed), years ≥ 2000 |
+| `comtrade_hs6` | UN Comtrade v1 | Reported exports to World + mirror imports from the 54 African states, for every HS6 in the crosswalk |
+| `wdi` | World Bank API | GDP per capita, GDP, population, electricity access, LPI, exports |
+| `wto_tariffs` | WTO Timeseries API | Only with `WTO_API_KEY`; indicator codes still unverified |
+| `dim_geography` | UN M49 page + Comtrade reporters + FAOSTAT area codes + `seeds/african_countries.csv` | ISO-3 ↔ M49 ↔ Comtrade code ↔ FAO area code. Comtrade codes differ from M49 for a few countries (USA 842, FRA 251, IND 699). |
+| `dim_product_crosswalk` | `seeds/product_crosswalk.csv` | FAO item ↔ HS6 ↔ niche-split ids, Pydantic-validated and checked against the Comtrade HS and FAOSTAT item lists |
+| `conversion_templates` | `seeds/conversion_templates.csv` | Feedstock → process → target product, with yield and comparator country |
+| `paper_boom_candidates` | computed | One row per African country × template, with prune reasons, a stable `node_id` and the interim score |
+
+### Interim paper-boom score
+
+Phase 3 will swap this for the Fellows Ventures BOTEC math. Until then
+(`esf/rankings/paper_boom.py`):
+
+```
+potential_usd    = feedstock_t × processing_share × yield × world unit value ($/t)
+capped_usd       = min(potential_usd, market_capture_cap × world exports of target HS6)
+headroom_usd     = max(0, capped_usd − current exports of target HS6)
+paper_boom_score = headroom_usd / GDP per capita
+```
+
+The score is "how many average local annual incomes the untapped export headroom is worth".
+
+Pruning (config in `config/pipeline.yaml`): feedstock below a minimum tonnage, current share of
+world exports of the target product of 2% or more (as in the PRD), target unit value below a
+value-density floor, or missing GDP / market data. Pruned rows are kept, with their reasons.
+
+Current exports use the country's own Comtrade report when one exists. Otherwise they use the
+mirror: what other countries report importing from it, scaled from CIF to FOB.
+
+### Assumptions that are guesses
+
+Each one is marked `GUESS` in `config/pipeline.yaml`, or `guess` in the seed CSVs:
+`processing_share` 0.5, `market_capture_cap` 0.25, CIF→FOB 0.94, wood density 0.65 t/m³,
+pruning thresholds, every template yield, and several HS mappings for lumpy buckets (shea
+butter in 1515.90, CNSL, rubberwood sawn timber, freeze-dried lychee). Phase 2 benchmarks and
+Phase 4 markups are meant to replace them.
+
+### Known gaps
+
+- Electricity cost is not in WDI; the inland distance to port for the value-density rule isn't sourced yet.
+- `comtrade.scope: all_hs6_africa` (every HS6 each African country exports) needs a Comtrade key.
+- The rubberwood templates use natural-rubber output as a proxy for replanting volumes.
+- FAOSTAT does not split lychee out of "other tropical fruits"; the cocoa-log carbon-burial
+  branch has no HS market and is kept as `needs_manual_market`.
+
+## Layout
+
+```
+config/pipeline.yaml     years, endpoints, scoring and pruning parameters
+seeds/                   analyst-editable CSVs: African countries, product crosswalk, templates
+esf/etl/                 faostat, comtrade, wdi, wto, references (M49, Comtrade code lists)
+esf/dims/                dim_geography, dim_product_crosswalk (+ Pydantic validation)
+esf/rankings/            Phase 1 paper-boom baseline
+esf/warehouse.py         builds data/esf.duckdb views over Parquet
+esf/engine/              Phase 3: tree search + BOTEC calculator (stub)
+esf/extraction/          Phase 2: PDF benchmark extraction with citations (stub)
+esf/api/                 Phase 4: FastAPI HITL markups + UI (stub)
+db/postgres/             Phase 2-4 operational store migrations (stub)
+reports/                 committed snapshot of the top-100 ranking
+tests/                   offline unit tests (`make test`)
+```
+
+## Individual steps
+
+`uv run esf <step>`, where step is one of `faostat`, `dims`, `comtrade`, `wdi`, `wto`, `rank` or
+`warehouse`. The order matters on a fresh checkout: `faostat` → `dims` → the rest. `etl-macro`
+runs them in order.

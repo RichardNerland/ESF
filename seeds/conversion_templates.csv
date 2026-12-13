@@ -1,0 +1,25 @@
+template_id,feedstock_product_id,conversion_process,target_product_id,category,yield_t_per_t_feedstock,comparator_iso3,assumption_status,notes
+T001,FAO:217,Cashew shelling (RCN to kernels),HS:080132,agro_processing,0.22,VNM,guess,Kernel outturn ~20-24% of RCN weight
+T002,FAO:217,CNSL extraction from cashew shells,NICHE:CNSL,industrial,0.10,IND,guess,CNSL ~ 15-25% of shell; shell ~ 70% of RCN; using a conservative 0.10 of RCN
+T003,FAO:661,Cocoa grinding to liquor,HS:180310,agro_processing,0.80,MYS,guess,Shell + moisture loss ~20%
+T004,FAO:661,Cocoa pressing to butter,HS:180400,agro_processing,0.40,IDN,guess,Joint product with powder; branches T004/T005 are alternatives to T003
+T005,FAO:661,Cocoa pressing to powder,HS:180500,agro_processing,0.40,IDN,guess,Joint product with butter
+T006,FAO:661,Cocoa-log TSB biomass carbon burial,NICHE:COCOA_TSB_CARBON,novel,,,needs_manual_market,No HS market data; kept in tree for analyst sizing
+T007,FAO:656,Coffee roasting,HS:090121,agro_processing,0.82,VNM,guess,~18% roast loss
+T008,FAO:656,Soluble/instant coffee,HS:210111,industrial,0.40,BRA,guess,~2.5 kg green per kg soluble
+T009,FAO:125,Cassava starch milling,HS:110814,industrial,0.22,THA,guess,Starch extraction ~20-25% of fresh root
+T010,FAO:289,Sesame oil pressing,HS:151550,agro_processing,0.45,IND,guess,Oil content ~45-50%
+T011,FAO:263,Shea butter extraction,NICHE:SHEA_BUTTER,non_food,0.35,,guess,Kernel-to-butter ~30-45%; cosmetics demand
+T012,FAO:249,Coconut-shell activated carbon,HS:380210,industrial,0.02,LKA,guess,Shell ~15% of nut; charcoal ~30% of shell; AC ~45% of charcoal
+T013,FAO:249,Desiccated coconut,HS:080111,agro_processing,0.15,PHL,guess,
+T014,FAO:836,Kiln-dried rubberwood sawn timber,HS:440799,industrial,0.50,MYS,guess,Big guess: replanting ~1/25 of area per yr; ~1.2 m3 sawn per ha-yr; ~1.5 t rubber per ha-yr; 0.65 t/m3
+T015,FAO:836,Rubberwood furniture,HS:940360,industrial,0.20,MYS,guess,Furniture yield from same rubberwood supply
+T016,FAO:767,Cotton spinning to yarn,HS:520511,industrial,0.88,UZB,guess,Spinning waste ~12%
+T017,FAO:789,Sisal twine,HS:560721,non_food,0.95,BRA,guess,
+T018,FAO:257,Palm oil oleochemicals (fatty acids),HS:382319,industrial,0.90,MYS,guess,Splitting/distillation yield
+T019,FAO:667,Tea packaging (made tea in retail packs),HS:090230,agro_processing,0.22,LKA,guess,Green leaf to made tea ~22%; packaging adds no mass
+T020,FAO:919,Hide tanning to finished leather,HS:410712,industrial,0.25,ETH,guess,Wet-salted hide to finished leather by weight
+T021,FO:1604,Tropical sawmilling,HS:440799,industrial,0.45,GAB,guess,Log-to-lumber recovery ~40-50% (by volume; density applied in scoring)
+T022,FO:1604,Tropical plywood,HS:441231,industrial,0.40,GAB,guess,
+T023,FO:1604,Wooden furniture,HS:940360,industrial,0.15,VNM,guess,
+T024,FAO:603,Freeze-dried lychee,NICHE:FD_LYCHEE,novel,0.15,THA,guess,FD fruit ~ 12-18% of fresh weight; FAO item lumps all tropical fruit n.e.c.

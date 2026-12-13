@@ -1,0 +1,41 @@
+product_id,product_kind,name,fao_dataset,fao_item_code,hs6,parent_product_id,unit_basis,mapping_confidence,unit_value_override_usd_per_t,notes
+FAO:217,fao_item,Cashew nuts in shell,QCL,217,080131,,t,verified,,FAO item 217 <-> HS 0801.31 (in shell)
+FAO:661,fao_item,Cocoa beans,QCL,661,180100,,t,verified,,
+FAO:656,fao_item,Coffee green,QCL,656,090111,,t,verified,,
+FAO:125,fao_item,Cassava fresh,QCL,125,071410,,t,verified,,
+FAO:289,fao_item,Sesame seed,QCL,289,120740,,t,verified,,
+FAO:263,fao_item,Shea nuts (karite),QCL,263,120799,,t,guess,,HS 1207.99 is a lumpy 'other oil seeds' bucket; shea is a fraction of it
+FAO:249,fao_item,Coconuts in shell,QCL,249,080119,,t,verified,,
+FAO:836,fao_item,Natural rubber (proxy for rubber-tree stock),QCL,836,400122,,t,verified,,Used as a proxy for replanted rubberwood supply (see template notes)
+FAO:767,fao_item,Cotton lint ginned,QCL,767,520100,,t,verified,,
+FAO:789,fao_item,Sisal raw,QCL,789,530521,,t,guess,,HS2017+ moved sisal; check 5305.00 vs 5305.21 by year
+FAO:257,fao_item,Palm oil (crude),QCL,257,151110,,t,verified,,
+FAO:667,fao_item,Tea leaves (green leaf),QCL,667,090240,,t,guess,,FAO tea leaves are fresh leaf; HS 0902.40 is made black tea in bulk
+FAO:919,fao_item,Raw hides and skins of cattle,QCL,919,410150,,t,guess,,HS 4101.50 whole hides >16kg; 4101.20/90 also relevant
+FAO:603,fao_item,Other tropical fruits n.e.c. (incl. lychee),QCL,603,081090,,t,guess,,Lychee is lumped here; FAO does not split it
+FO:1604,fao_forestry_item,Sawlogs and veneer logs non-coniferous,FO,1604,440349,,m3,guess,,HS 4403.49 other tropical logs; m3 converted to t with density param
+HS:080132,hs6,Cashew kernels (shelled),,,080132,,t,verified,,
+HS:130219,hs6,Vegetable saps and extracts n.e.s. (CNSL proxy bucket),,,130219,,t,guess,,CNSL is traded under several codes (1302.19 / 3824.99 / 3807); parent bucket only
+HS:180310,hs6,Cocoa paste/liquor not defatted,,,180310,,t,verified,,
+HS:180400,hs6,Cocoa butter,,,180400,,t,verified,,
+HS:180500,hs6,Cocoa powder,,,180500,,t,verified,,
+HS:090121,hs6,Coffee roasted not decaf,,,090121,,t,verified,,
+HS:210111,hs6,Coffee extracts/instant,,,210111,,t,verified,,
+HS:110814,hs6,Cassava (manioc) starch,,,110814,,t,verified,,
+HS:151550,hs6,Sesame oil,,,151550,,t,verified,,
+HS:151590,hs6,Other fixed vegetable fats (shea butter bucket),,,151590,,t,guess,,Shea butter is a fraction of 1515.90
+HS:380210,hs6,Activated carbon,,,380210,,t,verified,,
+HS:080111,hs6,Desiccated coconut,,,080111,,t,verified,,
+HS:440799,hs6,Sawn wood non-coniferous other (rubberwood bucket),,,440799,,t,guess,,Rubberwood sawn timber; may also fall under 4407.29 depending on HS vintage
+HS:940360,hs6,Wooden furniture n.e.s.,,,940360,,t,verified,,
+HS:520511,hs6,Cotton yarn single uncombed >=714 dtex,,,520511,,t,verified,,One representative yarn code; 5205.12-15 also relevant
+HS:560721,hs6,Sisal binder/baler twine,,,560721,,t,verified,,
+HS:382319,hs6,Industrial fatty acids n.e.s. (oleochemicals),,,382319,,t,verified,,
+HS:090230,hs6,Black tea in packings <=3kg,,,090230,,t,verified,,
+HS:410712,hs6,Finished bovine leather grain splits,,,410712,,t,guess,,4107.11/12/19/91/92/99 all relevant
+HS:441231,hs6,Plywood with tropical wood outer ply,,,441231,,t,verified,,
+HS:200899,hs6,Prepared/preserved fruit n.e.s. (freeze-dried lychee bucket),,,200899,,t,guess,,Freeze-dried fruit also traded under 0813.40 / 0811.90
+NICHE:CNSL,niche,Cashew nut shell liquid (CNSL),,,130219,HS:130219,t,guess,700,"Niche split; parent 1302.19 unit value (~$24k/t, plant extracts) is far above CNSL. Override $700/t is a GUESS"
+NICHE:FD_LYCHEE,niche,Freeze-dried lychee,,,200899,HS:200899,t,guess,15000,Niche split; parent 2008.99 unit value understates freeze-dried fruit. Override $15k/t is a GUESS
+NICHE:COCOA_TSB_CARBON,niche,Cocoa-log TSB carbon burial credits,,,,FAO:661,tCO2e,guess,,No HS code: carbon credits; needs manual market sizing
+NICHE:SHEA_BUTTER,niche,Shea butter,,,151590,HS:151590,t,guess,,Niche split of 1515.90
