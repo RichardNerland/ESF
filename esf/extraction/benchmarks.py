@@ -44,7 +44,14 @@ REJECT_SCHEMA = {**{k: pl.Utf8 for k in CANONICAL}, "source_file": pl.Utf8,
 
 
 def load_documents() -> pl.DataFrame:
+    """Seed registry plus every collected source (collected rows win on doc_id clashes)."""
     docs = pl.read_csv(SEEDS_DIR / "report_documents.csv", infer_schema=False)
+    collected = paths().parquet / "report_collection"
+    if any(collected.glob("*/data.parquet")):
+        got = pl.read_parquet(collected / "*" / "data.parquet", hive_partitioning=False)
+        got = got.with_columns(pl.col("pages").cast(pl.Utf8))
+        docs = pl.concat([got, docs.filter(~pl.col("doc_id").is_in(got["doc_id"]))],
+                         how="diagonal")
     if docs["doc_id"].is_duplicated().any():
         raise ValueError("duplicate doc_id in report_documents.csv")
     return docs

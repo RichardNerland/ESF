@@ -245,14 +245,22 @@ def get_json_cached(
     headers: dict[str, str] | None = None,
     refresh: bool = False,
     http: httpx.Client | None = None,
+    keep_headers: tuple[str, ...] = (),
 ) -> tuple[Any, bool]:
-    """Return ({"_request", "body"}, from_cache). Header secrets never reach the cache."""
+    """Return ({"_request", "body", "headers"}, from_cache).
+
+    Request-header secrets never reach the cache. `keep_headers` names response headers to
+    store (e.g. pagination totals such as X-WP-TotalPages), so cached reruns can page too.
+    """
     cache_dir.mkdir(parents=True, exist_ok=True)
     path = cache_dir / f"{cache_key(url, params)}.json"
     if path.exists() and not refresh:
-        return json.loads(path.read_text()), True
+        payload = json.loads(path.read_text())
+        if all(h.lower() in payload.get("headers", {}) for h in keep_headers):
+            return payload, True
     resp = get(url, params=params, headers=headers, http=http)
-    out = {"_request": {"url": url, "params": params}, "body": decode_json(resp)}
+    out = {"_request": {"url": url, "params": params}, "body": decode_json(resp),
+           "headers": {h.lower(): resp.headers.get(h) for h in keep_headers}}
     path.write_text(json.dumps(out))
     return out, False
 

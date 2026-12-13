@@ -47,6 +47,7 @@ Read the one you are touching:
 - `references/faostat.md`: FAOSTAT bulk zips (no pagination; format quirks)
 - `references/atlas.md`: Growth Lab Atlas GraphQL (120 req/min, aliasing, 4- vs 6-digit)
 - `references/reference-lists.md`: UN M49 page, Comtrade reporter/HS lists
+- `references/wordpress-reports.md`: report PDFs from WordPress media libraries (Gatsby Africa)
 
 ## Before a large pull
 
