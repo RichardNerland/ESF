@@ -22,17 +22,17 @@ Optional keys go in `.env` (see `.env.example`); nothing else needs configuring:
 
 | Variable | Effect when set | Without it |
 | --- | --- | --- |
-| `COMTRADE_API_KEY` | Comtrade data API: large pages, multi-year calls | Public preview endpoint (500 rows and one year per call). Covers the crosswalk scope, just slower. |
-| `WTO_API_KEY` | WTO tariff pull | WTO step is skipped with a warning |
+| `COMTRADE_API_KEY` | Full pull of every HS6 code: every reporter's exports plus mirror imports from the 54 African states (~330 calls for 2 years, ~45 min, resumable from cache) | Public preview endpoint, crosswalk HS6 codes only (500 rows and one year per call) |
+| `WTO_API_KEY` | MFN tariffs for every economy, plus the lowest preferential tariff African exporters get in the EU, US, China, UK, Japan and India | WTO step is skipped with a warning |
 
 ## What Phase 1 builds
 
 | Table (Parquet + DuckDB view) | Source | Notes |
 | --- | --- | --- |
 | `fao_production` | FAOSTAT bulk: QCL crops/livestock, FO forestry, PP producer prices | All countries (world totals needed), years ≥ 2000 |
-| `comtrade_hs6` | UN Comtrade v1 | Reported exports to World + mirror imports from the 54 African states, for every HS6 in the crosswalk |
+| `comtrade_hs6` | UN Comtrade v1 | Reported exports to World + mirror imports from the 54 African states. Every HS6 with a key (~2M rows for 2022–23), crosswalk codes without |
 | `wdi` | World Bank API | GDP per capita, GDP, population, electricity access, LPI, exports |
-| `wto_tariffs` | WTO Timeseries API | Only with `WTO_API_KEY`; indicator codes still unverified |
+| `wto_tariffs` | WTO Timeseries API | `HS_A_0010` MFN and `HS_P_0070` lowest preferential duty by HS6, 2015 on; needs `WTO_API_KEY`. Non-ad-valorem duties come back empty |
 | `atlas_products`, `atlas_country_year`, `atlas_country_product_year` | Harvard Growth Lab Atlas of Economic Complexity GraphQL API (public, no key) | Country ECI and GDP per capita for all countries; for the 54 African states, exports and world market share per HS12 product at 6 digits, plus RCA, distance, COG and normalized PCI at 4 digits (the Atlas only publishes those at 4 digits). 2015–2024. Needs `atlas.hks.harvard.edu` on the network allowlist; the step is skipped with a warning inside `etl-macro` if it can't be reached. View `v_africa_atlas_complexity` joins it to `dim_geography`. |
 | `dim_geography` | UN M49 page + Comtrade reporters + FAOSTAT area codes + `seeds/african_countries.csv` | ISO-3 ↔ M49 ↔ Comtrade code ↔ FAO area code. Comtrade codes differ from M49 for a few countries (USA 842, FRA 251, IND 699). |
 | `dim_product_crosswalk` | `seeds/product_crosswalk.csv` | FAO item ↔ HS6 ↔ niche-split ids, Pydantic-validated and checked against the Comtrade HS and FAOSTAT item lists |
@@ -52,6 +52,8 @@ paper_boom_score = headroom_usd / GDP per capita
 ```
 
 The score is "how many average local annual incomes the untapped export headroom is worth".
+Tariff columns (`mfn_eu_pct`, `mfn_usa_pct`, `mfn_chn_pct`, `best_pref_major_markets_pct`) are
+shown alongside it but don't enter the score yet.
 
 Pruning (config in `config/pipeline.yaml`): feedstock below a minimum tonnage, current share of
 world exports of the target product of 2% or more (as in the PRD), target unit value below a
@@ -71,7 +73,8 @@ Phase 4 markups are meant to replace them.
 ### Known gaps
 
 - Electricity cost is not in WDI; the inland distance to port for the value-density rule isn't sourced yet.
-- `comtrade.scope: all_hs6_africa` (every HS6 each African country exports) needs a Comtrade key.
+- Free Comtrade keys cap each call at 100k rows; oversized queries are split automatically, and
+  the free tier's daily call quota (about 500) only just covers a cold full pull.
 - The rubberwood templates use natural-rubber output as a proxy for replanting volumes.
 - FAOSTAT does not split lychee out of "other tropical fruits"; the cocoa-log carbon-burial
   branch has no HS market and is kept as `needs_manual_market`.

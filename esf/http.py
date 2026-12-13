@@ -103,6 +103,17 @@ def download(url: str, dest: Path, *, refresh: bool = False, **kw: Any) -> Path:
     raise HttpError(f"giving up downloading {url}")
 
 
+def decode_json(resp: httpx.Response) -> Any:
+    """JSON body, tolerating 204 No Content and non-UTF-8 (Latin-1) payloads."""
+    if resp.status_code == 204 or not resp.content:
+        return None
+    try:
+        text = resp.content.decode("utf-8")
+    except UnicodeDecodeError:
+        text = resp.content.decode("latin-1")
+    return json.loads(text)
+
+
 def cache_key(url: str, params: dict[str, Any] | None) -> str:
     blob = json.dumps({"url": url, "params": params or {}}, sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:24]
@@ -123,7 +134,7 @@ def get_json_cached(
     if path.exists() and not refresh:
         return json.loads(path.read_text()), True
     resp = get(url, params=params, headers=headers, http=http)
-    payload = resp.json()
+    payload = decode_json(resp)
     path.write_text(json.dumps({"_request": {"url": url, "params": params}, "body": payload}))
     return {"_request": {"url": url, "params": params}, "body": payload}, False
 

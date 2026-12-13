@@ -28,6 +28,11 @@ log = logging.getLogger(__name__)
 PREVIEW_URL = "https://comtradeapi.un.org/public/v1/preview/C/A/HS"
 DATA_URL = "https://comtradeapi.un.org/data/v1/get/C/A/HS"
 PREVIEW_CAP = 500
+# Free data-API keys return at most 100k rows per call (premium: 250k). Treat a full page as
+# truncated and split the query.
+API_CAP = 100_000
+# Ask only for plain totals: no mode-of-transport, customs-procedure or 2nd-partner breakdown.
+TOTALS_ONLY = {"motCode": "0", "customsCode": "C00", "partner2Code": "0"}
 
 SCHEMA = {
     "query_kind": pl.Utf8,
@@ -158,19 +163,88 @@ def fetch_mirror(fetch: Fetcher, hs6: list[str], years: list[int], partner_codes
     return pl.concat(frames) if frames else pl.DataFrame(schema=SCHEMA)
 
 
-def run(hs6: list[str], african_partner_codes: list[int], refresh: bool = False) -> Path:
+def fetch_all_hs6(fetch: Fetcher, years: list[int], reporter_codes: list[int],
+                  african_codes: list[int], mirror: bool) -> pl.DataFrame:
+    """Every HS6 line (cmdCode=AG6). Needs the keyed data API.
+
+    - reported: one call per reporter (all years at once), exports to World. Covering every
+      reporter gives world market size and unit value for any HS6, not just the crosswalk.
+      A truncated page is split by year.
+    - mirror: one call per African partner and year, imports from that partner by everyone.
+      A truncated page is split into halves of the importer list until it fits.
+    Responses are cached, so a run stopped by the daily quota resumes where it left off.
+    """
+    frames = []
+    importers = sorted(reporter_codes)
+
+    def reported(code: int, ys: list[int]) -> None:
+        rows = fetch({"reporterCode": code, "period": ",".join(map(str, ys)), "cmdCode": "AG6",
+                      "flowCode": "X", "partnerCode": "0", **TOTALS_ONLY})
+        if len(rows) >= API_CAP:
+            if len(ys) > 1:
+                for y in ys:
+                    reported(code, [y])
+                return
+            log.warning("reported %s %s still truncated at %d rows", code, ys, len(rows))
+        frames.append(normalize(rows, "reported"))
+
+    def mirrored(partner: int, year: int, reporters: list[int] | None) -> None:
+        params = {"period": year, "cmdCode": "AG6", "flowCode": "M", "partnerCode": partner,
+                  **TOTALS_ONLY}
+        if reporters is not None:
+            params["reporterCode"] = ",".join(map(str, reporters))
+        rows = fetch(params)
+        if len(rows) >= API_CAP:
+            reporters = reporters or importers
+            if len(reporters) > 1:
+                mid = len(reporters) // 2
+                mirrored(partner, year, reporters[:mid])
+                mirrored(partner, year, reporters[mid:])
+                return
+            log.warning("mirror %s %s %s still truncated", partner, year, reporters)
+        frames.append(normalize(rows, "mirror"))
+
+    for i, code in enumerate(importers, 1):
+        reported(code, list(years))
+        if i % 25 == 0:
+            log.info("all_hs6 reported: %d/%d reporters", i, len(importers))
+    if mirror:
+        for i, code in enumerate(sorted(african_codes), 1):
+            for year in years:
+                mirrored(code, year, None)
+            if i % 10 == 0:
+                log.info("all_hs6 mirror: %d/%d African partners", i, len(african_codes))
+    return pl.concat(frames) if frames else pl.DataFrame(schema=SCHEMA)
+
+
+def resolve_scope(cfg: dict) -> str:
+    scope = cfg["scope"]
+    if scope == "auto":
+        return "all_hs6_africa" if secret("COMTRADE_API_KEY") else "crosswalk"
+    if scope == "all_hs6_africa" and not secret("COMTRADE_API_KEY"):
+        raise RuntimeError("comtrade.scope=all_hs6_africa needs COMTRADE_API_KEY")
+    return scope
+
+
+def run(hs6: list[str], african_partner_codes: list[int], refresh: bool = False,
+        reporter_codes: list[int] | None = None) -> Path:
     cfg = settings()["comtrade"]
-    if cfg["scope"] != "crosswalk":
-        if not secret("COMTRADE_API_KEY"):
-            raise RuntimeError("comtrade.scope=all_hs6_africa needs COMTRADE_API_KEY")
-        raise NotImplementedError("all_hs6_africa scope: planned once a key is available")
+    scope = resolve_scope(cfg)
     fetch, uses_key = make_fetcher(refresh)
-    log.info("Comtrade via %s for %d HS6 codes, years %s",
-             "data API (key)" if uses_key else "public preview", len(hs6), cfg["years"])
-    frames = [fetch_reported(fetch, hs6, cfg["years"], uses_key, cfg["cmd_batch_size"])]
-    if cfg["mirror"]:
-        frames.append(fetch_mirror(fetch, hs6, cfg["years"], african_partner_codes, uses_key))
-    df = pl.concat(frames).unique(
+    if scope == "all_hs6_africa":
+        if not reporter_codes:
+            raise ValueError("all_hs6_africa needs the list of Comtrade reporter codes")
+        log.info("Comtrade all-HS6 via data API: %d reporters, %d African partners, years %s",
+                 len(reporter_codes), len(african_partner_codes), cfg["years"])
+        frames = [fetch_all_hs6(fetch, cfg["years"], reporter_codes, african_partner_codes,
+                                cfg["mirror"])]
+    else:
+        log.info("Comtrade via %s for %d HS6 codes, years %s",
+                 "data API (key)" if uses_key else "public preview", len(hs6), cfg["years"])
+        frames = [fetch_reported(fetch, hs6, cfg["years"], uses_key, cfg["cmd_batch_size"])]
+        if cfg["mirror"]:
+            frames.append(fetch_mirror(fetch, hs6, cfg["years"], african_partner_codes, uses_key))
+    df = pl.concat(frames).filter(pl.col("hs6").str.len_chars() == 6).unique(
         ["query_kind", "flow", "year", "reporter_code", "partner_code", "hs6"], keep="first"
     )
     dest = paths().parquet / "comtrade_hs6" / "data.parquet"

@@ -43,3 +43,53 @@ def test_reported_batches_one_year_per_preview_call():
                                  uses_key=False, batch=2)
     assert all("," not in p["period"] for p in seen)
     assert len(seen) == 4 and df.height == 6
+
+
+def test_all_hs6_one_call_per_reporter_and_partner_year():
+    seen = []
+
+    def fake_fetch(params):
+        seen.append(params)
+        flow = params["flowCode"]
+        rows = [_row(params.get("reporterCode", 840), int(params["partnerCode"]), "080132", 1.0,
+                     flow=flow)]
+        rows.append(_row(840, 0, "0801", 9.0, flow=flow))  # non-HS6 rows are dropped later
+        return rows
+
+    df = comtrade.fetch_all_hs6(fake_fetch, [2022, 2023], [4, 8], [384], mirror=True)
+    reported = [p for p in seen if p["flowCode"] == "X"]
+    mirror = [p for p in seen if p["flowCode"] == "M"]
+    assert len(reported) == 2 and all(p["period"] == "2022,2023" for p in reported)
+    assert len(mirror) == 2 and {p["period"] for p in mirror} == {2022, 2023}
+    assert all(p["cmdCode"] == "AG6" for p in seen)
+    assert df.height == 8
+
+
+def test_scope_auto_depends_on_key(monkeypatch):
+    monkeypatch.delenv("COMTRADE_API_KEY", raising=False)
+    monkeypatch.setattr(comtrade, "secret", lambda name: None)
+    assert comtrade.resolve_scope({"scope": "auto"}) == "crosswalk"
+    monkeypatch.setattr(comtrade, "secret", lambda name: "k")
+    assert comtrade.resolve_scope({"scope": "auto"}) == "all_hs6_africa"
+
+
+def test_all_hs6_splits_truncated_pages(monkeypatch):
+    monkeypatch.setattr(comtrade, "API_CAP", 3)
+    seen = []
+
+    def fake_fetch(params):
+        seen.append(params)
+        assert params["customsCode"] == "C00" and params["motCode"] == "0"
+        if params["flowCode"] == "X":
+            n = 3 if "," in str(params["period"]) else 1
+            return [_row(params["reporterCode"], 0, f"0801{i:02d}", 1.0) for i in range(n)]
+        reporters = str(params.get("reporterCode", "1,2,3,4")).split(",")
+        if len(reporters) > 1:
+            return [_row(1, 384, "080132", 1.0, flow="M")] * 3
+        return [_row(int(reporters[0]), 384, "080132", 1.0, flow="M")]
+
+    df = comtrade.fetch_all_hs6(fake_fetch, [2022, 2023], [1, 2, 3, 4], [384], mirror=True)
+    reported = df.filter(df["query_kind"] == "reported")
+    mirror = df.filter(df["query_kind"] == "mirror")
+    assert reported.height == 8  # 4 reporters x 2 single-year calls
+    assert mirror.height == 8 and sorted(set(mirror["reporter_code"])) == [1, 2, 3, 4]

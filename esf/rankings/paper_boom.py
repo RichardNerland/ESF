@@ -115,9 +115,31 @@ def latest_wdi(wdi: pl.DataFrame, indicator: str) -> pl.DataFrame:
     )
 
 
+def tariff_context(wto: pl.DataFrame | None) -> tuple[pl.DataFrame | None, pl.DataFrame | None]:
+    """Latest MFN duty in the EU/US/China per HS6, and the best preferential duty an African
+    exporter gets across the WTO preference markets (informational; not in the score)."""
+    if wto is None or wto.is_empty():
+        return None, None
+    latest = wto.sort("year").group_by("indicator", "reporter_iso3", "partner_iso3", "hs6",
+                                       maintain_order=True).last()
+    mfn = (
+        latest.filter((pl.col("indicator") == "mfn_applied_simple_avg")
+                      & pl.col("reporter_iso3").is_in(["EEC", "USA", "CHN"]))
+        .pivot(on="reporter_iso3", index="hs6", values="value")
+        .rename({"EEC": "mfn_eu_pct", "USA": "mfn_usa_pct", "CHN": "mfn_chn_pct"}, strict=False)
+    )
+    pref = (
+        latest.filter(pl.col("indicator") == "lowest_preferential_avg")
+        .group_by("partner_iso3", "hs6")
+        .agg(pl.col("value").min().alias("best_pref_major_markets_pct"))
+        .rename({"partner_iso3": "iso3"})
+    )
+    return mfn, pref
+
+
 def score(fao: pl.DataFrame, trade: pl.DataFrame, wdi: pl.DataFrame, geo: pl.DataFrame,
-          products: pl.DataFrame, templates: pl.DataFrame, cfg: dict | None = None
-          ) -> pl.DataFrame:
+          products: pl.DataFrame, templates: pl.DataFrame, cfg: dict | None = None,
+          wto: pl.DataFrame | None = None) -> pl.DataFrame:
     cfg = cfg or settings()["paper_boom"]
     prune = cfg["pruning"]
 
@@ -179,6 +201,16 @@ def score(fao: pl.DataFrame, trade: pl.DataFrame, wdi: pl.DataFrame, geo: pl.Dat
             .alias("raw_export_ratio"),
         )
     )
+
+    mfn, pref = tariff_context(wto)
+    for col in ("mfn_eu_pct", "mfn_usa_pct", "mfn_chn_pct", "best_pref_major_markets_pct"):
+        nodes = nodes.with_columns(pl.lit(None, pl.Float64).alias(col))
+    if mfn is not None:
+        nodes = nodes.drop([c for c in mfn.columns if c != "hs6"]).join(
+            mfn, left_on="target_hs6", right_on="hs6", how="left")
+    if pref is not None:
+        nodes = nodes.drop("best_pref_major_markets_pct").join(
+            pref, left_on=["iso3", "target_hs6"], right_on=["iso3", "hs6"], how="left")
 
     nodes = nodes.with_columns(
         (pl.col("feedstock_t") * cfg["processing_share"] * pl.col("yield_t_per_t_feedstock")
@@ -243,6 +275,7 @@ def score(fao: pl.DataFrame, trade: pl.DataFrame, wdi: pl.DataFrame, geo: pl.Dat
         "current_target_exports_usd", "current_exports_source", "current_target_export_share",
         "comparator_target_exports_usd", "potential_exports_usd", "market_cap_usd",
         "capped_potential_usd", "headroom_usd", "gdp_per_capita_usd", "gdp_per_capita_usd_year",
+        "mfn_eu_pct", "mfn_usa_pct", "mfn_chn_pct", "best_pref_major_markets_pct",
         "paper_boom_score",
     ).sort("rank", "paper_boom_score", nulls_last=True, descending=[False, True])
 
@@ -256,8 +289,10 @@ def run() -> Path:
     geo = pl.read_parquet(p.parquet / "dim_geography" / "data.parquet")
     products = pl.read_parquet(p.parquet / "dim_product_crosswalk" / "data.parquet")
     templates = pl.read_parquet(p.parquet / "conversion_templates" / "data.parquet")
+    wto_path = p.parquet / "wto_tariffs" / "data.parquet"
+    wto = pl.read_parquet(wto_path) if wto_path.exists() else None
 
-    nodes = score(fao, trade, wdi, geo, products, templates)
+    nodes = score(fao, trade, wdi, geo, products, templates, wto=wto)
     dest = p.parquet / "paper_boom_candidates" / "data.parquet"
     dest.parent.mkdir(parents=True, exist_ok=True)
     nodes.write_parquet(dest)
