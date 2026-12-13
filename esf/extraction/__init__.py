@@ -1,5 +1,6 @@
-"""Phase 2: PDF report ETL (PyMuPDF/Marker + structured LLM extraction).
+"""Phase 2: PDF report benchmarks with mandatory provenance.
 
-Every extracted number must carry source_doc_id, page_num, extraction_confidence and
-verbatim_quote; Pydantic rejects uncited values. Output lands in Postgres (db/postgres).
+Extraction itself runs in datamint (datamint.ing) using the codebook rendered from
+seeds/benchmark_codebook.yaml (`esf codebook`). Its exports are validated and loaded by
+esf.extraction.benchmarks; every value must carry doc id, page number and a verbatim quote.
 """

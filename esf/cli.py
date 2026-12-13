@@ -97,6 +97,16 @@ def step_warehouse(args) -> None:
     warehouse.build()
 
 
+def step_codebook(args) -> None:
+    from esf.extraction import codebook
+    log.info("datamint codebook -> %s", codebook.write())
+
+
+def step_benchmarks(args) -> None:
+    from esf.extraction import benchmarks
+    benchmarks.run()
+
+
 STEPS = {
     "faostat": step_faostat,
     "dims": step_dims,
@@ -106,6 +116,8 @@ STEPS = {
     "atlas": step_atlas,
     "rank": step_rank,
     "warehouse": step_warehouse,
+    "codebook": step_codebook,
+    "benchmarks": step_benchmarks,
 }
 MACRO_ORDER = [
     "faostat", "dims", "comtrade", "wdi", "wto", "atlas", "rank", "warehouse",

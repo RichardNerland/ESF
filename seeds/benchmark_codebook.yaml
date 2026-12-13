@@ -1,0 +1,156 @@
+# Phase 2 extraction codebook: the operational benchmarks we want from impact-investor, DFI
+# and comparator-boom reports. Rendered for datamint with `uv run esf codebook`.
+#
+# Every extracted value MUST come with the document, page number and a verbatim quote
+# (PRD 3.2). Records without them are rejected by esf.extraction.schema.
+#
+# Fields per variable:
+#   unit           canonical unit the value must be expressed in (convert if the report differs)
+#   botec_field    column in botec_parameters this feeds (null = calibration-only)
+#   definition     what counts
+#   include / exclude / edge_cases   decision rules for the extractor
+
+context:
+  # Extract these alongside every value so it can be matched to a venture node.
+  country_iso3: ISO-3 code of the country the number describes; "MULTI" if regional/global.
+  commodity: Feedstock or product the number describes, in plain words (e.g. "cashew", "rubberwood").
+  conversion_process: Processing step it applies to (e.g. "cashew shelling", "kiln drying"); blank if farm-level.
+  data_year: Year the number refers to (not the publication year); blank if not stated.
+  scale_note: Plant size, farm size or sample size the number refers to, verbatim if given.
+
+variables:
+  farmer_payout_share:
+    unit: share_0_1
+    botec_field: wage_dist_multiplier
+    definition: Share of the export/FOB (or processor) price paid to farmers for the raw feedstock.
+    include: Farmgate price divided by FOB/export price when both are given for the same product and year.
+    exclude: Shares of retail price; payouts that include input-credit repayments without saying so.
+    edge_cases: If only farmgate and FOB prices are reported, record both prices as separate variables, not this ratio.
+
+  farmgate_price_usd_per_t:
+    unit: usd_per_t
+    botec_field: null
+    definition: Price paid to producers per tonne of raw feedstock.
+    include: Convert local currency only if the report gives the exchange rate; otherwise record the local value in the quote and leave value blank.
+    exclude: Retail or wholesale prices.
+    edge_cases: Per-kg prices are multiplied by 1000.
+
+  fob_price_usd_per_t:
+    unit: usd_per_t
+    botec_field: value_density_usd_per_mt
+    definition: Export (FOB) price per tonne of the processed or raw product.
+    include: Reported FOB/export unit values.
+    exclude: CIF or landed prices unless explicitly labelled FOB-equivalent.
+    edge_cases: Price ranges → record the midpoint and keep the range in the quote.
+
+  processing_yield_t_per_t:
+    unit: ratio
+    botec_field: null
+    definition: Tonnes of output per tonne of input for a conversion step (e.g. kernel outturn, log-to-lumber recovery).
+    include: Mass-based yields; volume-based recovery for wood (note it in scale_note).
+    exclude: Yields per hectare (farm productivity).
+    edge_cases: Percent values are converted to ratios (22% → 0.22).
+
+  mes_capex_usd:
+    unit: usd
+    botec_field: mes_capex_usd
+    definition: Capital cost of a minimum efficient scale processing plant for the conversion step.
+    include: Total installed capex (equipment + buildings) with the plant capacity in scale_note.
+    exclude: Working capital; land purchase unless bundled and stated.
+    edge_cases: Capex per tonne of capacity → record in capex_usd_per_t_capacity instead.
+
+  capex_usd_per_t_capacity:
+    unit: usd_per_t_per_year
+    botec_field: null
+    definition: Capex per tonne of annual processing capacity.
+    include: Reported directly, or total capex divided by annual capacity when both are stated in the same passage.
+    exclude: Values that mix several plants of different sizes.
+    edge_cases: None.
+
+  energy_kwh_per_mt:
+    unit: kwh_per_t
+    botec_field: energy_kwh_per_mt
+    definition: Electricity (or electricity-equivalent) use per tonne of output.
+    include: Thermal energy converted at the report's stated factor only.
+    exclude: Energy per tonne of input unless labelled.
+    edge_cases: MJ → kWh divide by 3.6.
+
+  working_capital_days:
+    unit: days
+    botec_field: working_capital_days
+    definition: Days of working capital the business must finance (cash conversion cycle, or crop-season stock holding).
+    include: Inventory days + receivable days − payable days when given, or a stated financing period.
+    exclude: Loan tenors for capex.
+    edge_cases: Months × 30.
+
+  post_harvest_loss_share:
+    unit: share_0_1
+    botec_field: null
+    definition: Share of harvested feedstock lost before processing.
+    include: Physical loss; quality downgrading only if stated as loss.
+    exclude: Loss during processing (that is yield).
+    edge_cases: Percent → ratio.
+
+  cert_compliance_cost_usd:
+    unit: usd
+    botec_field: cert_compliance_cost_usd
+    definition: Cost to obtain an export certification (organic, Fairtrade, FSC, HACCP, EUDR due diligence, etc.).
+    include: Audit and setup cost per certificate, with the certificate named in scale_note.
+    exclude: Price premiums earned.
+    edge_cases: Annual recurring vs one-off → note in scale_note.
+
+  cert_time_months:
+    unit: months
+    botec_field: cert_time_months
+    definition: Time from starting to holding the certification.
+    include: Stated durations.
+    exclude: Organic conversion periods for land unless that is the bottleneck named.
+    edge_cases: Years × 12.
+
+  domestic_value_add_share:
+    unit: share_0_1
+    botec_field: domestic_va_share
+    definition: Share of export value that is domestic value added.
+    include: Reported DVA shares or value-chain splits that sum to export value.
+    exclude: Gross margins of one firm.
+    edge_cases: None.
+
+  labour_share_of_costs:
+    unit: share_0_1
+    botec_field: null
+    definition: Wages as a share of processing operating costs.
+    include: Plant-level cost breakdowns.
+    exclude: Farm labour.
+    edge_cases: None.
+
+  jobs_per_1000_t:
+    unit: jobs_per_1000_t_per_year
+    botec_field: null
+    definition: Direct processing jobs per 1,000 tonnes of annual throughput.
+    include: Full-time equivalents; seasonal jobs converted only if the report gives months worked.
+    exclude: Farmer counts / outgrower numbers.
+    edge_cases: Jobs and throughput in the same passage → compute.
+
+  sme_npl_share:
+    unit: share_0_1
+    botec_field: null
+    definition: Non-performing loan share for agri-SME lending.
+    include: Portfolio NPL or default rates (Aceli, CSAF, ISF).
+    exclude: Microfinance to households.
+    edge_cases: PAR30 vs PAR90 → note which in scale_note.
+
+  sme_lending_rate:
+    unit: share_0_1
+    botec_field: null
+    definition: Annual interest rate on agri-SME working-capital or capex loans.
+    include: Nominal annual rates in local or hard currency (note which).
+    exclude: Concessional DFI rates unless that is the instrument studied.
+    edge_cases: Monthly rates × 12.
+
+  inland_freight_usd_per_t_km:
+    unit: usd_per_t_km
+    botec_field: null
+    definition: Road or rail freight cost per tonne-km from production area to port.
+    include: Stated per t-km, or cost per tonne for a stated distance.
+    exclude: Ocean freight.
+    edge_cases: Cost per container → divide by stated payload.

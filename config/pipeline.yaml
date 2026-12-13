@@ -60,6 +60,25 @@ wto:
   # WTO economy codes: EU 918, USA 840, CHN 156, GBR 826, JPN 392, IND 356.
   preference_markets: ["918", "840", "156", "826", "392", "356"]
 
+datamint:
+  # Phase 2 PDF extraction runs in datamint (datamint.ing). Drop its CSV exports in
+  # data/raw/datamint/. Map datamint's column names (right) to ours (left).
+  # PLACEHOLDER names until we see a real export.
+  columns:
+    source_doc_id: document
+    page_num: page
+    verbatim_quote: quote
+    parameter_name: variable
+    value: value
+    extraction_confidence: confidence
+    extractor_reasoning: reasoning
+    country_iso3: country_iso3
+    commodity: commodity
+    conversion_process: conversion_process
+    data_year: data_year
+    scale_note: scale_note
+  default_confidence: 0.5   # used when the export carries no confidence column
+
 paper_boom:
   production_window_years: 3       # average the last N FAOSTAT years
   processing_share: 0.5            # GUESS: share of feedstock that could be processed domestically
