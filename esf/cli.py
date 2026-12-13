@@ -57,7 +57,9 @@ def step_comtrade(args) -> None:
     geo = pl.read_parquet(paths().parquet / "dim_geography" / "data.parquet")
     products = pl.read_parquet(paths().parquet / "dim_product_crosswalk" / "data.parquet")
     partners = geo.filter("is_africa_in_scope")["comtrade_code"].drop_nulls().to_list()
-    comtrade.run(product_crosswalk.all_hs6(products), partners, refresh=args.refresh)
+    reporters = geo["comtrade_code"].drop_nulls().to_list()
+    comtrade.run(product_crosswalk.all_hs6(products), partners, refresh=args.refresh,
+                 reporter_codes=reporters)
 
 
 def step_wdi(args) -> None:
@@ -69,7 +71,9 @@ def step_wto(args) -> None:
     from esf.dims import product_crosswalk
     from esf.etl import wto
     products = pl.read_parquet(paths().parquet / "dim_product_crosswalk" / "data.parquet")
-    wto.run(product_crosswalk.all_hs6(products), refresh=args.refresh)
+    geo = pl.read_parquet(paths().parquet / "dim_geography" / "data.parquet")
+    african = geo.filter("is_africa_in_scope")["iso3"].to_list()
+    wto.run(product_crosswalk.all_hs6(products), refresh=args.refresh, african_iso3=african)
 
 
 def step_atlas(args) -> None:

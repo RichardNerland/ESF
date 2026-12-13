@@ -13,8 +13,10 @@ comtrade:
   # Calendar years to pull. Preview allows one period per call.
   years: [2022, 2023]
   # crosswalk = every HS6 in seeds/product_crosswalk.csv (works without a key).
-  # all_hs6_africa = every HS6 exported by each African reporter (needs COMTRADE_API_KEY).
-  scope: crosswalk
+  # all_hs6_africa = every HS6, all reporters' exports + mirror imports from African
+  #   partners (needs COMTRADE_API_KEY; ~400 calls for 2 years, resumable from cache).
+  # auto = all_hs6_africa when a key is set, else crosswalk.
+  scope: auto
   mirror: true             # importer-reported imports from African partners
   request_pause_s: 1.2     # public preview rate limit is undocumented; be polite
   cmd_batch_size: 2        # HS6 codes per preview call (500-row cap)
@@ -32,11 +34,14 @@ wdi:
 
 wto:
   base_url: https://api.wto.org/timeseries/v1
-  # Indicator codes below are UNVERIFIED (no key available while building). Check
-  # with `GET /indicators` once WTO_API_KEY is set.
-  indicators:
-    HS_A_0010: mfn_applied_simple_avg   # GUESS: MFN applied duty, HS6
-  reporters: [EU, USA, CHN]            # importing markets of interest; AfCFTA TBD
+  first_year: 2015
+  # Verified against GET /indicators on 2026-12-13.
+  mfn_indicators:
+    HS_A_0010: mfn_applied_simple_avg       # all importing economies
+  preferential_indicators:
+    HS_P_0070: lowest_preferential_avg      # importer x African beneficiary
+  # WTO economy codes: EU 918, USA 840, CHN 156, GBR 826, JPN 392, IND 356.
+  preference_markets: ["918", "840", "156", "826", "392", "356"]
 
 paper_boom:
   production_window_years: 3       # average the last N FAOSTAT years
