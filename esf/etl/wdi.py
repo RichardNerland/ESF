@@ -38,6 +38,7 @@ def run(refresh: bool = False) -> Path:
     records: list[dict] = []
     for code, name in cfg["indicators"].items():
         page = 1
+        n_before = len(records)
         while True:
             params = {"format": "json", "per_page": 20000, "page": page,
                       "date": f"{cfg['first_year']}:{last_year}"}
@@ -50,7 +51,11 @@ def run(refresh: bool = False) -> Path:
             if page >= int(meta.get("pages", 1)):
                 break
             page += 1
-        log.info("WDI %s: %d rows so far", code, len(records))
+        got, expected = len(records) - n_before, int(meta.get("total", 0))
+        if got != expected:
+            # The API pages by `per_page`; anything short of `total` means a page was lost.
+            raise RuntimeError(f"WDI {code}: got {got} rows, API reports total {expected}")
+        log.info("WDI %s: %d rows (all %d pages)", code, got, int(meta.get("pages", 1)))
     df = pl.DataFrame(records, schema={
         "iso3": pl.Utf8, "wb_country_id": pl.Utf8, "indicator_code": pl.Utf8, "year": pl.Int32,
         "value": pl.Float64, "indicator": pl.Utf8,

@@ -74,7 +74,7 @@ def test_scope_auto_depends_on_key(monkeypatch):
 
 
 def test_all_hs6_splits_truncated_pages(monkeypatch):
-    monkeypatch.setattr(comtrade, "API_CAP", 3)
+    monkeypatch.setattr(comtrade, "row_cap", lambda uses_key: 3)
     seen = []
 
     def fake_fetch(params):

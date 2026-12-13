@@ -96,6 +96,15 @@ reports/                 committed snapshot of the top-100 ranking
 tests/                   offline unit tests (`make test`)
 ```
 
+## API limits
+
+Each data API's rate limits, row caps, quotas and pagination rules are documented in
+`.claude/skills/esf-data-apis/`. They are enforced in `esf/http.py`, using `api_limits` in
+`config/pipeline.yaml`:
+- Network calls are paced per host and counted against a daily budget.
+- A call that hits a quota stops the run with exit code 3. Rerunning resumes from the cache.
+- Any response that fills a page is split, or fails loudly, rather than leaving a silent gap.
+
 ## Individual steps
 
 `uv run esf <step>`, where step is one of `faostat`, `dims`, `comtrade`, `wdi`, `wto`, `rank` or

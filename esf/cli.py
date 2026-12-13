@@ -122,10 +122,18 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
+    from esf import http
+    from esf.config import settings
+    http.configure(settings().get("api_limits"), paths().raw / "_call_ledger")
     steps = MACRO_ORDER if args.step == "etl-macro" else [args.step]
     for name in steps:
         log.info("== %s", name)
-        STEPS[name](args)
+        try:
+            STEPS[name](args)
+        except http.QuotaExceeded as exc:
+            log.error("%s stopped: %s", name, exc)
+            log.error("Everything fetched so far is cached; rerun the same command to resume.")
+            return 3
     return 0
 
 

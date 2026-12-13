@@ -13,7 +13,6 @@ Two query kinds:
 from __future__ import annotations
 
 import logging
-import time
 from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Any
@@ -28,9 +27,12 @@ log = logging.getLogger(__name__)
 PREVIEW_URL = "https://comtradeapi.un.org/public/v1/preview/C/A/HS"
 DATA_URL = "https://comtradeapi.un.org/data/v1/get/C/A/HS"
 PREVIEW_CAP = 500
-# Free data-API keys return at most 100k rows per call (premium: 250k). Treat a full page as
-# truncated and split the query.
+# Free data-API keys return at most 100k rows per call (premium: 250k), silently: `count`
+# equals the rows returned, not the rows that matched. A full page is treated as truncated
+# and the query is split. Override with comtrade.max_rows_per_call for premium keys.
 API_CAP = 100_000
+# Sent on every keyed call. Kept constant so cached responses stay valid; the server caps it.
+REQUEST_MAX_RECORDS = 250_000
 # Ask only for plain totals: no mode-of-transport, customs-procedure or 2nd-partner breakdown.
 TOTALS_ONLY = {"motCode": "0", "customsCode": "C00", "partner2Code": "0"}
 
@@ -62,7 +64,6 @@ def raw_dir() -> Path:
 def make_fetcher(refresh: bool = False) -> tuple[Fetcher, bool]:
     """Return (fetch(params) -> rows, uses_key)."""
     key = secret("COMTRADE_API_KEY")
-    pause = settings()["comtrade"]["request_pause_s"]
     url = DATA_URL if key else PREVIEW_URL
     headers = {"Ocp-Apim-Subscription-Key": key} if key else None
     cache = raw_dir() / ("api" if key else "preview")
@@ -70,14 +71,13 @@ def make_fetcher(refresh: bool = False) -> tuple[Fetcher, bool]:
     def fetch(params: dict[str, Any]) -> list[dict]:
         params = {**params, "includeDesc": "false"}
         if key:
-            params["maxRecords"] = 250000
-        payload, cached = http.get_json_cached(url, cache, params=params, headers=headers,
-                                               refresh=refresh)
-        body = payload["body"]
+            params["maxRecords"] = REQUEST_MAX_RECORDS
+        # Pacing (1 call/s) and the daily budget are enforced in esf.http via api_limits.
+        payload, _ = http.get_json_cached(url, cache, params=params, headers=headers,
+                                          refresh=refresh)
+        body = payload["body"] or {}
         if body.get("error"):
             raise http.HttpError(f"Comtrade error for {params}: {body['error']}")
-        if not cached:
-            time.sleep(pause)
         return body.get("data") or []
 
     return fetch, bool(key)
@@ -113,25 +113,41 @@ def _chunks(xs: list, n: int) -> list[list]:
     return [xs[i:i + n] for i in range(0, len(xs), n)]
 
 
+def row_cap(uses_key: bool) -> int:
+    if not uses_key:
+        return PREVIEW_CAP
+    return int(settings()["comtrade"].get("max_rows_per_call", API_CAP))
+
+
+class Truncated(RuntimeError):
+    """A single-code, single-year, single-partner query still filled a page."""
+
+
 def fetch_reported(fetch: Fetcher, hs6: list[str], years: list[int], uses_key: bool,
                    batch: int) -> pl.DataFrame:
     frames = []
+    cap = row_cap(uses_key)
+
+    def pull(cmds: list[str], ys: list[int]) -> None:
+        rows = fetch({"period": ",".join(map(str, ys)), "cmdCode": ",".join(cmds),
+                      "flowCode": "X", "partnerCode": "0", **TOTALS_ONLY})
+        if len(rows) >= cap:
+            if len(ys) > 1:
+                for y in ys:
+                    pull(cmds, [y])
+                return
+            if len(cmds) > 1:
+                mid = len(cmds) // 2
+                pull(cmds[:mid], ys)
+                pull(cmds[mid:], ys)
+                return
+            raise Truncated(f"reported {cmds} {ys}: {len(rows)} rows fills a page")
+        frames.append(normalize(rows, "reported"))
+
     year_groups = [years] if uses_key else [[y] for y in years]
-    cmd_groups = _chunks(hs6, 50 if uses_key else batch)
     for ys in year_groups:
-        for cmds in cmd_groups:
-            params = {"period": ",".join(map(str, ys)), "cmdCode": ",".join(cmds),
-                      "flowCode": "X", "partnerCode": "0"}
-            rows = fetch(params)
-            if not uses_key and len(rows) >= PREVIEW_CAP and len(cmds) > 1:
-                # Split the batch until each call fits under the preview cap.
-                for c in cmds:
-                    rows_c = fetch({**params, "cmdCode": c})
-                    if len(rows_c) >= PREVIEW_CAP:
-                        log.warning("reported %s %s hit the preview cap", c, ys)
-                    frames.append(normalize(rows_c, "reported"))
-                continue
-            frames.append(normalize(rows, "reported"))
+        for cmds in _chunks(hs6, 50 if uses_key else batch):
+            pull(cmds, ys)
     return pl.concat(frames) if frames else pl.DataFrame(schema=SCHEMA)
 
 
@@ -139,19 +155,23 @@ def fetch_mirror(fetch: Fetcher, hs6: list[str], years: list[int], partner_codes
                  uses_key: bool) -> pl.DataFrame:
     """Imports reported by every country from the given African partners."""
     frames = []
+    cap = row_cap(uses_key)
 
     def pull(cmd: str, ys: list[int], partners: list[int]) -> None:
         params = {"period": ",".join(map(str, ys)), "cmdCode": cmd, "flowCode": "M",
-                  "partnerCode": ",".join(map(str, partners))}
+                  "partnerCode": ",".join(map(str, partners)), **TOTALS_ONLY}
         rows = fetch(params)
-        if not uses_key and len(rows) >= PREVIEW_CAP:
-            if len(partners) == 1:
-                log.warning("mirror %s %s partner %s hit the preview cap", cmd, ys, partners)
-            else:
+        if len(rows) >= cap:
+            if len(ys) > 1:
+                for y in ys:
+                    pull(cmd, [y], partners)
+                return
+            if len(partners) > 1:
                 mid = len(partners) // 2
                 pull(cmd, ys, partners[:mid])
                 pull(cmd, ys, partners[mid:])
                 return
+            raise Truncated(f"mirror {cmd} {ys} partner {partners}: {len(rows)} rows fills a page")
         frames.append(normalize(rows, "mirror"))
 
     year_groups = [years] if uses_key else [[y] for y in years]
@@ -176,16 +196,18 @@ def fetch_all_hs6(fetch: Fetcher, years: list[int], reporter_codes: list[int],
     """
     frames = []
     importers = sorted(reporter_codes)
+    cap = row_cap(uses_key=True)
 
     def reported(code: int, ys: list[int]) -> None:
         rows = fetch({"reporterCode": code, "period": ",".join(map(str, ys)), "cmdCode": "AG6",
                       "flowCode": "X", "partnerCode": "0", **TOTALS_ONLY})
-        if len(rows) >= API_CAP:
+        if len(rows) >= cap:
             if len(ys) > 1:
                 for y in ys:
                     reported(code, [y])
                 return
-            log.warning("reported %s %s still truncated at %d rows", code, ys, len(rows))
+            raise Truncated(f"reported {code} {ys}: {len(rows)} rows fills a page; split by "
+                            "HS chapter is not implemented")
         frames.append(normalize(rows, "reported"))
 
     def mirrored(partner: int, year: int, reporters: list[int] | None) -> None:
@@ -194,14 +216,14 @@ def fetch_all_hs6(fetch: Fetcher, years: list[int], reporter_codes: list[int],
         if reporters is not None:
             params["reporterCode"] = ",".join(map(str, reporters))
         rows = fetch(params)
-        if len(rows) >= API_CAP:
+        if len(rows) >= cap:
             reporters = reporters or importers
             if len(reporters) > 1:
                 mid = len(reporters) // 2
                 mirrored(partner, year, reporters[:mid])
                 mirrored(partner, year, reporters[mid:])
                 return
-            log.warning("mirror %s %s %s still truncated", partner, year, reporters)
+            raise Truncated(f"mirror partner {partner} {year} reporter {reporters}: page full")
         frames.append(normalize(rows, "mirror"))
 
     for i, code in enumerate(importers, 1):
