@@ -32,8 +32,11 @@ def test_uncited_or_malformed_records_are_rejected(change):
 
 def test_codebook_renders_every_variable():
     text = codebook.render()
+    # DataMint: one `##` section per field with a **Question:** line; `###` would merge fields.
+    assert "\n### " not in text
+    assert text.count("**Question:**") == len(variable_names())
     for name in variable_names():
-        assert f"### {name}" in text
+        assert f"\n## {name}\n" in text
     assert "verbatim" in text
 
 
