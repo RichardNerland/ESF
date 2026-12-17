@@ -1,6 +1,6 @@
 # ESF repo notes for Claude
 
-- Spec: Africa export-boom tree search & slippage DB (four phases; see README).
+- Spec: `docs/PRD.md` (Africa export-boom tree search & slippage DB, four phases; status at its end).
 - Before touching any loader in `esf/etl/` or running a large pull, read
   `.claude/skills/esf-data-apis/SKILL.md`: rate limits, row caps, quotas and pagination for every
   data API, and how the pipeline guarantees complete pulls.
