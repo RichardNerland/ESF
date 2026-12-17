@@ -104,6 +104,10 @@ around it:
 - **Codebook:** `seeds/benchmark_codebook.yaml` lists the benchmark variables from the PRD,
   plus capex per tonne, yields, prices, jobs and lending rates. `make codebook` renders it to
   `data/outputs/datamint_codebook.md` for pasting into datamint.
+- **Collecting PDFs:** `uv run esf collect` pulls every PDF in Gatsby Africa's media library
+  into `data/raw/reports/gatsby/` (gitignored), screens out job packs and RFPs, dedupes by
+  SHA-256 and flags a value-chain shortlist (`priority`). The registry is the
+  `report_collection` table and feeds `report_documents`.
 - **Document registry:** `seeds/report_documents.csv` records each report's `doc_id`,
   publisher, URL and local PDF file name.
 - **Loading:** put datamint CSV exports in `data/raw/datamint/`. Team-entered values go in

@@ -27,6 +27,7 @@ TABLES = {
     "report_documents": "report_documents/*.parquet",
     "extracted_benchmarks": "extracted_benchmarks/*.parquet",
     "benchmark_rejects": "benchmark_rejects/*.parquet",
+    "report_collection": "report_collection/*/*.parquet",
 }
 
 EXTRA_VIEWS = {
