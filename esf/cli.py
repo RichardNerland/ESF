@@ -107,6 +107,16 @@ def step_benchmarks(args) -> None:
     benchmarks.run()
 
 
+def step_aliases(args) -> None:
+    from esf.extraction import aliases
+    df = aliases.load()
+    _write(df, "benchmark_aliases")
+    bench = paths().parquet / "extracted_benchmarks" / "data.parquet"
+    if bench.exists():
+        for form, n in aliases.coverage(pl.read_parquet(bench), df).iter_rows():
+            log.info("benchmark commodities: %-12s %d", form, n)
+
+
 STEPS = {
     "faostat": step_faostat,
     "dims": step_dims,
@@ -118,6 +128,7 @@ STEPS = {
     "warehouse": step_warehouse,
     "codebook": step_codebook,
     "benchmarks": step_benchmarks,
+    "aliases": step_aliases,
 }
 MACRO_ORDER = [
     "faostat", "dims", "comtrade", "wdi", "wto", "atlas", "rank", "warehouse",

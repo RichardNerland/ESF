@@ -27,6 +27,7 @@ TABLES = {
     "report_documents": "report_documents/*.parquet",
     "extracted_benchmarks": "extracted_benchmarks/*.parquet",
     "benchmark_rejects": "benchmark_rejects/*.parquet",
+    "benchmark_aliases": "benchmark_aliases/*.parquet",
 }
 
 EXTRA_VIEWS = {
@@ -45,6 +46,13 @@ EXTRA_VIEWS = {
         JOIN dim_geography g USING (iso3)
         LEFT JOIN atlas_products p USING (product_id)
         WHERE g.is_africa_in_scope
+    """,
+    "v_benchmarks_mapped": """
+        SELECT b.*, a.fao_item_code, a.fao_item, a.price_form, a.hs6 AS commodity_hs6,
+               a.product_id AS commodity_product_id
+        FROM extracted_benchmarks b
+        LEFT JOIN benchmark_aliases a
+          ON a.commodity_text = lower(regexp_replace(trim(b.commodity), '\\s+', ' ', 'g'))
     """,
     "v_paper_boom_top": """
         SELECT * FROM paper_boom_candidates WHERE rank IS NOT NULL ORDER BY rank

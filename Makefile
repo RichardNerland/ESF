@@ -1,4 +1,4 @@
-.PHONY: setup etl-macro etl-reports codebook benchmarks faostat dims comtrade wdi wto atlas rank warehouse refresh test lint clean
+.PHONY: setup etl-macro etl-reports codebook benchmarks aliases faostat dims comtrade wdi wto atlas rank warehouse refresh test lint clean
 
 UV ?= uv
 ESF = $(UV) run esf
@@ -19,9 +19,10 @@ faostat dims comtrade wdi wto atlas rank warehouse: setup
 etl-reports: setup
 	$(ESF) codebook
 	$(ESF) benchmarks
+	$(ESF) aliases
 	$(ESF) warehouse
 
-codebook benchmarks: setup
+codebook benchmarks aliases: setup
 	$(ESF) $@
 
 ## Same as etl-macro but ignores cached downloads (scheduled quarterly refresh).
