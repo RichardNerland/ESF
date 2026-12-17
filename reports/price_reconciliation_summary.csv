@@ -1,0 +1,33 @@
+comparison,fao_item,region,basis_group,n,n_docs,n_countries,ratio_p25,ratio_median,ratio_p75,share_outside_band
+farmgate_vs_fao_producer_price,Avocados,Eastern Africa,modelled_or_scenario,3,3,1,0.083,0.083,0.553,0.667
+farmgate_vs_fao_producer_price,Beans; dry,Eastern Africa,modelled_or_scenario,2,2,1,0.521,0.756,0.991,0.0
+farmgate_vs_fao_producer_price,Cassava; fresh,Western Africa,modelled_or_scenario,1,1,1,0.969,0.969,0.969,0.0
+farmgate_vs_fao_producer_price,Cassava; fresh,Western Africa,observed,2,1,1,1.531,1.531,1.531,0.0
+farmgate_vs_fao_producer_price,Cocoa beans,South-eastern Asia,modelled_or_scenario,1,1,1,1.377,1.377,1.377,0.0
+farmgate_vs_fao_producer_price,Cocoa beans,South-eastern Asia,observed,1,1,1,1.148,1.148,1.148,0.0
+farmgate_vs_fao_producer_price,Cocoa beans,Western Africa,modelled_or_scenario,3,2,1,0.721,0.721,0.755,0.0
+farmgate_vs_fao_producer_price,Cocoa beans,Western Africa,observed,4,2,1,0.885,0.886,0.886,0.0
+farmgate_vs_fao_producer_price,Coffee; green,Eastern Africa,modelled_or_scenario,5,1,1,0.656,0.668,1.11,0.2
+farmgate_vs_fao_producer_price,Coffee; green,South-eastern Asia,modelled_or_scenario,2,1,1,0.884,1.201,1.517,0.0
+farmgate_vs_fao_producer_price,Maize (corn),Eastern Africa,modelled_or_scenario,6,3,3,0.708,0.726,1.082,0.167
+farmgate_vs_fao_producer_price,Maize (corn),Eastern Africa,observed,2,1,1,1.093,1.127,1.161,0.0
+farmgate_vs_fao_producer_price,Maize (corn),Western Africa,modelled_or_scenario,7,4,3,0.955,1.18,2.177,0.429
+farmgate_vs_fao_producer_price,Maize (corn),Western Africa,observed,2,1,1,1.262,1.262,1.262,0.0
+farmgate_vs_fao_producer_price,Millet,Western Africa,modelled_or_scenario,8,2,1,0.417,0.417,0.417,1.0
+farmgate_vs_fao_producer_price,Millet,Western Africa,observed,1,1,1,1.682,1.682,1.682,0.0
+farmgate_vs_fao_producer_price,Oil palm fruit,Western Africa,observed,2,1,1,5.362,5.362,5.362,1.0
+farmgate_vs_fao_producer_price,Potatoes,Eastern Africa,modelled_or_scenario,2,1,1,0.186,0.653,1.12,0.5
+farmgate_vs_fao_producer_price,Rice,Eastern Africa,modelled_or_scenario,1,1,1,0.59,0.59,0.59,0.0
+farmgate_vs_fao_producer_price,Rice,Eastern Africa,observed,3,1,1,0.59,0.59,0.83,0.0
+farmgate_vs_fao_producer_price,Rice,Western Africa,modelled_or_scenario,35,5,2,0.38,0.416,0.486,0.771
+farmgate_vs_fao_producer_price,Rice,Western Africa,observed,9,1,1,0.713,0.713,0.725,0.0
+farmgate_vs_fao_producer_price,Seed cotton; unginned,Western Africa,observed,1,1,1,0.767,0.767,0.767,0.0
+farmgate_vs_fao_producer_price,Sorghum,Eastern Africa,observed,1,1,1,1.549,1.549,1.549,0.0
+farmgate_vs_fao_producer_price,Sorghum,Western Africa,modelled_or_scenario,2,1,1,0.756,0.786,0.816,0.0
+farmgate_vs_fao_producer_price,Sorghum,Western Africa,observed,1,1,1,1.733,1.733,1.733,0.0
+farmgate_vs_fao_producer_price,Taro,Western Africa,observed,1,1,1,1.294,1.294,1.294,0.0
+farmgate_vs_fao_producer_price,Tomatoes,Eastern Africa,modelled_or_scenario,6,2,1,1.018,1.323,1.323,0.167
+farmgate_vs_fao_producer_price,Tomatoes,Western Africa,modelled_or_scenario,3,2,2,1.391,1.391,2.122,0.333
+farmgate_vs_fao_producer_price,Tomatoes,Western Africa,observed,2,1,1,1.063,1.063,1.063,0.0
+farmgate_vs_fao_producer_price,Yams,Western Africa,observed,1,1,1,1.446,1.446,1.446,0.0
+fob_vs_fao_producer_price,Coffee; green,South America,observed,2,1,1,0.256,0.262,0.269,1.0

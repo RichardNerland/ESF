@@ -1,4 +1,4 @@
-.PHONY: setup etl-macro etl-reports additionality codebook benchmarks faostat dims comtrade wdi wto atlas rank warehouse refresh test lint clean
+.PHONY: setup etl-macro etl-reports additionality codebook benchmarks faostat dims comtrade wdi wto atlas rank warehouse refresh test lint clean aliases reconcile
 
 UV ?= uv
 ESF = $(UV) run esf
@@ -19,9 +19,17 @@ faostat dims comtrade wdi wto atlas rank warehouse: setup
 etl-reports: setup
 	$(ESF) codebook
 	$(ESF) benchmarks
+	$(ESF) aliases
 	$(ESF) warehouse
 
-codebook benchmarks: setup
+## Price reconciliation (needs etl-macro and etl-reports): report prices vs FAOSTAT and
+## Comtrade; writes reports/price_reconciliation_summary.csv.
+reconcile: setup
+	$(ESF) comtrade-benchmarks
+	$(ESF) reconcile
+	$(ESF) warehouse
+
+codebook benchmarks aliases: setup
 	$(ESF) $@
 
 ## Additionality screen v0 (needs etl-macro; uses operators named in reports if loaded):

@@ -117,6 +117,34 @@ def step_benchmarks(args) -> None:
     benchmarks.run()
 
 
+def step_comtrade_benchmarks(args) -> None:
+    """Older Comtrade years for the HS6 codes report prices map to (benchmark_aliases)."""
+    from esf.config import settings
+    from esf.etl import comtrade
+
+    geo = pl.read_parquet(paths().parquet / "dim_geography" / "data.parquet")
+    partners = geo.filter("is_africa_in_scope")["comtrade_code"].drop_nulls().to_list()
+    hs6 = sorted(pl.read_parquet(paths().parquet / "benchmark_aliases" / "data.parquet")["hs6"]
+                 .drop_nulls().unique().to_list())
+    years = settings()["price_reconciliation"]["comtrade_years"]
+    comtrade.run_targeted(hs6, years, partners, "comtrade_benchmark_hs6", refresh=args.refresh)
+
+
+def step_reconcile(args) -> None:
+    from esf.extraction import reconcile
+    reconcile.run()
+
+
+def step_aliases(args) -> None:
+    from esf.extraction import aliases
+    df = aliases.load()
+    _write(df, "benchmark_aliases")
+    bench = paths().parquet / "extracted_benchmarks" / "data.parquet"
+    if bench.exists():
+        for form, n in aliases.coverage(pl.read_parquet(bench), df).iter_rows():
+            log.info("benchmark commodities: %-12s %d", form, n)
+
+
 STEPS = {
     "faostat": step_faostat,
     "dims": step_dims,
@@ -130,6 +158,9 @@ STEPS = {
     "benchmarks": step_benchmarks,
     "operators": step_operators,
     "additionality": step_additionality,
+    "aliases": step_aliases,
+    "comtrade-benchmarks": step_comtrade_benchmarks,
+    "reconcile": step_reconcile,
 }
 MACRO_ORDER = [
     "faostat", "dims", "comtrade", "wdi", "wto", "atlas", "rank", "warehouse",
