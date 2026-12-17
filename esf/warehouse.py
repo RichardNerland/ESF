@@ -28,6 +28,7 @@ TABLES = {
     "extracted_benchmarks": "extracted_benchmarks/*.parquet",
     "benchmark_rejects": "benchmark_rejects/*.parquet",
     "benchmark_aliases": "benchmark_aliases/*.parquet",
+    "price_reconciliation": "price_reconciliation/*.parquet",
 }
 
 EXTRA_VIEWS = {

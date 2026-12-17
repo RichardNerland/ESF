@@ -93,3 +93,30 @@ def test_all_hs6_splits_truncated_pages(monkeypatch):
     mirror = df.filter(df["query_kind"] == "mirror")
     assert reported.height == 8  # 4 reporters x 2 single-year calls
     assert mirror.height == 8 and sorted(set(mirror["reporter_code"])) == [1, 2, 3, 4]
+
+
+def test_run_targeted_writes_its_own_table(monkeypatch):
+    import polars as pl
+
+    from esf.config import paths
+    from esf.etl import comtrade
+
+    calls = []
+
+    def fake_fetch(params):
+        calls.append(params)
+        flow = params["flowCode"]
+        return [{"flowCode": flow, "refYear": int(params["period"].split(",")[0]),
+                 "reporterCode": 404 if flow == "X" else 276,
+                 "partnerCode": 0 if flow == "X" else 404, "cmdCode": params["cmdCode"].split(",")[0],
+                 "classificationCode": "H5", "primaryValue": 10.0, "netWgt": 5.0, "qty": 5.0,
+                 "qtyUnitCode": 8, "isNetWgtEstimated": False, "isReported": True}]
+
+    monkeypatch.setattr(comtrade, "make_fetcher", lambda refresh=False: (fake_fetch, True))
+    dest = comtrade.run_targeted(["090111"], list(range(2008, 2022)), [404], "cbt")
+    assert dest == paths().parquet / "cbt" / "data.parquet"
+    df = pl.read_parquet(dest)
+    assert set(df["query_kind"]) == {"reported", "mirror"}
+    assert all(len(c["period"].split(",")) <= 12 for c in calls)   # 14 years -> 2 groups
+    assert len(calls) == 4
+    assert not (paths().parquet / "comtrade_hs6").exists()
