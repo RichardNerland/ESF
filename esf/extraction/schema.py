@@ -53,7 +53,10 @@ class BenchmarkRecord(BaseModel):
     value: float
     unit: str
     extraction_confidence: float = Field(ge=0.0, le=1.0)
-    extractor: Literal["datamint", "manual"] = "datamint"
+    extractor: Literal["datamint", "manual", "agent"] = "datamint"
+    basis: Literal["observed", "modelled", "scenario"] | None = None
+    borrower: str | None = None
+    extraction_run: str | None = None
     country_iso3: str | None = None
     commodity: str | None = None
     conversion_process: str | None = None

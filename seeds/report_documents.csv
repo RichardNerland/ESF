@@ -1,5 +1,5 @@
 doc_id,title,publisher,category,pub_year,url,local_file,status,notes
-IDH-FARMFIT,IDH Farmfit Intelligence SDM case studies (selection to be chosen),IDH,impact_investor,,,,to_collect,PRD Phase 2 seed list
+IDH-FARMFIT,IDH Farmfit SDM case reports (umbrella; one IDH-SDM-* row per report),IDH,impact_investor,,,,collected,99 unique public SDM case reports collected 2026-12; see IDH-SDM-* rows
 GATSBY-FORESTRY,Gatsby Africa forestry and agro-processing playbooks,Gatsby Africa,impact_investor,,,,to_collect,PRD Phase 2 seed list
 AGDEVCO-IMPACT,AgDevCo annual impact / portfolio report,AgDevCo,dfi,,,,to_collect,PRD Phase 2 seed list
 CASA-BRIEFS,CASA (FCDO/TechnoServe) briefs,CASA / TechnoServe,impact_investor,,,,to_collect,PRD Phase 2 seed list
@@ -12,3 +12,102 @@ MTIB-RUBBERWOOD,Malaysia MTIB rubberwood industry reports,MTIB,comparator,,,,to_
 EMBRAPA-APEX,Brazil Embrapa / ApexBrasil export playbooks,Embrapa / ApexBrasil,comparator,,,,to_collect,
 CASHEW-CNSL,Vietnam / India cashew and CNSL industry reports,various,comparator,,,,to_collect,Comparator for cashew/CNSL branches (T001/T002)
 COCONUT-AC,Sri Lanka / Philippines coconut activated carbon reports,various,comparator,,,,to_collect,Comparator for T012
+IDH-SDM-151209-Case-report-ECOM-Vietnam-SHORT,151209 Case report ECOM Vietnam SHORT,IDH,impact_investor,2015,,151209-Case-report-ECOM-Vietnam-SHORT.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-160317-Case-report-ECOM-Tanzania-SHORT,160317 Case report ECOM Tanzania SHORT,IDH,impact_investor,2016,,160317-Case-report-ECOM-Tanzania-SHORT.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-160511-Case-report-BC-CdI-SHORT,160511 Case report BC CdI SHORT,IDH,impact_investor,2016,,160511-Case-report-BC-CdI-SHORT.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-180601-Case-Report-1AF-SHORT,180601 Case Report 1AF SHORT,IDH,impact_investor,2018,,180601-Case-Report-1AF-SHORT.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-180601-Case-Report-Allied-Atlantic-SHORT,180601 Case Report Allied Atlantic SHORT,IDH,impact_investor,2018,,180601-Case-Report-Allied-Atlantic-SHORT.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-180601-Case-Report-BC-Prova-SHORT,180601 Case Report BC Prova SHORT,IDH,impact_investor,2018,,180601-Case-Report-BC-Prova-SHORT.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-180601-Case-Report-Digital-Green-SHORT,180601 Case Report Digital Green SHORT,IDH,impact_investor,2018,,180601-Case-Report-Digital-Green-SHORT.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-180601-Case-Report-ECC-SHORT,180601 Case Report ECC SHORT,IDH,impact_investor,2018,,180601-Case-Report-ECC-SHORT.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-180601-Case-Report-GADC-SHORT,180601 Case Report GADC SHORT,IDH,impact_investor,2018,,180601-Case-Report-GADC-SHORT.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-180601-Case-Report-ITC-spices-SHORT,180601 Case Report ITC spices SHORT,IDH,impact_investor,2018,,180601-Case-Report-ITC-spices-SHORT.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-180601-Case-Report-Natures-Pride-SHORT,180601 Case Report Natures Pride SHORT,IDH,impact_investor,2018,,180601-Case-Report-Natures-Pride-SHORT.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-180601-Case-Report-Plexus-SHORT,180601 Case Report Plexus SHORT,IDH,impact_investor,2018,,180601-Case-Report-Plexus-SHORT.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-180601-Case-Report-Pratibha-SHORT,180601 Case Report Pratibha SHORT,IDH,impact_investor,2018,,180601-Case-Report-Pratibha-SHORT.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-180601-Case-Report-Psaltry-SHORT,180601 Case Report Psaltry SHORT,IDH,impact_investor,2018,,180601-Case-Report-Psaltry-SHORT.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-180601-Case-Report-Sangany-SHORT,180601 Case Report Sangany SHORT,IDH,impact_investor,2018,,180601-Case-Report-Sangany-SHORT.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-180601-Case-Report-Ugacof-SHORT,180601 Case Report Ugacof SHORT,IDH,impact_investor,2018,,180601-Case-Report-Ugacof-SHORT.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-180906-Case-report-SMS-Vietnam-Case-Report,180906 Case report SMS Vietnam Case Report,IDH,impact_investor,2018,,180906-Case-report-SMS-Vietnam-Case-Report.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-181105-Case-Report-Wood-SHORT,181105 Case Report Wood SHORT,IDH,impact_investor,2018,,181105-Case-Report-Wood-SHORT.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-181114-Case-Report-ECLOF-SHORT,181114 Case Report ECLOF SHORT,IDH,impact_investor,2018,,181114-Case-Report-ECLOF-SHORT.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-181214-SDM-Simexco-Final-SHORT-report,181214 SDM Simexco Final SHORT report,IDH,impact_investor,2018,,181214-SDM-Simexco-Final-SHORT-report.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-191119-Niji-Foods-SDM-Case-Public-Report-FINAL-SHARE,191119 Niji Foods SDM Case Public Report FINAL SHARE,IDH,impact_investor,2019,,191119-Niji-Foods-SDM-Case-Public-Report-FINAL-SHARE.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-200623-McCormick-SDM-Case-Report_PUBLIC_SHORT_Approved-1,200623 McCormick SDM Case Report PUBLIC SHORT Approved 1,IDH,impact_investor,2020,,200623-McCormick-SDM-Case-Report_PUBLIC_SHORT_Approved-1.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-200831-CFF-SDM-case-report-PUBLIC-version-2.0,200831 CFF SDM case report PUBLIC version 2.0,IDH,impact_investor,2020,,200831-CFF-SDM-case-report-PUBLIC-version-2.0.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-200909-FMS-SDM-case-report-v1.03-PUBLIC-VERSION_final,200909 FMS SDM case report v1.03 PUBLIC VERSION final,IDH,impact_investor,2020,,200909-FMS-SDM-case-report-v1.03-PUBLIC-VERSION_final.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-201030-ABAAS-SDM-case-report-PUBLIC-version,201030 ABAAS SDM case report PUBLIC version,IDH,impact_investor,2020,,201030-ABAAS-SDM-case-report-PUBLIC-version.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-201126-Batian-Nuts-SDM-Case-Report_PUBLIC_v2.0,201126 Batian Nuts SDM Case Report PUBLIC v2.0,IDH,impact_investor,2020,,201126-Batian-Nuts-SDM-Case-Report_PUBLIC_v2.0.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-201204-KMG-SDM-report-PUBLIC-version,201204 KMG SDM report PUBLIC version,IDH,impact_investor,2020,,201204-KMG-SDM-report-PUBLIC-version.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-210217_Cargill_SDM-Report_PUBLIC_FINAL,210217 Cargill SDM Report PUBLIC FINAL,IDH,impact_investor,2021,,210217_Cargill_SDM-Report_PUBLIC_FINAL.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-210819_Ugacof_SDM-Report_PUBLIC_FINAL-1,210819 Ugacof SDM Report PUBLIC FINAL 1,IDH,impact_investor,2021,,210819_Ugacof_SDM-Report_PUBLIC_FINAL-1.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-210831-Okomu-SDM-report-PUBLIC-version,210831 Okomu SDM report PUBLIC version,IDH,impact_investor,2021,,210831-Okomu-SDM-report-PUBLIC-version.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-220720-PT-PAS-SDM-case-report-PUBLIC-VERSION,220720 PT PAS SDM case report PUBLIC VERSION,IDH,impact_investor,2022,,220720-PT-PAS-SDM-case-report-PUBLIC-VERSION.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-220721_Sucden-SDM_Case-report_PUBLIC,220721 Sucden SDM Case report PUBLIC,IDH,impact_investor,2022,,220721_Sucden-SDM_Case-report_PUBLIC.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-220909_Angala-Fintech-SDM_Case-report_PUBLIC-final,220909 Angala Fintech SDM Case report PUBLIC final,IDH,impact_investor,2022,,220909_Angala-Fintech-SDM_Case-report_PUBLIC-final.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-220920_Agrolog-SDMA_Case-Report_PUBLIC-final,220920 Agrolog SDMA Case Report PUBLIC final,IDH,impact_investor,2022,,220920_Agrolog-SDMA_Case-Report_PUBLIC-final.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-221107_Landmark-Millers_SDM-report-Final-PUBLIC-final,221107 Landmark Millers SDM report Final PUBLIC final,IDH,impact_investor,2022,,221107_Landmark-Millers_SDM-report-Final-PUBLIC-final.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-230113_AfroKai-Limited_SDM-report-PUBLIC-FINAL-DRAFT,230113 AfroKai Limited SDM report PUBLIC FINAL DRAFT,IDH,impact_investor,2023,,230113_AfroKai-Limited_SDM-report-PUBLIC-FINAL-DRAFT.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-230127_Japtini-Asset-Finance_SDM-Report-Public-Final,230127 Japtini Asset Finance SDM Report Public Final,IDH,impact_investor,2023,,230127_Japtini-Asset-Finance_SDM-Report-Public-Final.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-230317_Tilapia-SDMA-Kenya_Public-Case-Report-final-2,230317 Tilapia SDMA Kenya Public Case Report final 2,IDH,impact_investor,2023,,230317_Tilapia-SDMA-Kenya_Public-Case-Report-final-2.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-230519_Growpact_SDM_Public_Report,230519 Growpact SDM Public Report,IDH,impact_investor,2023,,230519_Growpact_SDM_Public_Report.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-230522_Farmworks_SDM_Report_Public-1,230522 Farmworks SDM Report Public 1,IDH,impact_investor,2023,,230522_Farmworks_SDM_Report_Public-1.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-AIF-Rwanda_SDM-Report_210727_FINAL-PUBLIC-REPORT,AIF Rwanda SDM Report 210727 FINAL PUBLIC REPORT,IDH,impact_investor,,,AIF-Rwanda_SDM-Report_210727_FINAL-PUBLIC-REPORT.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-ALSA-Final-SDM-Case-Report-Public,ALSA Final SDM Case Report Public,IDH,impact_investor,,,ALSA-Final-SDM-Case-Report-Public.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-AMAATI-Public-SDM-Report,AMAATI Public SDM Report,IDH,impact_investor,,,AMAATI-Public-SDM-Report.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-AMAATI-SDM-report-PUBLIC-2,AMAATI SDM report PUBLIC 2,IDH,impact_investor,,,AMAATI-SDM-report-PUBLIC-2.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-Alluvial-Case-Report_FINAL-SHORT-PUBLIC,Alluvial Case Report FINAL SHORT PUBLIC,IDH,impact_investor,,,Alluvial-Case-Report_FINAL-SHORT-PUBLIC.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-Bulamu-SDM-report_FINAL,Bulamu SDM report FINAL,IDH,impact_investor,,,Bulamu-SDM-report_FINAL.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-CMS-SDM-report-PUBLIC-2,CMS SDM report PUBLIC 2,IDH,impact_investor,,,CMS-SDM-report-PUBLIC-2.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-Chicoa-Final-SDM-Case-Report-Public-2,Chicoa Final SDM Case Report Public 2,IDH,impact_investor,,,Chicoa-Final-SDM-Case-Report-Public-2.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-Coscharis-SDM-PUBLIC-SHORT-report-Final-Updated-July-2020,Coscharis SDM PUBLIC SHORT report Final Updated July 2020,IDH,impact_investor,,,Coscharis-SDM-PUBLIC-SHORT-report-Final-Updated-July-2020.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-CotonTchad-SDM-Public-Report_Final,CotonTchad SDM Public Report Final,IDH,impact_investor,,,CotonTchad-SDM-Public-Report_Final.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-Dormans-SDM-draft-PUBLIC-final-short-report,Dormans SDM draft PUBLIC final short report,IDH,impact_investor,,,Dormans-SDM-draft-PUBLIC-final-short-report.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-ECOM-SMS-SDM-report-PUBLIC-1,ECOM SMS SDM report PUBLIC 1,IDH,impact_investor,,,ECOM-SMS-SDM-report-PUBLIC-1.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-ECOM-SMS-SDM-report-PUBLIC,ECOM SMS SDM report PUBLIC,IDH,impact_investor,,,ECOM-SMS-SDM-report-PUBLIC.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-EGL-SDM-PUBLIC-short-report,EGL SDM PUBLIC short report,IDH,impact_investor,,,EGL-SDM-PUBLIC-short-report.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-FMAN-Inclusive-Business-Public-Case-Report,FMAN Inclusive Business Public Case Report,IDH,impact_investor,,,FMAN-Inclusive-Business-Public-Case-Report.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-Gender-Business-Case-Report-Ethiopian-Flowers,Gender Business Case Report Ethiopian Flowers,IDH,impact_investor,,,Gender-Business-Case-Report-Ethiopian-Flowers.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-Griffin-Public-SDM-Report,Griffin Public SDM Report,IDH,impact_investor,,,Griffin-Public-SDM-Report.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-Kenyacof-SDM-report-PUBLIC,Kenyacof SDM report PUBLIC,IDH,impact_investor,,,Kenyacof-SDM-report-PUBLIC.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-MiroForestrySDM-Case-Report-v1.0-PUBLIC-VERSION,MiroForestrySDM Case Report v1.0 PUBLIC VERSION,IDH,impact_investor,,,MiroForestrySDM-Case-Report-v1.0-PUBLIC-VERSION.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-MountainHarvest-SDM-report-PUBLIC,MountainHarvest SDM report PUBLIC,IDH,impact_investor,,,MountainHarvest-SDM-report-PUBLIC.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-Musoni_SDM-Final-Report_Public-Version,Musoni SDM Final Report Public Version,IDH,impact_investor,,,Musoni_SDM-Final-Report_Public-Version.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-PAPL-SDM_public-report_final,PAPL SDM public report final,IDH,impact_investor,,,PAPL-SDM_public-report_final.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-RGL-SDM-Case-Report-PUBLIC-version-V0-2,RGL SDM Case Report PUBLIC version V0 2,IDH,impact_investor,,,RGL-SDM-Case-Report-PUBLIC-version-V0-2.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-Rujo-Agric-Trade-SDM-Public-Report,Rujo Agric Trade SDM Public Report,IDH,impact_investor,,,Rujo-Agric-Trade-SDM-Public-Report.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Case-Report-Agri-wallet-Kenya,SDM Case Report Agri wallet Kenya,IDH,impact_investor,,,SDM-Case-Report-Agri-wallet-Kenya.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Case-Report-COFCO-Vietnam-short-1,SDM Case Report COFCO Vietnam short 1,IDH,impact_investor,,,SDM-Case-Report-COFCO-Vietnam-short-1.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Case-Report-ECOM_Indonesia-short,SDM Case Report ECOM Indonesia short,IDH,impact_investor,,,SDM-Case-Report-ECOM_Indonesia-short.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-SDM-Case-Report-Gourmet-Gardens-Uganda-Short,SDM Case Report Gourmet Gardens Uganda Short,IDH,impact_investor,,,SDM-Case-Report-Gourmet-Gardens-Uganda-Short.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Case-Report-Jungle-Nuts-Kenya-Short,SDM Case Report Jungle Nuts Kenya Short,IDH,impact_investor,,,SDM-Case-Report-Jungle-Nuts-Kenya-Short.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Case-Report-KPD-Tanzania,SDM Case Report KPD Tanzania,IDH,impact_investor,,,SDM-Case-Report-KPD-Tanzania.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Case-Report-LDC-Vietnam-Short,SDM Case Report LDC Vietnam Short,IDH,impact_investor,,,SDM-Case-Report-LDC-Vietnam-Short.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Case-Report-LoryB-July-22-1,SDM Case Report LoryB July 22 1,IDH,impact_investor,,,SDM-Case-Report-LoryB-July-22-1.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Case-Report-Mountain-Harvest-Uganda-public-short,SDM Case Report Mountain Harvest Uganda public short,IDH,impact_investor,,,SDM-Case-Report-Mountain-Harvest-Uganda-public-short.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Case-Report-NFC-Uganda-short,SDM Case Report NFC Uganda short,IDH,impact_investor,,,SDM-Case-Report-NFC-Uganda-short.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-SDM-Case-Report-SKN-Caribecafe-Colombia-short,SDM Case Report SKN Caribecafe Colombia short,IDH,impact_investor,,,SDM-Case-Report-SKN-Caribecafe-Colombia-short.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Case-Report-SMS-Kenya,SDM Case Report SMS Kenya,IDH,impact_investor,,,SDM-Case-Report-SMS-Kenya.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Case-Report-Sierra-Agra-Sierra-Leone,SDM Case Report Sierra Agra Sierra Leone,IDH,impact_investor,,,SDM-Case-Report-Sierra-Agra-Sierra-Leone.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Case-Report-Smart-Logistics-Kenya,SDM Case Report Smart Logistics Kenya,IDH,impact_investor,,,SDM-Case-Report-Smart-Logistics-Kenya.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Case-Report-Sparkx-Ghana,SDM Case Report Sparkx Ghana,IDH,impact_investor,,,SDM-Case-Report-Sparkx-Ghana.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Case-Report-Syngenta-Kenya,SDM Case Report Syngenta Kenya,IDH,impact_investor,,,SDM-Case-Report-Syngenta-Kenya.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Case-Report-Tropicaux-Guinea-Short,SDM Case Report Tropicaux Guinea Short,IDH,impact_investor,,,SDM-Case-Report-Tropicaux-Guinea-Short.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Case-report-Sierra-Agra-Sierra-Leone-1,SDM Case report Sierra Agra Sierra Leone 1,IDH,impact_investor,,,SDM-Case-report-Sierra-Agra-Sierra-Leone-1.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Case-report-USSL-Tanzania-short,SDM Case report USSL Tanzania short,IDH,impact_investor,,,SDM-Case-report-USSL-Tanzania-short.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Innovation-Lab-,SDM Innovation Lab,IDH,impact_investor,,,SDM-Innovation-Lab-.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-SDM-Report-Adefunke-Desh-PUBLIC-July-22,SDM Report Adefunke Desh PUBLIC July 22,IDH,impact_investor,,,SDM-Report-Adefunke-Desh-PUBLIC-July-22.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Report-ECOM-SMS-Ghana-PUBLIC-version-June,SDM Report ECOM SMS Ghana PUBLIC version June,IDH,impact_investor,,,SDM-Report-ECOM-SMS-Ghana-PUBLIC-version-June.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Tanzania-Unilever,SDM Tanzania Unilever,IDH,impact_investor,,,SDM-Tanzania-Unilever.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-Tanzania-final,SDM Tanzania final,IDH,impact_investor,,,SDM-Tanzania-final.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-SDM-Usomi-Case-PUBLIC-Report_Short-Version-_FINAL,SDM Usomi Case PUBLIC Report Short Version FINAL,IDH,impact_investor,,,SDM-Usomi-Case-PUBLIC-Report_Short-Version-_FINAL.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-full-case-report-HRNS-Uganda,SDM full case report HRNS Uganda,IDH,impact_investor,,,SDM-full-case-report-HRNS-Uganda.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-full-case-report-Mars-Indonesia,SDM full case report Mars Indonesia,IDH,impact_investor,,,SDM-full-case-report-Mars-Indonesia.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-short-case-report-ECOM-Ghana,SDM short case report ECOM Ghana,IDH,impact_investor,,,SDM-short-case-report-ECOM-Ghana.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-SDM-short-case-report-Olam-Cameroon,SDM short case report Olam Cameroon,IDH,impact_investor,,,SDM-short-case-report-Olam-Cameroon.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-SDM_Mara-Farming-case-study,SDM Mara Farming case study,IDH,impact_investor,,,SDM_Mara-Farming-case-study.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-Service-Delivery-Models-Insights-for-continous-improvement-and-farm-impact,Service Delivery Models Insights for continous improvement and farm impact,IDH,impact_investor,,,Service-Delivery-Models-Insights-for-continous-improvement-and-farm-impact.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-TOR-SDM-phase-3-Program-Cases-final,TOR SDM phase 3 Program Cases final,IDH,impact_investor,,,TOR-SDM-phase-3-Program-Cases-final.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
+IDH-SDM-Tamanaa-Public-SDM-Report,Tamanaa Public SDM Report,IDH,impact_investor,,,Tamanaa-Public-SDM-Report.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-Tamanaa-SDM-report-PUBLIC,Tamanaa SDM report PUBLIC,IDH,impact_investor,,,Tamanaa-SDM-report-PUBLIC.pdf,collected,IDH Farmfit SDM case report
+IDH-SDM-driving_performance_in_service_delivery,driving performance in service delivery,IDH,impact_investor,,,driving_performance_in_service_delivery.pdf,collected,IDH Farmfit SDM case report; no benchmark values extracted
