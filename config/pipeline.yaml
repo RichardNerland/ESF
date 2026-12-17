@@ -79,6 +79,22 @@ datamint:
     scale_note: scale_note
   default_confidence: 0.5   # used when the export carries no confidence column
 
+additionality:
+  # PRD v1.1 §5.1, v0. Every threshold is a GUESS until reviewed.
+  cagr_years: 5                    # growth window (Atlas years)
+  cagr_base_floor_usd: 1000000     # no CAGR from a tiny base
+  peer_floor_usd: 10000000         # an African "exporter" of the target ships at least this
+  low:                             # any of these -> low additionality
+    share_of_capped_potential: 0.25
+    export_cagr: 0.20
+    latest_exports_usd: 5000000
+    known_operators: 3
+  medium:                          # else any of these -> medium
+    share_of_capped_potential: 0.05
+    export_cagr: 0.10
+    latest_exports_usd: 1000000
+    known_operators: 1
+
 paper_boom:
   production_window_years: 3       # average the last N FAOSTAT years
   processing_share: 0.5            # GUESS: share of feedstock that could be processed domestically
