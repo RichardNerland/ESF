@@ -94,3 +94,68 @@ def test_run_end_to_end_with_mapped_export():
     bad = pl.read_parquet(out["benchmark_rejects"])
     assert good.height == 1 and good["extraction_confidence"].item() == 0.8
     assert bad.height == 1 and "no number" in bad["reject_reason"].item()
+
+
+def test_agent_extraction_export_resolves_file_names_and_keeps_basis():
+    from esf.config import paths
+
+    export = paths().raw / "agent_extraction"
+    export.mkdir(parents=True)
+    pl.DataFrame({
+        "filename": ["160317-Case-report-ECOM-Tanzania-SHORT.pdf", "not-registered.pdf"],
+        "field": ["processing_yield_t_per_t"] * 2,
+        "value": ["0.2154"] * 2,
+        "page": ["5"] * 2,
+        "quote": ["estimated at 1,300 kg of cherries (280 kg parchment) on 0.8 ha."] * 2,
+        "confidence": ["0.6"] * 2,
+        "basis": ["observed"] * 2,
+        "borrower": ["ECOM"] * 2,
+        "source": ["full_v3"] * 2,
+        "note": ["ratio implied"] * 2,
+    }).write_csv(export / "esf_benchmarks_all.csv")
+    out = benchmarks.run()
+    good = pl.read_parquet(out["extracted_benchmarks"])
+    bad = pl.read_parquet(out["benchmark_rejects"])
+    row = good.row(0, named=True)
+    assert good.height == 1
+    assert row["source_doc_id"] == "IDH-SDM-160317-Case-report-ECOM-Tanzania-SHORT"
+    assert (row["extractor"], row["basis"], row["borrower"], row["extraction_run"]) == (
+        "agent", "observed", "ECOM", "full_v3")
+    assert row["extractor_reasoning"] == "ratio implied"
+    assert bad.height == 1 and "not-registered.pdf" in bad["reject_reason"].item()
+
+
+def test_unknown_basis_is_rejected():
+    with pytest.raises(ValidationError):
+        BenchmarkRecord(**{**GOOD, "basis": "guessed"})
+
+
+def test_every_registered_local_file_is_unique():
+    docs = benchmarks.load_documents().filter(pl.col("local_file").is_not_null())
+    assert docs["local_file"].is_unique().all()
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("2015-2016", ("2015", "2015-2016")),
+    ("2014/2015", ("2014", "2014/2015")),
+    ("2019 – 2028", ("2019", "2019 – 2028")),
+    ("2012", ("2012", None)),
+    (None, (None, None)),
+    ("2020-2015", ("2020-2015", None)),   # reversed: left as is, so it is rejected
+    ("FY2019", ("FY2019", None)),
+])
+def test_split_period(text, expected):
+    assert benchmarks.split_period(text) == expected
+
+
+def test_year_range_loads_with_start_year_and_period():
+    raw = pl.DataFrame({
+        "source_doc_id": ["ACELI-NPL", "ACELI-NPL"], "page_num": ["12", "12"],
+        "verbatim_quote": [GOOD["verbatim_quote"]] * 2,
+        "parameter_name": ["sme_npl_share"] * 2, "value": ["0.075"] * 2,
+        "data_year": ["2015-2016", "sometime"], "extractor": ["agent"] * 2,
+        "source_file": ["x.csv"] * 2,
+    })
+    good, bad = benchmarks.validate(raw, {"ACELI-NPL"})
+    assert good.select("data_year", "data_period").row(0) == (2015, "2015-2016")
+    assert bad.height == 1 and bad["data_year"].item() == "sometime"

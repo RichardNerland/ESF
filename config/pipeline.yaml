@@ -79,6 +79,27 @@ datamint:
     scale_note: scale_note
   default_confidence: 0.5   # used when the export carries no confidence column
 
+agent_extraction:
+  # Our own text-layer extraction (one Claude sub-agent per report, quotes machine-checked).
+  # Drop its merged CSV in data/raw/agent_extraction/. Map its columns (right) to ours (left).
+  # source_doc_id may be a PDF file name: it is resolved through report_documents.local_file.
+  columns:
+    source_doc_id: filename
+    page_num: page
+    verbatim_quote: quote
+    parameter_name: field
+    value: value
+    extraction_confidence: confidence
+    extractor_reasoning: note
+    basis: basis
+    borrower: borrower
+    extraction_run: source
+    country_iso3: country_iso3
+    commodity: commodity
+    conversion_process: conversion_process
+    data_year: data_year
+    scale_note: scale_note
+
 paper_boom:
   production_window_years: 3       # average the last N FAOSTAT years
   processing_share: 0.5            # GUESS: share of feedstock that could be processed domestically
