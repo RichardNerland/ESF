@@ -89,33 +89,43 @@ esf/dims/                dim_geography, dim_product_crosswalk (+ Pydantic valida
 esf/rankings/            Phase 1 paper-boom baseline
 esf/warehouse.py         builds data/esf.duckdb views over Parquet
 esf/engine/              Phase 3: tree search + BOTEC calculator (stub)
-esf/extraction/          Phase 2: PDF benchmark extraction with citations (stub)
+esf/extraction/          Phase 2: benchmark codebook, validation and loading
+tools/extraction/        Phase 2: sub-agent extraction brief and quote checker
 esf/api/                 Phase 4: FastAPI HITL markups + UI (stub)
 db/postgres/             Phase 2-4 operational store migrations (stub)
 reports/                 committed snapshot of the top-100 ranking
 tests/                   offline unit tests (`make test`)
 ```
 
-## Phase 2: report benchmarks (datamint)
+## Phase 2: report benchmarks
 
-The PDF extraction itself runs in [datamint](https://datamint.ing/). This repo holds what goes
-around it:
+PDF extraction runs through Claude sub-agents, one per report, inside this repo (DataMint was
+tried and dropped). The reports mainly serve as a reality check on database prices and as
+evidence for the plausibility and additionality screens (`docs/PRD.md` v1.1).
 
 - **Codebook:** `seeds/benchmark_codebook.yaml` lists the benchmark variables from the PRD,
-  plus capex per tonne, yields, prices, jobs and lending rates. `make codebook` renders it to
-  `data/outputs/datamint_codebook.md` for pasting into datamint.
+  plus capex per tonne, yields, prices, jobs and lending rates, and the binding conventions for
+  judgement calls. `make codebook` renders it to `data/outputs/codebook.md`.
+- **Extraction:** give each sub-agent `tools/extraction/extract_brief.md` with one PDF. It
+  reads the `pdftotext` text layer (plain and `-layout`), writes one CSV per report to
+  `data/raw/agent_extraction/`, and checks every quote against its page with
+  `tools/extraction/verify_quotes.py` before handing back. Image-only pages and unlabelled
+  charts are listed, not guessed.
 - **Document registry:** `seeds/report_documents.csv` records each report's `doc_id`,
-  publisher, URL and local PDF file name.
-- **Loading:** put datamint CSV exports in `data/raw/datamint/`. Team-entered values go in
-  `seeds/manual_benchmarks.csv`, using the same columns. Then run `make etl-reports`.
+  publisher, URL and local PDF file name. Extraction CSVs may cite the file name; the loader
+  resolves it to the `doc_id`.
+- **Loading:** `make etl-reports`. It reads `data/raw/agent_extraction/*.csv` (columns mapped
+  in `config/pipeline.yaml` → `agent_extraction.columns`) and team-entered values in
+  `seeds/manual_benchmarks.csv`.
 - **Validation:** `esf/extraction/schema.py` rejects any value that is missing a document,
   page number or verbatim quote containing a number. It also rejects values with the wrong
   unit, values outside the variable's sane range, and unknown documents. Rejected rows go to
-  `benchmark_rejects` with the reason.
-- **Quote check:** when the PDF is in `data/raw/reports/`, each quote is checked against its
-  stated page (`quote_on_stated_page`, `quote_found_on_pages`).
-- **Column names:** datamint's export column names are mapped in `config/pipeline.yaml` →
-  `datamint.columns`. They are placeholders until we see a real export.
+  `benchmark_rejects` with the reason. A year range such as "2015-2016" loads as its start year,
+  with the original text in `data_period`.
+- **Quote check:** when the PDF is in `data/raw/reports/`, the loader also checks each quote
+  against its stated page with PyMuPDF (`quote_on_stated_page`, `quote_found_on_pages`). Table
+  rows can fail this check while passing `verify_quotes.py`, which also reads the `-layout` text.
+- **Never committed:** PDFs and extraction CSVs (they carry verbatim quotes; the repo is public).
 - **Postgres:** the matching tables are in `db/postgres/001_phase2_benchmarks.sql`.
 
 ## API limits

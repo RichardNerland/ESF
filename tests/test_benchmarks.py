@@ -35,6 +35,8 @@ def test_codebook_renders_every_variable():
     for name in variable_names():
         assert f"### {name}" in text
     assert "verbatim" in text
+    assert "Never compute a ratio across different products" in text
+    assert "**basis**" in text
 
 
 def test_validate_splits_good_and_rejects_with_reasons():
@@ -44,7 +46,7 @@ def test_validate_splits_good_and_rejects_with_reasons():
         "verbatim_quote": [GOOD["verbatim_quote"]] * 3,
         "parameter_name": ["sme_npl_share"] * 3,
         "value": ["0.075", "0.075", "0.075"],
-        "extractor": ["datamint"] * 3,
+        "extractor": ["agent"] * 3,
         "source_file": ["x.csv"] * 3,
     })
     good, bad = benchmarks.validate(raw, {"ACELI-NPL"})
@@ -79,13 +81,13 @@ def test_documents_seed_is_valid():
 def test_run_end_to_end_with_mapped_export():
     from esf.config import paths
 
-    export = paths().raw / "datamint"
+    export = paths().raw / "agent_extraction"
     export.mkdir(parents=True)
     pl.DataFrame({
-        "document": ["ACELI-NPL", "ACELI-NPL"],
+        "filename": ["ACELI-NPL", "ACELI-NPL"],
         "page": ["12", "4"],
         "quote": [GOOD["verbatim_quote"], "Lending rates were high."],
-        "variable": ["sme_npl_share", "sme_lending_rate"],
+        "field": ["sme_npl_share", "sme_lending_rate"],
         "value": ["0.075", "0.21"],
         "confidence": ["0.8", "0.6"],
     }).write_csv(export / "export.csv")

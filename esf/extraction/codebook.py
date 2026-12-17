@@ -1,4 +1,7 @@
-"""Render seeds/benchmark_codebook.yaml as a codebook to paste into datamint."""
+"""Render seeds/benchmark_codebook.yaml as the markdown codebook extraction sub-agents read.
+
+See tools/extraction/extract_brief.md for how the codebook is used.
+"""
 
 from __future__ import annotations
 
@@ -19,14 +22,14 @@ For EVERY value, record:
 - **confidence**: 0-1, how sure you are that the number matches the definition.
 
 Leave a value blank rather than guess. A value without a page and a quote is discarded.
-
-## Context to record with every value
 """
 
 
 def render(cb: dict | None = None) -> str:
     cb = cb or codebook()
-    lines = [HEADER]
+    lines = [HEADER, "## Conventions that apply to every field\n"]
+    lines += [f"- {rule}" for rule in cb["conventions"]]
+    lines.append("\n## Context to record with every value\n")
     for name, text in cb["context"].items():
         lines.append(f"- **{name}**: {text}")
     lines.append("\n## Variables\n")
@@ -44,6 +47,6 @@ def render(cb: dict | None = None) -> str:
 
 
 def write() -> Path:
-    dest = paths().outputs / "datamint_codebook.md"
+    dest = paths().outputs / "codebook.md"
     dest.write_text(render())
     return dest
