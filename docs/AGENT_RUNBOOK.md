@@ -6,8 +6,9 @@ Read `docs/PRD.md` (v1.1) first: the goal is to find branches that have a **big 
 
 ## Rules
 
-- **Branches and PRs only.** Each task below gets its own branch `claude/<topic>` and its own PR
-  against `main`. Never merge, never push to `main`, never force-push a branch someone else
+- **Branches and PRs only.** Richard has authorized pushing branches and opening PRs on
+  `RichardNerland/ESF` without asking (2026-12-16). Each task below gets its own branch
+  `claude/<topic>` and its own PR against `main`. Never merge, never push to `main`, never force-push a branch someone else
   opened. Stack a PR on another one only when it truly depends on it, and say so in its body.
 - **The repo is public.** Never commit PDFs, extracted CSVs with verbatim quotes, `.env`, or
   anything under `data/`. Committed outputs are code, seeds, docs and summary tables without
@@ -37,7 +38,9 @@ Read `docs/PRD.md` (v1.1) first: the goal is to find branches that have a **big 
 - Then `tools/extraction/verify_quotes.py <pdf> <csv>` checks every quote against its page.
   Failures are fixed or dropped before merging into `data/raw/agent_extraction/`.
 - Load with `uv run esf benchmarks` and read `benchmark_rejects`.
-- Run sub-agents in batches of at most 10 in parallel.
+- Run sub-agents in batches of at most 10 in parallel. Budget is not the constraint: the full
+  99-report IDH run used about 3% of the usage allowance, so extract every relevant report
+  rather than sampling.
 
 ## Task queue (in order)
 
@@ -70,7 +73,7 @@ Each task: the goal, then what counts as done.
    capex, energy, labour share, domestic value-add and named operators: Gatsby forestry and
    agro-processing (collector in PR #6), AfDB SAPZ feasibility studies, AgDevCo impact
    reports, Malaysia MTIB rubberwood, cashew/CNSL and coconut activated carbon reports.
-   Target 15–20 reports.
+   At least 15–20 reports; more if good sources turn up.
    *Done:* registry rows added (PR), values loaded locally, counts per field before/after in the
    log.
 
