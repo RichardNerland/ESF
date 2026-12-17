@@ -61,6 +61,7 @@ class BenchmarkRecord(BaseModel):
     commodity: str | None = None
     conversion_process: str | None = None
     data_year: int | None = Field(default=None, ge=1950, le=2100)
+    data_period: str | None = None   # original multi-year text, e.g. "2015-2016"; data_year = start
     scale_note: str | None = None
     extractor_reasoning: str | None = None
 

@@ -41,6 +41,7 @@ GOOD_SCHEMA = {
     "extraction_confidence": pl.Float64, "extractor": pl.Utf8, "country_iso3": pl.Utf8,
     "basis": pl.Utf8, "borrower": pl.Utf8, "extraction_run": pl.Utf8,
     "commodity": pl.Utf8, "conversion_process": pl.Utf8, "data_year": pl.Int64,
+    "data_period": pl.Utf8,
     "scale_note": pl.Utf8, "extractor_reasoning": pl.Utf8, "number_in_quote": pl.Boolean,
     "source_file": pl.Utf8,
 }
@@ -98,12 +99,25 @@ def _to_number(value: str | None) -> float | None:
     return float(re.sub(r"[,\s]", "", value))
 
 
+def split_period(text: str | None) -> tuple[str | None, str | None]:
+    """'2015-2016' or '2014/2015' -> ('2015', '2015-2016'): data_year is the start year and the
+    original text is kept as data_period. Anything else passes through unchanged."""
+    if text is None:
+        return None, None
+    m = re.fullmatch(r"(\d{4})\s*[-/\u2013]\s*(\d{4})", text)
+    if m is None or int(m.group(1)) > int(m.group(2)):
+        return text, None
+    return m.group(1), text
+
+
 def validate(raw: pl.DataFrame, known_docs: set[str]) -> tuple[pl.DataFrame, pl.DataFrame]:
     units = {k: v["unit"] for k, v in codebook()["variables"].items()}
     good, bad = [], []
     for row in raw.iter_rows(named=True):
         rec = {k: _clean(row.get(k)) for k in CANONICAL if k in row}
         rec["extractor"] = row.get("extractor", "datamint")
+        rec["data_year"], period = split_period(rec.get("data_year"))
+        rec["data_period"] = rec.get("data_period") or period
         if rec.get("parameter_name") in units and not rec.get("unit"):
             rec["unit"] = units[rec["parameter_name"]]
         if rec.get("extraction_confidence") is None:

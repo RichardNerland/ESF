@@ -31,7 +31,8 @@ CREATE TABLE IF NOT EXISTS extracted_benchmarks (
     country_iso3          TEXT,
     commodity             TEXT,
     conversion_process    TEXT,
-    data_year             INT,
+    data_year             INT,            -- start year when the source gives a period
+    data_period           TEXT,           -- original multi-year text, e.g. '2015-2016'
     scale_note            TEXT,
     extractor_reasoning   TEXT,
     number_in_quote       BOOLEAN,

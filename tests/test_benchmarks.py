@@ -133,3 +133,29 @@ def test_unknown_basis_is_rejected():
 def test_every_registered_local_file_is_unique():
     docs = benchmarks.load_documents().filter(pl.col("local_file").is_not_null())
     assert docs["local_file"].is_unique().all()
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("2015-2016", ("2015", "2015-2016")),
+    ("2014/2015", ("2014", "2014/2015")),
+    ("2019 – 2028", ("2019", "2019 – 2028")),
+    ("2012", ("2012", None)),
+    (None, (None, None)),
+    ("2020-2015", ("2020-2015", None)),   # reversed: left as is, so it is rejected
+    ("FY2019", ("FY2019", None)),
+])
+def test_split_period(text, expected):
+    assert benchmarks.split_period(text) == expected
+
+
+def test_year_range_loads_with_start_year_and_period():
+    raw = pl.DataFrame({
+        "source_doc_id": ["ACELI-NPL", "ACELI-NPL"], "page_num": ["12", "12"],
+        "verbatim_quote": [GOOD["verbatim_quote"]] * 2,
+        "parameter_name": ["sme_npl_share"] * 2, "value": ["0.075"] * 2,
+        "data_year": ["2015-2016", "sometime"], "extractor": ["agent"] * 2,
+        "source_file": ["x.csv"] * 2,
+    })
+    good, bad = benchmarks.validate(raw, {"ACELI-NPL"})
+    assert good.select("data_year", "data_period").row(0) == (2015, "2015-2016")
+    assert bad.height == 1 and bad["data_year"].item() == "sometime"
