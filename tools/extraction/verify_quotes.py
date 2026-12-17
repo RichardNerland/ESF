@@ -9,6 +9,8 @@ import re
 import subprocess
 import sys
 
+OPERATOR_REQUIRED = ["filename", "operator", "country_iso3", "template_id", "commodity",
+                     "conversion_process", "capacity_t_per_year", "start_year", "page", "quote"]
 REQUIRED = ["filename", "field", "value", "page", "quote", "confidence", "basis", "borrower",
             "country_iso3", "commodity", "conversion_process", "data_year", "scale_note", "note"]
 
@@ -28,8 +30,9 @@ def main() -> None:
     plain, layout = pages(pdf, False), pages(pdf, True)
     with open(path, encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
+    required = OPERATOR_REQUIRED if rows and "operator" in rows[0] else REQUIRED
     if rows:
-        missing = [c for c in REQUIRED if c not in rows[0]]
+        missing = [c for c in required if c not in rows[0]]
         assert not missing, f"{path}: missing columns {missing}"
     ok = wrong_page = absent = 0
     for r in rows:
@@ -41,10 +44,10 @@ def main() -> None:
         hits = sorted({i + 1 for src in (plain, layout) for i, p in enumerate(src) if q and q in p})
         if hits:
             wrong_page += 1
-            print(f"  WRONG PAGE  {r['field']} p{pg} -> found on {hits}: {q[:90]}")
+            print(f"  WRONG PAGE  {r.get('field') or r.get('operator')} p{pg} -> found on {hits}: {q[:90]}")
         else:
             absent += 1
-            print(f"  NOT FOUND   {r['field']} p{pg}: {q[:90]}")
+            print(f"  NOT FOUND   {r.get('field') or r.get('operator')} p{pg}: {q[:90]}")
     print(f"{path.rsplit('/', 1)[-1]}: {len(rows)} rows, {ok} verified, {wrong_page} wrong page, {absent} not found")
 
 

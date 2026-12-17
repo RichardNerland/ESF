@@ -11,6 +11,8 @@ Inputs (given in your prompt): the repo root, the PDF path, and the report's fil
   Read it fully first, including "Conventions that apply to every field": they are binding.
 - Work dir: `data/work/extraction/<name>/`
 - Output CSV: `data/raw/agent_extraction/<name>.csv`
+- Operators CSV: `data/raw/agent_operators/<name>.csv` (named processing firms; step 7)
+- Conversion templates: `seeds/conversion_templates.csv` (for `template_id` in step 7)
 - Quote checker: `tools/extraction/verify_quotes.py`
 
 ## Steps
@@ -36,9 +38,22 @@ Inputs (given in your prompt): the repo root, the PDF path, and the report's fil
    WRONG PAGE / NOT FOUND row (correct the page or the quote, or drop the row if you can't),
    then run it again until every row verifies.
 
-Write only inside your work dir and the output CSV. No network access.
+7. **Named operators** (for the additionality screen). Record every processing firm the
+   report names as operating, or having operated, a plant in an African country, one row per
+   firm and plant, in the operators CSV with exactly these columns:
+   `filename,operator,country_iso3,template_id,commodity,conversion_process,capacity_t_per_year,start_year,page,quote`
+   - template_id: the `conversion_templates.csv` id whose process the plant runs (e.g. T001
+     for cashew shelling); blank if none fits. Don't stretch a match.
+   - capacity_t_per_year and start_year: only if the report states them (convert per-day
+     capacity only when the report gives operating days); otherwise blank.
+   - quote: the verbatim text naming the firm, on the cited page. Run the quote checker on
+     this CSV too (`verify_quotes.py` accepts it: same page/quote check).
+   Don't record traders, banks, NGOs or input suppliers, only firms that process. If the
+   report names none, write the header row only.
+
+Write only inside your work dir and the two output CSVs. No network access.
 
 ## Reply
 
 Reply with ONE line only:
-`<output csv file name>: <rows> rows, <verified> verified; chart/redacted pages possibly hiding values: <pages or none>`
+`<output csv file name>: <rows> rows, <verified> verified; <n> operators; chart/redacted pages possibly hiding values: <pages or none>`
