@@ -36,6 +36,10 @@ from esf.etl.dfi import match_families
 log = logging.getLogger(__name__)
 
 STAGES = ["proposed", "financed", "built", "exporting", "scaled"]
+# when sources disagree on how an attempt ended, the most informative failure wins
+ENDED_PRIORITY = {e: i for i, e in enumerate(
+    ["never_built", "discontinued", "closed", "cancelled", "nationalised", "sold", "suspended",
+     "dfi_exit"])}
 
 # DFI status text (lowercase) -> (stage_reached, ended). Unknown statuses fail loudly.
 DFI_STATUS = {
@@ -46,8 +50,9 @@ DFI_STATUS = {
     "hold": ("proposed", None), "suspended": ("financed", "suspended"),
     "implementation": ("financed", None), "active": ("financed", None),
     "portfolio": ("financed", None), "finalisation": ("financed", None),
-    "closed": ("financed", "closed"), "completed": ("financed", "closed"),
-    "exit": ("financed", "closed"), "exited": ("financed", "closed"),
+    # a DFI "closed"/"completed"/"exit" means repaid or sold, not that the business failed
+    "closed": ("financed", "dfi_exit"), "completed": ("financed", "dfi_exit"),
+    "exit": ("financed", "dfi_exit"), "exited": ("financed", "dfi_exit"),
 }
 
 LEGAL_FORMS = re.compile(
@@ -127,7 +132,8 @@ def operator_sources(ops: pl.DataFrame, docs: pl.DataFrame, rules: pl.DataFrame)
                                     ignore_nulls=True).alias("description"))
     fam = match_families(text, rules).unique(["deal_id", "family"]).group_by(
         "deal_id", "family").agg(pl.col("matched").first())
-    years = dict(docs.select("doc_id", "pub_year").iter_rows())
+    years = {d: _year(None if y is None else str(y), min)
+             for d, y in docs.select("doc_id", "pub_year").iter_rows()}
     rows = []
     for r in ops.join(fam, left_on="i", right_on="deal_id").iter_rows(named=True):
         pub = years.get(r["source_doc_id"])
@@ -219,7 +225,9 @@ def build_attempts(sources: pl.DataFrame) -> tuple[pl.DataFrame, pl.DataFrame]:
         pl.col("company").first(),
         pl.col("start_year").min(),
         pl.col("stage_rank").max(),
-        pl.col("ended").drop_nulls().first(), pl.col("ended_year").max(),
+        pl.col("ended").sort_by(pl.col("ended").replace_strict(
+            ENDED_PRIORITY, default=len(ENDED_PRIORITY), return_dtype=pl.Int8)).drop_nulls().first(),
+        pl.col("ended_year").max(),
         pl.col("amount_usd").sum().alias("dfi_amount_usd"),
         pl.len().alias("n_sources"),
         pl.col("source_type").unique().sort().str.join("+").alias("source_types"),

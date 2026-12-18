@@ -58,14 +58,16 @@ def test_unparsed_date_fails_loudly():
 
 
 def test_family_rules_match_whole_words_only():
-    deals = pl.DataFrame({"source": ["a", "a", "a"], "deal_id": ["1", "2", "3"],
-                          "project_name": ["Cashew processing", "Hollywood studios",
-                                           "Kiln-dried timber"],
-                          "company": [None, None, None], "sector": [None, None, None],
-                          "description": [None, None, None]})
+    names = ["Cashew processing", "Hollywood studios", "Kiln-dried timber",
+             "Timber plantation for a pulp mill", "Fruit juice and dairy", "Dried fruit exporter"]
+    n = len(names)
+    deals = pl.DataFrame({"source": ["a"] * n, "deal_id": [str(i) for i in range(n)],
+                          "project_name": names, "company": [None] * n, "sector": [None] * n,
+                          "description": [None] * n})
     rules = pl.read_csv(dfi.SEEDS_DIR / "dfi_family_rules.csv")
     hits = dfi.match_families(deals, rules)
-    assert set(zip(hits["deal_id"], hits["family"])) == {("1", "nuts"), ("3", "wood")}
+    assert set(zip(hits["deal_id"], hits["family"])) == {("0", "nuts"), ("2", "wood"),
+                                                         ("5", "fruit")}
 
 
 def test_ifc_detail_strips_html_and_handles_empty():
