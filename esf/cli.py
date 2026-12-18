@@ -92,6 +92,11 @@ def step_dfi(args) -> None:
     dfi.run(refresh=args.refresh)
 
 
+def step_backtest_attempts(args) -> None:
+    from esf.backtest import attempts
+    attempts.run()
+
+
 def step_rank(args) -> None:
     from esf.rankings import paper_boom
     paper_boom.run()
@@ -120,6 +125,7 @@ STEPS = {
     "wto": step_wto,
     "atlas": step_atlas,
     "dfi": step_dfi,
+    "backtest-attempts": step_backtest_attempts,
     "rank": step_rank,
     "warehouse": step_warehouse,
     "codebook": step_codebook,

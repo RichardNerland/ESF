@@ -1,0 +1,69 @@
+import datetime as dt
+
+import polars as pl
+import pytest
+
+from esf.backtest import attempts as A
+
+
+def test_name_key_drops_legal_forms_and_accents():
+    assert A.name_key("Olam Côte d'Ivoire S.A.R.L.") == A.name_key("OLAM COTE D'IVOIRE SARL")
+    assert A.name_key("Kenya Nut Company Ltd") == "kenya nut"
+    assert A.name_key(None) is None and A.name_key("Ltd.") is None
+
+
+def test_country_resolver_names_codes_aliases():
+    geo = pl.DataFrame({"iso3": ["CIV", "COD"], "iso2": ["CI", "CD"],
+                        "name": ["Côte d’Ivoire", "Democratic Republic of the Congo"],
+                        "short_name": ["Cote d'Ivoire", "DR Congo"]})
+    res = A.country_resolver(geo, pl.DataFrame({"alias": ["Congo, Democratic Republic of"],
+                                                "iso3": ["COD"]}))
+    assert A.resolve_country(["Cote D'Ivoire", None], res) == "CIV"
+    assert A.resolve_country(["Congo, Democratic Republic of", "ZR"], res) == "COD"
+    assert A.resolve_country(["Bujumbura", "CI"], res) == "CIV"   # falls back to the code
+    assert A.resolve_country(["Africa Region", "3A"], res) is None
+
+
+def _deals(**over):
+    base = {"source": "ifu", "deal_id": "1", "project_name": "Cashew Co", "company": "Cashew Co",
+            "country": "Cote d'Ivoire", "country_code": None, "sector": None,
+            "description": "Cashew processing", "status": "exited", "approval_year": 1998,
+            "start_date": None, "end_date": dt.date(2003, 12, 31), "amount_usd": None,
+            "amount": None, "currency": None, "url": None, "outcome_flag": "discontinued"}
+    base.update(over)
+    return pl.DataFrame([base])
+
+
+def test_dfi_sources_stage_and_discontinued():
+    fam = pl.DataFrame({"source": ["ifu"], "deal_id": ["1"], "family": ["nuts"],
+                        "rule": ["x"], "matched": ["Cashew"]})
+    src = A.dfi_sources(_deals(), fam, {"cote d ivoire": "CIV"})
+    r = src.row(0, named=True)
+    assert (r["stage_reached"], r["ended"], r["ended_year"]) == ("financed", "discontinued", 2003)
+    assert r["timing"] == "ex_ante" and r["success_sampled"] is False
+    with pytest.raises(ValueError, match="no stage mapping"):
+        A.dfi_sources(_deals(status="mystery"), fam, {})
+
+
+def test_build_attempts_merges_same_company_across_sources():
+    rows = [
+        {"source_type": "dfi_commitment", "source_name": "ifc", "record_id": "1",
+         "company": "Kenya Nut Company Ltd", "start_year": 2005, "stage_reached": "financed",
+         "success_sampled": False, "timing": "ex_ante", "amount_usd": 5e6},
+        {"source_type": "report_operator", "source_name": "DOC", "record_id": "p3",
+         "company": "Kenya Nut Co.", "start_year": 1974, "stage_reached": "built",
+         "success_sampled": True, "timing": "during", "amount_usd": None},
+        {"source_type": "report_operator", "source_name": "DOC", "record_id": "p4",
+         "company": "Other", "start_year": None, "stage_reached": "built",
+         "success_sampled": True, "timing": "during", "amount_usd": None},
+    ]
+    src = pl.DataFrame([{**{k: None for k in A.SOURCE_SCHEMA}, "family": "nuts",
+                         "country_iso3": "KEN", **r} for r in rows], schema=A.SOURCE_SCHEMA)
+    _, att = A.build_attempts(src)
+    assert att.height == 2
+    knc = att.filter(pl.col("attempt_id") == "KEN:nuts:kenya nut").row(0, named=True)
+    assert knc["n_sources"] == 2 and knc["start_year"] == 1974
+    assert knc["stage_reached"] == "built" and knc["has_unselected_source"]
+    assert knc["source_types"] == "dfi_commitment+report_operator"
+    ep = A.build_episodes(att)
+    assert ep.select("decade", "n_attempts", "n_multi_source").rows() == [(1970, 1, 1)]
