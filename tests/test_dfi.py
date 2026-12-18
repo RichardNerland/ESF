@@ -77,3 +77,30 @@ def test_ifc_detail_strips_html_and_handles_empty():
     assert d == {"ifc_sector": "Fruit processing", "description": "Mango pulp plant",
                  "sponsor": "Olam & Co", "total_project_cost": "12.5 million (USD)"}
     assert dfi.ifc_detail({"ProjectName": None}) == {}
+
+
+IFU_TEXT = """\
+ ALGERIA EXITED PROJECTS
+ Aldaph                                   Pharmaceuticals                      11.4              34.1         0.0        357.2         240                 B     2000 - 2002
+ Altec                                    Engineering                           0.6                           0.6          3.0          50                 C     1971 - 1977*
+ Total 2 exited projects in Algeria                                            22.1              42.6         1.4        402.2         510
+5 | PROJECT PORTFOLIO 2024 - AFRICA
+ CHINA ACTIVE PROJECTS
+ AVK Adv Castings (Anhui)            Casting of steel                     25.8              25.4        32.0        119.6         90            66    B     2011 - #1
+   Xoco Fine Cocoa Nicaragua                  Production of fine cocoa                    B     2008 - 2014
+ African Infrastr. Fund                          Investment in infrastructure         8.6                          6.4      3,471.3                       51     C     2000 - 20149F
+"""
+
+
+def test_parse_ifu_rows_flags_and_indirect():
+    rows = dfi.parse_ifu(IFU_TEXT)
+    assert [r["project_name"] for r in rows] == [
+        "Aldaph", "Altec", "AVK Adv Castings (Anhui)", "Xoco Fine Cocoa Nicaragua",
+        "African Infrastr. Fund"]
+    aldaph, altec, avk, xoco, aif = rows
+    assert aldaph["country"] == "Algeria" and aldaph["status"] == "exited"
+    assert aldaph["approval_year"] == 2000 and aldaph["end_date"] == dt.date(2002, 12, 31)
+    assert aldaph["outcome_flag"] is None and altec["outcome_flag"] == "discontinued"
+    assert avk["status"] == "active" and avk["end_date"] is None and avk["sector"] == "direct"
+    assert xoco["sector"] == "indirect"
+    assert aif["end_date"] == dt.date(2014, 12, 31) and aif["description"] == "Investment in infrastructure"

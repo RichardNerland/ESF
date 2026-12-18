@@ -20,6 +20,12 @@ api_limits:
     min_interval_s: 2.0
   www.ebrd.com:
     min_interval_s: 2.0
+  www.norfund.no:
+    min_interval_s: 2.0
+  impactfund.dk:
+    min_interval_s: 2.0
+  aidstream.s3.us-west-2.amazonaws.com:
+    min_interval_s: 1.0
   unstats.un.org:
     min_interval_s: 1.0
 
@@ -129,3 +135,8 @@ dfi:
     afdb_private: {kind: iati_xml, url: "https://www.afdb.org/sites/default/files/iati/iatinonsovereignprojectsdata.xml"}
     idb_invest: {kind: iati_xml, url: "https://idbinvest.org/sites/default/files/iati_publish_projects.xml"}
     ebrd: {kind: iati_xml, url: "https://www.ebrd.com/content/dam/ebrd_dxp/assets/xml/iati/EBRD_IATI_Activity.xml"}
+    bii: {kind: iati_xml, url: "https://aidstream.s3.us-west-2.amazonaws.com/xml/bii-activities.xml"}  # CC-BY
+    # the file name carries the month; update from https://www.norfund.no/investment-overview/
+    norfund: {kind: norfund_xlsx, url: "https://www.norfund.no/wp-content/uploads/2026/12/Norfunds-Investment-Overview-December-2026.xlsx"}
+    # audited portfolio, every project since 1967; '*' = operation discontinued
+    ifu: {kind: ifu_pdf, url: "https://impactfund.dk/wp-content/uploads/2025/09/30/project-portfolio-2024.pdf", expected_projects: 1366}

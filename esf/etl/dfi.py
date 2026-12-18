@@ -5,13 +5,17 @@ main defence against survivorship bias (PRD 9.4). Two source kinds, set in confi
 
 - finances_one: World Bank "Finances One" datasets (IFC investment projects, MIGA guarantees),
   JSON paged by `top`/`skip` (1,000 rows per call, total in `count`).
+- norfund_xlsx: Norfund's investment overview (status Active/Exit, commitments since 1998).
+- ifu_pdf: IFU's audited project portfolio (every project since 1967, active and exited,
+  `*` = operation discontinued), parsed from `pdftotext -layout` text.
 - iati_xml: an IATI activity file (AfDB private sector, IDB Invest, EBRD, and bilateral DFIs
   that publish to IATI). Status codes: 1 pipeline, 2 implementation, 3 finalisation,
   4 closed, 5 cancelled, 6 suspended.
 
 Output (Parquet + DuckDB view)
 - dfi_deals: source, deal_id, project_name, company, country, country_code, sector, description,
-  status, approval_year, start_date, end_date, amount_usd, amount, currency, url.
+  status, approval_year, start_date, end_date, amount_usd, amount, currency, url,
+  outcome_flag (e.g. "discontinued" when the source says the operation failed).
 - dfi_deal_families: deals matched to a backtest family by seeds/dfi_family_rules.csv
   (keyword rules, reviewed), with the rule that matched.
 """
@@ -36,6 +40,7 @@ DEAL_SCHEMA = {
     "country": pl.Utf8, "country_code": pl.Utf8, "sector": pl.Utf8, "description": pl.Utf8,
     "status": pl.Utf8, "approval_year": pl.Int32, "start_date": pl.Date, "end_date": pl.Date,
     "amount_usd": pl.Float64, "amount": pl.Float64, "currency": pl.Utf8, "url": pl.Utf8,
+    "outcome_flag": pl.Utf8,
 }
 IATI_STATUS = {"1": "pipeline", "2": "implementation", "3": "finalisation", "4": "closed",
                "5": "cancelled", "6": "suspended"}
@@ -75,6 +80,7 @@ def ifc_row(r: dict) -> dict:
                             or r.get("ifc_approval_date")),
         "end_date": None, "amount_usd": amount_m * 1e6 if amount_m is not None else None,
         "amount": None, "currency": "USD", "url": r.get("project_url"),
+        "outcome_flag": None,
     }
 
 
@@ -88,7 +94,7 @@ def miga_row(r: dict) -> dict:
         "approval_year": start.year if start else None, "start_date": start,
         "end_date": _date(r.get("project_expiration_date")),
         "amount_usd": r.get("gross_issued_amount"), "amount": None, "currency": "USD",
-        "url": r.get("project_links"),
+        "url": r.get("project_links"), "outcome_flag": None,
     }
 
 
@@ -205,9 +211,101 @@ def parse_iati(xml_bytes: bytes) -> list[dict]:
             "end_date": _date(dates.get("4") or dates.get("3") or dates.get("end-actual")
                               or dates.get("end-planned")),
             "amount_usd": amount if currency == "USD" else None, "amount": amount,
-            "currency": currency, "url": None,
+            "currency": currency, "url": None, "outcome_flag": None,
         })
     return out
+
+
+# --- Norfund --------------------------------------------------------------------------------
+
+def parse_norfund(path: Path) -> list[dict]:
+    import openpyxl
+
+    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+
+    def sheet(name: str) -> list[dict]:
+        rows = wb[name].iter_rows(values_only=True)
+        header = [str(h).strip() if h else "" for h in next(rows)]
+        return [dict(zip(header, r)) for r in rows if any(v is not None for v in r)]
+
+    countries: dict[str, tuple[float, str]] = {}
+    for r in sheet("Investments by country"):
+        share, country = r.get("Country share") or 0, r.get("Country of operations")
+        if r["Investee"] not in countries or share > countries[r["Investee"]][0]:
+            countries[r["Investee"]] = (share, country)
+    out = []
+    for i, r in enumerate(sheet("Investments by instrument")):
+        committed = r.get("Committed Date")
+        committed = committed.date() if hasattr(committed, "date") else None
+        usd = (r.get("Commitment (USD)") or 0) or -(r.get("Invested (USD) - Exits only") or 0)
+        country = countries.get(r["Investee"], (0, None))[1]
+        out.append({
+            "deal_id": f"{r['Investee']}|{committed}|{r.get('Instrument')}|{i}",
+            "project_name": r["Investee"], "company": r["Investee"],
+            "country": None if country == "No Country Distribution" else country,
+            "country_code": None, "sector": r.get("Sector"),
+            "description": r.get("Sub-Sector"),   # NACE-style text, specific enough to match
+            "status": r.get("Status"), "approval_year": committed.year if committed else None,
+            "start_date": committed, "end_date": None, "amount_usd": usd or None,
+            "amount": None, "currency": r.get("Contract Currency"), "url": None,
+            "outcome_flag": None,
+        })
+    return out
+
+
+# --- IFU --------------------------------------------------------------------------------------
+
+IFU_SECTION = re.compile(r"^\s*(?P<place>\S.*?) (?P<kind>ACTIVE|EXITED) PROJECTS\s*$")
+# the row ends with "[ESG] 1995 - 2003<flags>" or "2009 - <flags>" (active); flags may hold
+# '*' (operation discontinued), '#n' (holding company), 'F' (fund), '^' (PDP), digits, '¤'.
+IFU_TAIL = re.compile(r"\s(?:(?P<esg>A|B\+|B|C)\s+)?(?P<y0>(?:19|20)\d\d) - ?"
+                      r"(?P<y1>(?:19|20)\d\d)?(?P<flags>\s?[*#F^¤\d]\S*)?\s*$")
+IFU_NUM = re.compile(r"^[\d.,]+$")
+
+
+def parse_ifu(text: str) -> list[dict]:
+    """IFU project-portfolio text (pdftotext -layout) -> one row per project.
+
+    Rows are split on runs of 2+ spaces: name, activity, then numeric columns, then the
+    period. Lines that do not end in a period (headers, totals, wrapped text) are skipped.
+    Indented rows are the report's italic "indirect projects": financed through a parent
+    company whose row carries the money, and left out of the report's own project counts.
+    """
+    out, place, kind = [], None, None
+    for line in text.splitlines():
+        sec = IFU_SECTION.match(line)
+        if sec and sec.group("place") == sec.group("place").upper():
+            place, kind = sec.group("place").strip().title(), sec.group("kind").lower()
+            continue
+        if place is None or line.lstrip().startswith("Total "):
+            continue
+        tail = IFU_TAIL.search(line)
+        if not tail:
+            continue
+        cells = [c for c in re.split(r"\s{2,}", line[:tail.start()].strip()) if c]
+        if len(cells) < 2 or IFU_NUM.match(cells[0]) or IFU_NUM.match(cells[1]):
+            continue
+        name, activity = cells[0], cells[1]
+        indirect = len(line) - len(line.lstrip(" ")) >= 2
+        y0, y1, flags = int(tail.group("y0")), tail.group("y1"), tail.group("flags") or ""
+        out.append({
+            "deal_id": f"{place}|{name}|{y0}|{len(out)}",
+            "project_name": name, "company": name, "country": place, "country_code": None,
+            "sector": "indirect" if indirect else "direct", "description": activity,
+            "status": kind, "approval_year": y0, "start_date": None,
+            "end_date": dt.date(int(y1), 12, 31) if y1 else None,
+            "amount_usd": None, "amount": None, "currency": "DKK", "url": None,
+            "outcome_flag": "discontinued" if "*" in flags else None,
+        })
+    return out
+
+
+def pdf_layout_text(pdf: Path) -> str:
+    import subprocess
+
+    res = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True,
+                         text=True, check=True)
+    return res.stdout
 
 
 # --- families -------------------------------------------------------------------------------
@@ -248,6 +346,19 @@ def run(*, refresh: bool = False, only: list[str] | None = None) -> dict[str, Pa
             if spec.get("detail_industries"):
                 details = fetch_ifc_details(raw_rows, spec["detail_industries"],
                                             raw / f"{name}_details", refresh)
+        elif spec["kind"] == "norfund_xlsx":
+            path = http.download(spec["url"], raw / name / Path(spec["url"]).name,
+                                 refresh=refresh)
+            rows = parse_norfund(path)
+        elif spec["kind"] == "ifu_pdf":
+            path = http.download(spec["url"], raw / name / Path(spec["url"]).name,
+                                 refresh=refresh)
+            rows = parse_ifu(pdf_layout_text(path))
+            direct = sum(r["sector"] == "direct" for r in rows)
+            expected = spec["expected_projects"]
+            if abs(direct - expected) > 0.03 * expected:
+                raise RuntimeError(f"IFU: parsed {direct} direct projects, the report says "
+                                   f"{expected}")
         elif spec["kind"] == "iati_xml":
             path = http.download(spec["url"], raw / name / Path(spec["url"]).name,
                                  refresh=refresh)
