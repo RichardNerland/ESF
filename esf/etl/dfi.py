@@ -243,6 +243,8 @@ def parse_norfund(path: Path) -> list[dict]:
     for i, r in enumerate(sheet("Investments by instrument")):
         committed = r.get("Committed Date")
         committed = committed.date() if hasattr(committed, "date") else None
+        if committed and committed.year < 1997:      # Norfund began in 1997; 1900 = blank cell
+            committed = None
         usd = (r.get("Commitment (USD)") or 0) or -(r.get("Invested (USD) - Exits only") or 0)
         country = countries.get(r["Investee"], (0, None))[1]
         out.append({
