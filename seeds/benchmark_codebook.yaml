@@ -23,6 +23,10 @@ conventions:
   - Numbers read from chart labels count only when the label clearly belongs to one bar or slice in the extracted text; otherwise skip them.
   - Borderline values are recorded with confidence below 0.5 and a note saying why, rather than dropped.
   - "Not reported is not zero: if the report does not give a variable, record nothing for it."
+  # Added after the second-corpus QA sample (2026-12-17).
+  - Loss or default rates built by applying assumed haircuts, provisioning percentages or other stated assumptions are basis "modelled", not "observed".
+  - "Volume is not mass: per-m3 figures (jobs, capex, energy, prices) go in per-tonne fields only with a density the report gives; otherwise leave value empty and keep the per-m3 figure in the quote."
+  - "Power is not energy: kW (or MW) ratings never go in energy_kwh_per_mt; only kWh (or MJ/GJ converted to kWh) per tonne of output does."
 
 context:
   # Extract these alongside every value so it can be matched to a venture node.
