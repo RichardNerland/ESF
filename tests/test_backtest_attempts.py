@@ -87,3 +87,10 @@ def test_year_ranges_and_bad_text():
     assert A._year(" ", min) is None
     with pytest.raises(ValueError):
         A._year("mid-eighties", min)
+
+
+def test_dfi_completed_is_an_exit_not_a_failure():
+    fam = pl.DataFrame({"source": ["ifu"], "deal_id": ["1"], "family": ["nuts"],
+                        "rule": ["x"], "matched": ["Cashew"]})
+    r = A.dfi_sources(_deals(status="Completed", outcome_flag=None), fam, {}).row(0, named=True)
+    assert r["ended"] == "dfi_exit"

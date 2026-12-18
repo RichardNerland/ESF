@@ -46,8 +46,9 @@ DFI_STATUS = {
     "hold": ("proposed", None), "suspended": ("financed", "suspended"),
     "implementation": ("financed", None), "active": ("financed", None),
     "portfolio": ("financed", None), "finalisation": ("financed", None),
-    "closed": ("financed", "closed"), "completed": ("financed", "closed"),
-    "exit": ("financed", "closed"), "exited": ("financed", "closed"),
+    # a DFI "closed"/"completed"/"exit" means repaid or sold, not that the business failed
+    "closed": ("financed", "dfi_exit"), "completed": ("financed", "dfi_exit"),
+    "exit": ("financed", "dfi_exit"), "exited": ("financed", "dfi_exit"),
 }
 
 LEGAL_FORMS = re.compile(
