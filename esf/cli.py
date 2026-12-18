@@ -87,6 +87,16 @@ def step_atlas(args) -> None:
         log.warning("atlas step skipped: %s", exc)
 
 
+def step_dfi(args) -> None:
+    from esf.etl import dfi
+    dfi.run(refresh=args.refresh)
+
+
+def step_backtest_attempts(args) -> None:
+    from esf.backtest import attempts
+    attempts.run()
+
+
 def step_atlas_history(args) -> None:
     from esf.etl import atlas_history
     atlas_history.run(refresh=args.refresh)
@@ -95,6 +105,16 @@ def step_atlas_history(args) -> None:
 def step_backtest_outcomes(args) -> None:
     from esf.backtest import outcomes
     outcomes.run()
+
+
+def step_backtest_screens(args) -> None:
+    from esf.backtest import screens
+    screens.run()
+
+
+def step_backtest_site(args) -> None:
+    from esf.backtest import site
+    site.run()
 
 
 def step_rank(args) -> None:
@@ -124,8 +144,12 @@ STEPS = {
     "wdi": step_wdi,
     "wto": step_wto,
     "atlas": step_atlas,
+    "dfi": step_dfi,
+    "backtest-attempts": step_backtest_attempts,
     "atlas-history": step_atlas_history,
     "backtest-outcomes": step_backtest_outcomes,
+    "backtest-screens": step_backtest_screens,
+    "backtest-site": step_backtest_site,
     "rank": step_rank,
     "warehouse": step_warehouse,
     "codebook": step_codebook,

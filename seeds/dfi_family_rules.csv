@@ -1,0 +1,22 @@
+family,pattern,unless,note
+nuts,\bcashews?\b,,"traders (Olam, ETG) match too: commodity houses that process cashew"
+nuts,\bmacadamias?\b,,
+nuts,\bshea\b,,
+nuts,\b(?:ground|pea)nuts?\b,,
+nuts,\b(?:almonds?|hazelnuts?|walnuts?|pistachios?|pecans?|brazil nuts?)\b,,
+nuts,\b(?:coconuts?|desiccated coconut)\b,,
+fruit,\bmango(?:e?s)?\b,,
+fruit,\bpineapples?\b,,
+fruit,\bavocados?\b,,
+fruit,\b(?:blue|straw|rasp|black|cran)berr(?:y|ies)\b,,
+fruit,\b(?:kiwi ?fruits?|kiwis|papayas?|passion ?fruits?|guavas?)\b,,
+fruit,\b(?:dried|dehydrated|frozen|processed|tropical|fresh|exotic) fruits?\b,\bfresh fruit bunch|\bpalm oil\b,palm "fresh fruit bunches" are not fruit exports
+fruit,\bfruits? (?:processing|processor|exports?|exporter|pulp|puree|preserves|canning|cannery|packing)\b,,
+wood,\bsaw ?mills?\b,,
+wood,\bplywood\b,,
+wood,\bveneers?\b,,
+wood,\b(?:timber|lumber)\b,\bpulp\b|\bpaper\b|\bcellulose\b,pulp and paper are outside the wood family (HS 47-48)
+wood,\bfurniture\b,,
+wood,\b(?:particle ?boards?|MDF|OSB|fibreboard|fiberboard|chipboard)\b,,
+wood,\bwood(?:en)? (?:products?|processing|flooring|panels?|doors|windows|mouldings?|furniture)\b,,
+wood,\bkiln[- ]dried\b,,
