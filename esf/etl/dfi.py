@@ -317,7 +317,8 @@ def pdf_layout_text(pdf: Path) -> str:
 # --- families -------------------------------------------------------------------------------
 
 def match_families(deals: pl.DataFrame, rules: pl.DataFrame) -> pl.DataFrame:
-    """Deals x rules where the rule's regex (case-insensitive) hits the deal's own text.
+    """Deals x rules where the rule's regex (case-insensitive) hits the deal's own text and its
+    optional `unless` regex does not.
 
     Only project name, company and description are searched: sector labels are taxonomies
     ("Agribusiness & Forestry") that would match every deal in a broad class.
@@ -328,9 +329,10 @@ def match_families(deals: pl.DataFrame, rules: pl.DataFrame) -> pl.DataFrame:
     hits = []
     for rule in rules.iter_rows(named=True):
         rx = re.compile(rule["pattern"], re.IGNORECASE)
+        unless = re.compile(rule["unless"], re.IGNORECASE) if rule.get("unless") else None
         for r in text.iter_rows(named=True):
             m = rx.search(r["text"] or "")
-            if m:
+            if m and not (unless and unless.search(r["text"] or "")):
                 hits.append({"source": r["source"], "deal_id": r["deal_id"],
                              "family": rule["family"], "rule": rule["pattern"],
                              "matched": m.group(0)})

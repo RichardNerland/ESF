@@ -137,6 +137,8 @@ dfi:
     ebrd: {kind: iati_xml, url: "https://www.ebrd.com/content/dam/ebrd_dxp/assets/xml/iati/EBRD_IATI_Activity.xml"}
     bii: {kind: iati_xml, url: "https://aidstream.s3.us-west-2.amazonaws.com/xml/bii-activities.xml"}  # CC-BY
     # the file name carries the month; update from https://www.norfund.no/investment-overview/
+    # norfund.no answers scripted downloads with 403: save the file by hand from that page's
+    # "Download here" link into data/raw/dfi/norfund/ (same file name); the loader then uses it.
     norfund: {kind: norfund_xlsx, url: "https://www.norfund.no/wp-content/uploads/2026/12/Norfunds-Investment-Overview-December-2026.xlsx"}
     # audited portfolio, every project since 1967; '*' = operation discontinued
     ifu: {kind: ifu_pdf, url: "https://impactfund.dk/wp-content/uploads/2025/09/30/project-portfolio-2024.pdf", expected_projects: 1366}
