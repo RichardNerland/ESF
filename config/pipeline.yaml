@@ -45,6 +45,11 @@ wdi:
     EG.ELC.ACCS.ZS: electricity_access_pct
     LP.LPI.OVRL.XQ: lpi_overall
     NE.EXP.GNFS.CD: exports_gns_usd
+  # Official exchange rate (LCU per USD, period average), from 1960 so old feasibility
+  # studies can be converted (esf/extraction/native.py).
+  fx_first_year: 1960
+  fx_indicators:
+    PA.NUS.FCRF: lcu_per_usd
   # Electricity cost is not in WDI (Doing Business was discontinued). TODO Phase 2.
 
 wto:
