@@ -92,6 +92,11 @@ def step_atlas_history(args) -> None:
     atlas_history.run(refresh=args.refresh)
 
 
+def step_backtest_outcomes(args) -> None:
+    from esf.backtest import outcomes
+    outcomes.run()
+
+
 def step_rank(args) -> None:
     from esf.rankings import paper_boom
     paper_boom.run()
@@ -120,6 +125,7 @@ STEPS = {
     "wto": step_wto,
     "atlas": step_atlas,
     "atlas-history": step_atlas_history,
+    "backtest-outcomes": step_backtest_outcomes,
     "rank": step_rank,
     "warehouse": step_warehouse,
     "codebook": step_codebook,
