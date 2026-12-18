@@ -29,7 +29,8 @@ from pathlib import Path
 
 import polars as pl
 
-from esf.config import SEEDS_DIR, paths
+from esf.backtest import survivorship
+from esf.config import REPO_ROOT, SEEDS_DIR, paths
 from esf.etl.dfi import match_families
 
 log = logging.getLogger(__name__)
@@ -248,7 +249,8 @@ def run() -> dict[str, Path]:
     pq = paths().parquet
     read = lambda t: pl.read_parquet(pq / t / "*.parquet")
     rules = pl.read_csv(SEEDS_DIR / "dfi_family_rules.csv")
-    resolver = country_resolver(read("dim_geography"),
+    geo = read("dim_geography")
+    resolver = country_resolver(geo,
                                 pl.read_csv(SEEDS_DIR / "country_aliases.csv"))
     sources = pl.concat([
         dfi_sources(read("dfi_deals"), read("dfi_deal_families"), resolver),
@@ -262,9 +264,12 @@ def run() -> dict[str, Path]:
                     unresolved["country_text"].drop_nulls().unique().head(8).to_list())
     keyed, attempts = build_attempts(sources)
     episodes = build_episodes(attempts)
-    out = {}
+    strata = survivorship.estimate(attempts, dict(geo.select("iso3", "region_name").iter_rows()))
+    report = REPO_ROOT / "reports" / "backtest_survivorship_pilot.csv"
+    strata.with_columns(pl.col("n_hat", "n_hat_se", "detection_weight").round(2)).write_csv(report)
+    out = {"survivorship_report": report}
     for table, df in (("backtest_attempt_sources", keyed), ("backtest_attempts", attempts),
-                      ("backtest_episodes", episodes)):
+                      ("backtest_episodes", episodes), ("backtest_survivorship", strata)):
         dest = pq / table / "data.parquet"
         dest.parent.mkdir(parents=True, exist_ok=True)
         df.write_parquet(dest)

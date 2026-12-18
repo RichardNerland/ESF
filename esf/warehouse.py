@@ -25,6 +25,7 @@ TABLES = {
     "backtest_attempt_sources": "backtest_attempt_sources/*.parquet",
     "backtest_attempts": "backtest_attempts/*.parquet",
     "backtest_episodes": "backtest_episodes/*.parquet",
+    "backtest_survivorship": "backtest_survivorship/*.parquet",
     "dim_geography": "dim_geography/*.parquet",
     "dim_product_crosswalk": "dim_product_crosswalk/*.parquet",
     "conversion_templates": "conversion_templates/*.parquet",
