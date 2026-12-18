@@ -77,8 +77,12 @@ def resolve_doc_ids(raw: pl.DataFrame, docs: pl.DataFrame) -> pl.DataFrame:
     """Replace a source_doc_id that is a registered local_file with that file's doc_id."""
     if raw.is_empty() or "source_doc_id" not in raw.columns:
         return raw
-    by_file = {r["local_file"]: r["doc_id"] for r in docs.iter_rows(named=True)
-               if r["local_file"]}
+    by_file = {}
+    for r in docs.iter_rows(named=True):
+        if r["local_file"]:
+            # extraction CSVs name the PDF by its file name; local_file may include a subfolder
+            by_file[r["local_file"]] = r["doc_id"]
+            by_file[r["local_file"].rsplit("/", 1)[-1]] = r["doc_id"]
     return raw.with_columns(pl.col("source_doc_id").replace(by_file))
 
 
