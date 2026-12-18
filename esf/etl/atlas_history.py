@@ -1,13 +1,19 @@
 """Growth Lab Atlas long trade histories (bulk files on Harvard Dataverse) -> Parquet.
 
 For the backtest (PRD section 9) we need exports by country x product x year for every country
-over decades: HS92 from 1995 and SITC rev. 2 from 1962. The GraphQL API would take about 1,400
+over decades: HS92 from 1995 and SITC rev. 2 from 1962. HS12 (2012+) splits codes HS92 lumps
+together, e.g. cashew in shell (080131) vs kernels (080132). The GraphQL API would take about 1,400
 requests for that; the Growth Lab asks bulk users to use the downloads instead. Licence: CC0
 (cite the Atlas when publishing).
 
 File ids change with each dataset version, so they are resolved at run time from the Dataverse
 dataset API and pinned in a manifest written next to the downloads (dataset DOI, version, file
 ids, sizes). Product and country codes are read as text so leading zeros survive.
+
+Disk: the bulk CSVs are large (the HS92 6-digit file is ~1 GB) and Parquet holds the same rows
+in a fraction of the space. With `keep_raw: false` a CSV is deleted once its Parquet is written
+and its row count recorded; Dataverse keeps the original. A rerun skips any table whose Parquet
+was built from the same Dataverse version and file id (see `up_to_date`).
 
 Outputs (Parquet + DuckDB views)
 - atlas_hist_hs92_4, atlas_hist_hs92_6, atlas_hist_sitc_4: country x product x year
@@ -27,7 +33,8 @@ from esf.config import paths, settings
 
 log = logging.getLogger(__name__)
 
-TEXT_COLUMNS = ("country_iso3_code", "product_hs92_code", "product_sitc_code", "code",
+TEXT_COLUMNS = ("country_iso3_code", "product_hs92_code", "product_hs12_code",
+                "product_sitc_code", "code",
                 "iso3_code", "parent_id", "product_id", "country_id")
 
 
@@ -71,10 +78,19 @@ def to_parquet(csv_path: Path, dest: Path) -> int:
     return pl.scan_parquet(dest).select(pl.len()).collect().item()
 
 
+def up_to_date(new: dict, old: dict | None, parquet_exists: bool) -> bool:
+    """A table needs no download when its Parquet came from the same Dataverse file version."""
+    return (parquet_exists and old is not None and "rows" in old
+            and all(old.get(k) == new[k] for k in ("doi", "version", "id")))
+
+
 def run(*, refresh: bool = False, tables: list[str] | None = None) -> dict[str, Path]:
     cfg = settings()["atlas_history"]
     raw = paths().raw / "atlas_history"
     api = cfg["dataverse_api"]
+    keep_raw = bool(cfg.get("keep_raw", True))
+    manifest_path = raw / "manifest.json"
+    previous = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
 
     def fetch_dataset(doi: str) -> dict:
         payload, _ = http.get_json_cached(f"{api}/datasets/:persistentId/", raw / "meta",
@@ -86,16 +102,25 @@ def run(*, refresh: bool = False, tables: list[str] | None = None) -> dict[str, 
     out = {}
     for table in wanted:
         m = manifest[table]
+        dest = paths().parquet / table / "data.parquet"
+        if not refresh and up_to_date(m, previous.get(table), dest.exists()):
+            m["rows"] = previous[table]["rows"]
+            log.info("%s: up to date (v%s, %d rows)", table, m["version"], m["rows"])
+            out[table] = dest
+            continue
         csv_path = raw / f"v{m['version']}" / m["file"]
         http.download(f"{api}/access/datafile/{m['id']}", csv_path, refresh=refresh,
                       params={"format": "original"})
         if m["size"] and csv_path.stat().st_size != int(m["size"]):
             raise RuntimeError(f"{csv_path.name}: {csv_path.stat().st_size} bytes, "
                                f"Dataverse says {m['size']}; delete it and rerun")
-        dest = paths().parquet / table / "data.parquet"
         n = to_parquet(csv_path, dest)
         m["rows"] = n
         log.info("%s: %d rows from %s v%s (file %s)", table, n, m["doi"], m["version"], m["id"])
         out[table] = dest
-    (raw / "manifest.json").write_text(json.dumps(manifest, indent=2))
+        manifest_path.write_text(json.dumps({**previous, **manifest}, indent=2))
+        if not keep_raw:
+            csv_path.unlink()
+            log.info("%s: deleted %s (Parquet holds it; keep_raw is false)", table, csv_path.name)
+    manifest_path.write_text(json.dumps({**previous, **manifest}, indent=2))
     return out

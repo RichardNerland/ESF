@@ -3,8 +3,13 @@
 PRD v1.2 section 9.5. Each entry states a pattern, the evidence, and what it should change in our
 priors. The evidence comes from the backtest tables (`reports/backtest_calibration_pilot.csv`,
 `backtest_attempts`, `backtest_attempt_screens`) and from documented attempts, each with a page
-reference. The pilot covers three families (nuts, fruit, wood). Trade outcomes run from 1995,
-and booms are judged at +10 years (world share ≥ 1%, ≥ 3× the starting share, ≥ $25M).
+reference. The pilot covers three families (nuts, fruit, wood), plus cashew split into in-shell
+nuts and kernels (HS12, 2012 onward). Trade outcomes run from 1995. Booms are judged at +10
+years under two definitions:
+
+- **Big:** world share ≥ 1%, ≥ 3× the starting share, ≥ $25M.
+- **Growth:** ≥ 2× the starting share (floored at 0.05%), ≥ $100M, with no 1% bar. This catches
+  real upgrading that stays below world scale.
 
 Read the rates as descriptive. Base years overlap, so country-year counts overstate the
 independent evidence, and the attempt lists still over-represent a few countries (Ghana for
@@ -24,16 +29,33 @@ For wood, log exporters had **no** processed-wood boom.
 | Nuts | 151 | 14 | 9.3% | 0.64% | 14.5× |
 | Wood | 214 | 0 | 0.0% | 0.46% | 0× |
 
-**But the wood result depends on the threshold.** Gabon banned log exports in 2010. Its
-processed-wood exports rose from about $182M (2009) to about $794M (2021), and its world share
-from 0.17% to 0.39%. That is real upgrading, but below the 1% bar. Ghana went the other way:
-0.54% in 2005, 0.04% in 2024. The four wood booms since 1995 are China, Viet Nam, Türkiye and the
-Philippines, none of them a major tropical-log exporter at the start.
+**The wood result depends on the threshold.** Gabon banned log exports in 2010. Its
+processed-wood exports rose from about $182M (2009) to about $607M ten years later, and its world
+share from 0.17% to 0.41%. That is real upgrading, but below the 1% bar. Ghana went the other
+way: 0.54% in 2005, 0.16% in 2015. The four big wood booms since 1995 are China, Viet Nam,
+Türkiye and the Philippines, none of them a major tropical-log exporter at the start.
 
-**Prior adjustment.** In fruit and nuts, treat a raw-material base as strong evidence of
-plausibility. In wood, do not: a log base plus a ban can grow processed exports several-fold,
-but it does not by itself make a country a world-scale exporter within a decade. Size wood cases
-to growth of a few hundred million dollars, not to a world-share jump.
+Under the growth definition, a log base does help in wood, though far less than in fruit and
+nuts. Gabon counts as a growth boom from 2009, and Cameroon from 1995.
+
+| Wood, growth definition | Country-years | Growth booms | Rate | Base rate | Lift |
+|---|---|---|---|---|---|
+| Raw-material exporter | 214 | 14 | 6.5% | 3.3% | 2.0× |
+| Already exports a little | 853 | 102 | 12.0% | 3.3% | 3.6× |
+| Regional peers ≥ 5% | 2,245 | 107 | 4.8% | 3.3% | 1.4× |
+
+**Cashew kernels confirm the pattern on the processing step itself.** HS12 separates kernels
+(080132) from in-shell nuts (080131) from 2012. Among country-years that held at least 1% of
+world in-shell exports, 5 of 25 went on to a big kernel boom within 10 years (20% against a base
+of 0.9%, 21.7×). These were Côte d'Ivoire (0.65% of world kernel exports in 2012, 10.1% in 2024),
+Ghana, Benin and Nigeria. Tanzania, the largest raw exporter in the attempts log, did not
+(0.69% in 2012, 0.55% in 2024). The HS12 base years with a 10-year outcome are only 2012–2014,
+so treat these as a few cases, not a rate.
+
+**Prior adjustment.** In fruit, nuts and cashew, treat a raw-material base as strong evidence of
+plausibility. In wood, treat it as weak evidence: a log base plus a ban can grow processed
+exports several-fold, but it does not by itself make a country a world-scale exporter within a
+decade. Size wood cases to growth of a few hundred million dollars, not to a world-share jump.
 
 ## 2. A small existing export of the processed product is the most consistent signal
 
@@ -47,8 +69,9 @@ is cheap to check in trade data and travels across families.
 ## 3. Regional peers add little
 
 **Pattern.** Having neighbours that together hold at least 5% of world processed exports lifts
-the boom rate only 1.3–1.7×. For cashew in HS92 (in-shell and kernels together), it lowers it
-(0.5×).
+the boom rate only 1.3–1.7× (1.4× for wood growth booms). For cashew it lowers it: 0.5× in HS92
+(in-shell and kernels together) and 0.3× for kernels in HS12, where Viet Nam's dominance of
+Asia's kernel trade makes every Asian country pass the screen.
 
 **Prior adjustment.** Do not count a regional cluster as plausibility evidence on its own.
 Neighbours are as likely to be competitors for the same raw material as a source of spillovers.
@@ -110,10 +133,8 @@ bilateral DFIs.
 
 ## Open items for the next entries
 
-- **Cashew kernels.** HS92 cannot separate kernels from in-shell nuts. An HS2012 series
-  (080131 / 080132, 2012 onward) would let entry 1 be tested on the processing step itself.
-- **Wood coverage.** Add Chile, Brazil and Uganda plantation-wood attempts, and test a growth
-  threshold alongside the world-share bar (see entry 1).
+- **Cashew before 2012.** HS12 starts in 2012, and most logged cashew attempts started earlier.
+  Comtrade's HS2007 series (2007 onward) or BACI would extend the kernel series back five years.
 - **Attempt-level calibration.** `backtest_attempt_screens` scores each attempt's screens at
-  start_year − 1 against the industry's outcome. Once the cashew HS issue is fixed, report its
-  Brier score by family.
+  start_year − 1 against the industry's outcome under both boom definitions. Report its Brier
+  score by family once the second search round is in.

@@ -82,6 +82,8 @@ def test_search_sources_validates_and_maps():
     assert r["source_type"] == "search_case_study" and r["success_sampled"] is None
     with pytest.raises(ValueError, match="row 2"):
         A.search_sources(raw.with_columns(timing=pl.lit("later")), "fruit")
+    r2 = A.search_sources(raw, "fruit__r2").row(0, named=True)    # a later search round
+    assert r2["family"] == "fruit" and r2["record_id"] != r["record_id"]
 
 
 def test_year_ranges_and_bad_text():

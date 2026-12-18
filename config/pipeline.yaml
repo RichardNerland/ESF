@@ -146,19 +146,24 @@ dfi:
     ifu: {kind: ifu_pdf, url: "https://impactfund.dk/wp-content/uploads/2025/09/30/project-portfolio-2024.pdf", expected_projects: 1366}
 atlas_history:
   # Growth Lab bulk trade files on Harvard Dataverse (CC0; cite the Atlas). Long histories for
-  # the backtest (PRD section 9): HS92 1995+, SITC rev. 2 1962+. File ids are resolved per run.
+  # the backtest (PRD section 9): HS92 1995+, SITC rev. 2 1962+, HS12 2012+. File ids are
+  # resolved per run.
   dataverse_api: https://dataverse.harvard.edu/api
+  keep_raw: false            # delete each bulk CSV once its Parquet is written (Dataverse keeps it)
   datasets:
     hs92: doi:10.7910/DVN/T4CHWJ          # International Trade Data (HS, 92)
+    hs12: doi:10.7910/DVN/YAVJDF          # International Trade Data (HS, 12): splits cashew 0801.31/.32
     sitc: doi:10.7910/DVN/H8SFD2          # International Trade Data (SITC, Rev. 2)
     classifications: doi:10.7910/DVN/3BAL1O
   files:
     atlas_hist_hs92_4: {dataset: hs92, file: hs92_country_product_year_4.csv}
     atlas_hist_hs92_6: {dataset: hs92, file: hs92_country_product_year_6.csv}
     atlas_hist_sitc_4: {dataset: sitc, file: sitc_country_product_year_4.csv}
+    atlas_hist_hs12_6: {dataset: hs12, file: hs12_country_product_year_6.csv}   # ~460 MB
     atlas_hist_hs92_world_4: {dataset: hs92, file: hs92_product_year_4.csv}
     atlas_hist_sitc_world_4: {dataset: sitc, file: sitc_product_year_4.csv}
     atlas_hist_product_hs92: {dataset: classifications, file: product_hs92.csv}
+    atlas_hist_product_hs12: {dataset: classifications, file: product_hs12.csv}
     atlas_hist_product_sitc: {dataset: classifications, file: product_sitc.csv}
     atlas_hist_country: {dataset: classifications, file: location_country.csv}
 
@@ -171,6 +176,10 @@ backtest:
     share_multiple: 3.0      # ... and at least 3x its share at t
     share_floor: 0.001       # share at t is floored at 0.1% so tiny bases don't all boom
     value_min_usd: 25000000  # ... and exports at t+h are at least $25M (current USD)
+    growth:                  # second definition (grow_t{h}): growth without the 1% share bar
+      share_multiple: 2.0      # world share at t+h >= 2x the share at t ...
+      share_floor: 0.0005      # ... floored at 0.05%, so growth from nothing must reach 0.1%
+      value_min_usd: 100000000 # ... and exports at t+h are at least $100M (current USD)
   screens:                   # a-priori screens at t (esf/backtest/screens.py)
     feedstock_share_min: 0.01  # holds >= 1% of world exports of the family's raw role
     nascent_min: 0.0005        # already holds >= 0.05% of the target role (and < share_min)
