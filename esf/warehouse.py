@@ -20,6 +20,8 @@ TABLES = {
     "atlas_products": "atlas_products/*.parquet",
     "atlas_country_year": "atlas_country_year/*.parquet",
     "atlas_country_product_year": "atlas_country_product_year/*.parquet",
+    "dfi_deals": "dfi_deals/*.parquet",
+    "dfi_deal_families": "dfi_deal_families/*.parquet",
     "dim_geography": "dim_geography/*.parquet",
     "dim_product_crosswalk": "dim_product_crosswalk/*.parquet",
     "conversion_templates": "conversion_templates/*.parquet",

@@ -87,6 +87,11 @@ def step_atlas(args) -> None:
         log.warning("atlas step skipped: %s", exc)
 
 
+def step_dfi(args) -> None:
+    from esf.etl import dfi
+    dfi.run(refresh=args.refresh)
+
+
 def step_rank(args) -> None:
     from esf.rankings import paper_boom
     paper_boom.run()
@@ -114,6 +119,7 @@ STEPS = {
     "wdi": step_wdi,
     "wto": step_wto,
     "atlas": step_atlas,
+    "dfi": step_dfi,
     "rank": step_rank,
     "warehouse": step_warehouse,
     "codebook": step_codebook,

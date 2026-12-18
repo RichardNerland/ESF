@@ -10,6 +10,16 @@ api_limits:
     min_interval_s: 0.2
   atlas.hks.harvard.edu:
     min_interval_s: 0.55   # documented: 120 requests/minute
+  disclosuresservice.ifc.org:
+    min_interval_s: 1.0    # undocumented per-project JSON; be polite
+  datacatalogapi.worldbank.org:
+    min_interval_s: 0.5    # Finances One; undocumented, 1,000 rows per call
+  www.afdb.org:
+    min_interval_s: 2.0
+  idbinvest.org:
+    min_interval_s: 2.0
+  www.ebrd.com:
+    min_interval_s: 2.0
   unstats.un.org:
     min_interval_s: 1.0
 
@@ -104,3 +114,18 @@ atlas:
   year_max: 2024           # latest year per the API's dataAvailability query (checked 2026-12)
   country_batch_size: 25   # countries per aliased countryYear request
   request_pause_s: 0.6     # API limit is 120 requests/minute
+
+dfi:
+  # DFI and agency portfolios for the backtest attempts log (PRD 9.9, esf/etl/dfi.py).
+  finances_one_api: https://datacatalogapi.worldbank.org/dexapps/fone/api/apiservice
+  sources:
+    ifc:                                                               # IFC investment projects, 1993+
+      kind: finances_one
+      dataset: DS00499
+      resource: RS00448
+      # one disclosure call per project in these industries, for its description (~1,500 calls)
+      detail_industries: [Agribusiness and Forestry, Manufacturing]
+    miga: {kind: finances_one, dataset: DS00988, resource: RS00918}    # MIGA guarantees issued
+    afdb_private: {kind: iati_xml, url: "https://www.afdb.org/sites/default/files/iati/iatinonsovereignprojectsdata.xml"}
+    idb_invest: {kind: iati_xml, url: "https://idbinvest.org/sites/default/files/iati_publish_projects.xml"}
+    ebrd: {kind: iati_xml, url: "https://www.ebrd.com/content/dam/ebrd_dxp/assets/xml/iati/EBRD_IATI_Activity.xml"}

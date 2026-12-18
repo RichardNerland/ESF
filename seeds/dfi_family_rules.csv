@@ -1,0 +1,24 @@
+family,pattern,note
+nuts,\bcashews?\b,
+nuts,\bmacadamias?\b,
+nuts,\bshea\b,
+nuts,\b(?:ground|pea)nuts?\b,
+nuts,\b(?:almonds?|hazelnuts?|walnuts?|pistachios?|pecans?|brazil nuts?)\b,
+nuts,\bcoconuts?\b,
+fruit,\bmango(?:e?s)?\b,
+fruit,\bpineapples?\b,
+fruit,\bavocados?\b,
+fruit,\b(?:blue|straw|rasp|black|cran)berr(?:y|ies)\b,
+fruit,\bdried fruits?\b,
+fruit,\bfruits?\b,broad: includes juice and generic horticulture; review
+fruit,\bhorticultur\w*,broad: includes vegetables and flowers; review
+wood,\bsawmills?\b,
+wood,\bplywood\b,
+wood,\bveneers?\b,
+wood,\btimber\b,
+wood,\blumber\b,
+wood,\bfurniture\b,
+wood,\bparticle ?boards?\b,
+wood,\bMDF\b,
+wood,\bwood(?:en)?\b,
+wood,\bforest(?:ry|s)?\b,broad: includes plantations and conservation; review

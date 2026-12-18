@@ -1,0 +1,79 @@
+import datetime as dt
+
+import polars as pl
+import pytest
+
+from esf.etl import dfi
+
+IFC = {"project_number": "10006", "project_name": "AEF Kabojja", "company_name": "Kabojja School",
+       "country": "Uganda", "wb_country_code": "UG", "industry": "Health", "department": "MAS",
+       "status": "Completed", "board_approval___calendar_year": 2000,
+       "ifc_invested_date": "02-Feb-2001", "ifc_signed_date": "03-Oct-2000",
+       "total_ifc_investment_as_approved_by_boardmillion__usd": None,
+       "ifc_investment_for_loanmillion__usd": 0.35, "ifc_investment_for_equitymillion__usd": 0.1,
+       "project_url": "https://x"}
+
+IATI = b"""<iati-activities version="2.03">
+ <iati-activity default-currency="USD">
+  <iati-identifier>XM-DAC-46002-P-ZZ-1</iati-identifier>
+  <title><narrative>Cashew processing plant</narrative></title>
+  <description type="1"><narrative>Expansion of RCN shelling in Bouake.</narrative></description>
+  <participating-org role="4"><narrative>Olam Ivoire</narrative></participating-org>
+  <activity-status code="5"/>
+  <activity-date type="1" iso-date="2012-03-01"/><activity-date type="2" iso-date="2012-06-15"/>
+  <recipient-country code="CI"><narrative>Cote d'Ivoire</narrative></recipient-country>
+  <sector code="32161"><narrative>Agro-industries</narrative></sector>
+  <transaction><transaction-type code="2"/><value currency="USD">1000000</value></transaction>
+  <transaction><transaction-type code="2"/><value>500000</value></transaction>
+  <transaction><transaction-type code="3"/><value>900000</value></transaction>
+ </iati-activity>
+ <iati-activity default-currency="EUR">
+  <iati-identifier>EBRD-2</iati-identifier><title>Sawmill</title>
+  <activity-status code="2"/><activity-date type="start-planned" iso-date="2005-01-01"/>
+  <transaction><transaction-type code="C"/><value>200</value></transaction>
+ </iati-activity>
+</iati-activities>"""
+
+
+def test_ifc_row_sums_instruments_and_uses_invested_date():
+    r = dfi.ifc_row(IFC)
+    assert r["amount_usd"] == pytest.approx(450_000)
+    assert r["start_date"] == dt.date(2001, 2, 2) and r["approval_year"] == 2000
+    assert r["country_code"] == "UG" and r["status"] == "Completed"
+
+
+def test_parse_iati_commitments_status_dates_and_v1_text():
+    a, b = dfi.parse_iati(IATI)
+    assert a["deal_id"] == "XM-DAC-46002-P-ZZ-1" and a["company"] == "Olam Ivoire"
+    assert a["status"] == "cancelled" and a["start_date"] == dt.date(2012, 6, 15)
+    assert a["amount"] == 1_500_000 and a["amount_usd"] == 1_500_000   # disbursement ignored
+    assert a["country_code"] == "CI" and a["sector"] == "Agro-industries"
+    assert b["project_name"] == "Sawmill" and b["currency"] == "EUR" and b["amount_usd"] is None
+    assert b["approval_year"] == 2005 and b["status"] == "implementation"
+
+
+def test_unparsed_date_fails_loudly():
+    with pytest.raises(ValueError):
+        dfi._date("sometime in 2001")
+
+
+def test_family_rules_match_whole_words_only():
+    deals = pl.DataFrame({"source": ["a", "a", "a"], "deal_id": ["1", "2", "3"],
+                          "project_name": ["Cashew processing", "Hollywood studios",
+                                           "Kiln-dried timber"],
+                          "company": [None, None, None], "sector": [None, None, None],
+                          "description": [None, None, None]})
+    rules = pl.read_csv(dfi.SEEDS_DIR / "dfi_family_rules.csv")
+    hits = dfi.match_families(deals, rules)
+    assert set(zip(hits["deal_id"], hits["family"])) == {("1", "nuts"), ("3", "wood")}
+
+
+def test_ifc_detail_strips_html_and_handles_empty():
+    payload = {"ProjectName": "X", "Sector": "Fruit processing",
+               "ProjectOverView": {"Project_Description": "<p>Mango&nbsp;pulp <b>plant</b></p>"},
+               "SponsorCostLocation": {"Sponsor": "<p>Olam &amp; Co</p>"},
+               "Psw": {"Total_Project_Cost": "12.5 million (USD)"}}
+    d = dfi.ifc_detail(payload)
+    assert d == {"ifc_sector": "Fruit processing", "description": "Mango pulp plant",
+                 "sponsor": "Olam & Co", "total_project_cost": "12.5 million (USD)"}
+    assert dfi.ifc_detail({"ProjectName": None}) == {}
