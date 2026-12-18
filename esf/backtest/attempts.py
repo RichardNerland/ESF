@@ -154,6 +154,12 @@ def _year(text: str | None, pick) -> int | None:
     return pick(years)
 
 
+def _iso3(text: str | None) -> str | None:
+    """One ISO3 code, or None for blank and multi-country text such as 'ARG;BRA;MEX'."""
+    code = (text or "").strip()
+    return code if re.fullmatch(r"[A-Z]{3}", code) else None
+
+
 SEARCH_COLUMNS = ["company_or_program", "country_iso3", "start_year", "stage_reached", "ended",
                   "ended_year", "source_url", "source_type", "source_pub_year", "timing",
                   "product", "page"]
@@ -177,7 +183,7 @@ def search_sources(raw: pl.DataFrame, family: str) -> pl.DataFrame:
             "source_type": f"search_{(r['source_type'] or 'other').strip()}",
             "source_name": r["source_url"], "record_id": f"{family}:{i}:p{r['page'] or ''}",
             "family": family, "matched": None, "company": r["company_or_program"],
-            "country_iso3": (r["country_iso3"] or "").strip() or None,
+            "country_iso3": _iso3(r["country_iso3"]),
             "country_text": r["country_iso3"], "start_year": _year(r["start_year"], min),
             "stage_reached": stage, "ended": ended, "ended_year": _year(r["ended_year"], max),
             "amount_usd": None, "timing": timing, "success_sampled": None,
