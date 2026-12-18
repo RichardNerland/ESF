@@ -1,10 +1,27 @@
 # Product Requirements Document: Africa Export Boom Tree-Search & Slippage DB
 
-> Source: Richard's PRD, posted 2026-12-13 (v1.0). Revised 2026-12-16 (v1.1) after discussion
-> with Richard; v1.0 is in git history. For what is built so far and how, see the README and the
+> Source: Richard's PRD, posted 2026-12-13 (v1.0). Revised 2026-12-16 (v1.1) and 2026-12-17
+> (v1.2) after discussion with Richard; earlier versions are in git history. For what is built so far and how, see the README and the
 > "Implementation status" note at the end.
 
-**Version:** 1.1
+**Version:** 1.2
+
+**What changed in v1.2**
+* A **backtest** of the screens against history (section 9). Every past attempt at an export
+  industry we can document becomes an episode: what was knowable when it started, what the
+  screens would have said, and what happened. The output is a **guidebook**: where our a-priori
+  reasoning predicts the ex-post outcome and where it fails.
+* The backtest covers **Asia and Latin America** as well as Africa, because that is where most
+  of the documented booms and failures are. The ranking output stays African.
+* New sources: **DFI and agency portfolios** (DFC, IFC, BII, FMO, Proparco, DEG, Norfund,
+  AfDB, ADB, IDB Invest, export and investment agencies) and **ex-post evaluation ratings**
+  (IEG, IDEV, IED, OVE), plus long trade histories (Growth Lab Atlas HS92 from 1995, SITC from
+  1962).
+* **Survivorship bias** is modelled, not ignored: sources are ranked by whether they record an
+  attempt before its outcome is known, and the number of unrecorded attempts is estimated
+  (section 9.4).
+* Presentation in the style of the Growth Lab's Atlas: one page per country and product, plus
+  the guidebook (section 9.7).
 
 **What changed in v1.1**
 * The ranking question is now three screens: **big TAM**, **plausible**, **additional** (section 1.1
@@ -226,6 +243,9 @@ To ensure the database gets smarter as experts and fellows contribute:
 * **Phase 2 — Unstructured Report ETL (Week 3):** Build the PDF ingestion + Pydantic structured extraction pipeline with citation provenance; seed with 15–20 initial reports (IDH Farmfit, Gatsby Forestry, AgDevCo, Aceli, 2–3 AfDB SAPZ studies, Malaysia MTIB). *v1.1:* in-repo sub-agent extraction instead of DataMint; add the price reconciliation (section 3.3) and additionality evidence; prioritize sources that cover processing capex, energy, labour share and domestic value-add, which the IDH corpus barely covers.
 * **Phase 3 — Tree-Search Engine & BOTEC Calculator (Week 4):** Implement the `venture_nodes` generator, pruning rules, and automated BOTEC calculator matching the exact math of the `20261203 Fellows ventures impact BOTEC` spreadsheet plus the 7 operational inputs.
 * **Phase 4 — HITL Markup API, UI & Slippage Analytics (Week 5–6):** Build the `human_markups` append-only table, `v_effective_botec` resolution view, a clean review UI for experts/fellows to log overrides and upload field quotes, and a slippage dashboard showing paper vs. reality deltas.
+* **Phase 5 — Backtest and guidebook (v1.2):** the attempts log, point-in-time screens, ex-post
+  outcomes, survivorship correction and the Atlas-style site (section 9). Starts with the pilot
+  in section 9.8, then scales to all product families.
 
 ---
 
@@ -235,6 +255,146 @@ To ensure the database gets smarter as experts and fellows contribute:
 * [ ] Every PDF-extracted benchmark in Postgres links to an exact `doc_id`, `page_number`, and `verbatim_quote`.
 * [ ] Exporting any `venture_node` reproduces the exact GiveWell / GiveDirectly equivalent donation math from the Fellows Ventures BOTEC alongside the 7 operational screening metrics.
 * [ ] Submitting a human markup via API/UI updates `v_effective_botec` immediately without mutating the underlying ETL baseline, and computes `slippage_delta_pct`.
+* [ ] (v1.2) Every attempt in `attempts` cites at least one source recorded independently of its
+  outcome, or is flagged as success-sampled; the backtest reports calibration with and without
+  the survivorship correction.
+
+---
+
+## 9. Backtest: attempts, ex-post outcomes and the guidebook (v1.2)
+
+The screens in section 5.1 are a prior: they say which branches should work. History can test
+that prior. Treat it like an environment we replay rather than one we act in: each past attempt
+at an export industry is an **episode**, the screen is a **policy** scored on what was knowable
+when the attempt started, and the **reward** is what happened afterwards. We cannot intervene,
+so this is offline evaluation of a fixed policy, not learning by trial; its value is
+calibration, finding where the prior is right, wrong or over-confident.
+
+### 9.1 The unit: an attempt
+
+An `attempts` row is one documented try at producing an upgraded export product in a country:
+
+* `attempt_id`, `country_iso3`, `product_family`, `template_id` (from `conversion_templates`),
+  target `hs6`/`hs4`;
+* operator(s), `start_year` (first financing, commissioning or launch), stated capacity and
+  capex where known;
+* `stage_reached`: proposed → financed → built → exporting → scaled, and `ended` (closed,
+  written off, sold) with year where known;
+* financing: DFI and agency deal ids, amounts, instrument;
+* `sources`: every document or database row that records it, each tagged with **when** it was
+  written relative to the outcome (`ex_ante`, `during`, `ex_post`) and its type (feasibility
+  study, DFI commitment, evaluation, agency register, case study, news).
+
+A second level, `episodes`, groups attempts by country × product family × decade, because
+industries are built by several firms and outcomes are measured at that level.
+
+### 9.2 Ex-ante state: point-in-time screens
+
+For each episode, recompute the three screens as of `start_year − 1` using only data that
+existed then: trade (Atlas/Comtrade), production (FAOSTAT), macro (WDI), prices and report
+benchmarks with `data_year ≤ start_year − 1`, and operators already present. Screen code is
+versioned and frozen for a backtest run. Data revisions since then are a known limitation
+(today's vintage of past data is used).
+
+### 9.3 Ex-post outcomes
+
+* **Industry level:** the country's exports of the target product at +5 and +10 years
+  (Atlas HS92 from 1995, SITC rev. 2 from 1962; Comtrade mirror where reporting is missing),
+  world market share, RCA crossing 1. A **boom** is defined in config (for example exports above
+  a threshold and world share rising for five years); thresholds are reported with the results.
+* **Firm level:** still operating, exporting, expanded, closed; DFI exit or write-off.
+* **Evaluation ratings** where they exist (IEG XPSR for IFC, IEG for World Bank, AfDB IDEV,
+  ADB IED, IDB OVE): development outcome and investment outcome on their own scales.
+
+### 9.4 Survivorship bias
+
+Booms are documented; failures mostly are not. Three defences, all reported:
+
+1. **Prefer sources recorded before the outcome.** Feasibility studies (UNIDO, World Bank, FAO
+   investment centre), DFI commitments and portfolio lists, and investment-agency approvals
+   record an attempt whether or not it later works. Case studies and news are written
+   afterwards and lean towards success; attempts known only from them are flagged
+   `success_sampled`.
+2. **Estimate the unrecorded attempts.** Where two or more independent lists cover the same
+   country × family × decade (for example DFI portfolios and feasibility studies), use
+   capture–recapture (Lincoln–Petersen, Chao for sparse cells) to estimate how many attempts
+   no list caught, and say how dependent the lists are likely to be.
+3. **Model detection.** Estimate the probability that an attempt is recorded given its outcome
+   and source type from cells with near-complete coverage (full DFI portfolios), then weight
+   by its inverse. Report results unweighted, weighted, and under worst-case bounds (all
+   unrecorded attempts failed).
+
+Industry-level outcomes from trade data are not survivorship-biased (every country-product
+cell has a trajectory), so they anchor the analysis: booms that happened without any recorded
+attempt are themselves evidence about the denominator.
+
+### 9.5 The guidebook
+
+Compare ex-ante screens with ex-post outcomes:
+
+* **Calibration:** bin the ex-ante score; share of episodes that reached each stage and that
+  boomed, with intervals; Brier score; with and without the survivorship correction.
+* **Where the prior fails:** episodes the screen ranked high that failed, and low that
+  boomed, grouped by product family, region, era and binding constraint (feedstock quality,
+  energy, logistics and value density, finance, policy, market access).
+* **Guidebook entries:** each a short rule with its evidence, for example "the value-density
+  filter is too lenient for landlocked processors of low-value products: n episodes, x
+  failed", with the episodes listed and a confidence grade. Entries feed back into the
+  screens' parameters as suggested prior adjustments (same one-click approval as section 6).
+
+### 9.6 Geography
+
+The backtest uses Africa, Asia and Latin America. Comparators matter most where the African
+attempt stalled and another region boomed with the same product (cashew processing in Vietnam
+and India; avocado and berries in Peru and Chile; plywood and furniture in Indonesia, Malaysia
+and Vietnam; palm refining in Malaysia and Indonesia). The ranking output in section 5 stays
+African.
+
+### 9.7 Presentation
+
+A static site in the style of the Growth Lab's Atlas of Economic Complexity, built from DuckDB
+(no server): a page per country × product with its export trajectory, the attempts on a
+timeline, the point-in-time screen scores and the outcome; a page per guidebook entry; and an
+overview calibration map. Every number links to its source (document page or database row).
+Cite the Atlas and each DFI or agency source as their licences require.
+
+### 9.8 Pilot
+
+Three product families across the three regions:
+
+1. cashew and other nut processing (kernels, CNSL);
+2. dried and fresh-pack fruit (mango, pineapple, avocado, berries);
+3. wood products and furniture (sawnwood, plywood, furniture).
+
+Steps:
+
+1. Pull long trade histories for these products for all countries (Atlas HS92 1995+, SITC
+   1962+), via the bulk downloads if the API would be too many calls.
+2. Load the public DFI portfolios and evaluation ratings (section 9.9), keep the deals
+   in the pilot families, and match them to countries and products.
+3. Build `attempts` from DFI deals, the feasibility studies already in the report corpus, and
+   named operators already extracted; tag each source ex-ante / during / ex-post.
+4. Define booms, compute outcomes, run one frozen backtest of the current screens, and write
+   the first guidebook entries.
+
+*Done:* an `attempts` table with sources, an outcome table, a calibration summary with and
+without the survivorship correction for the three families, and a short list of guidebook
+entries with their evidence.
+
+### 9.9 Sources for the backtest
+
+Candidates, to be confirmed by the pilot:
+
+* **DFI portfolios:** US DFC (and OPIC history), IFC disclosures, BII, FMO, Proparco, DEG,
+  Norfund, Swedfund, Finnfund, IFU, AfDB, ADB, IDB Invest, MIGA; many publish through IATI.
+* **Evaluations:** IEG project ratings (IFC and World Bank), AfDB IDEV, ADB IED, IDB OVE.
+* **Feasibility studies:** UNIDO archive (already about 30 in the corpus), World Bank, FAO
+  Investment Centre.
+* **Agencies:** export-processing-zone authorities and investment and export promotion
+  agencies (for example Kenya EPZA, Ethiopia IPDC, Mauritius, Vietnam, Bangladesh BEPZA,
+  ProChile, PROCOMER Costa Rica, PROMPERÚ).
+* **Trade histories:** Growth Lab Atlas bulk files (HS92 1995+, SITC rev. 2 1962+), Comtrade
+  mirror data.
 
 ---
 
@@ -248,7 +408,10 @@ Not part of the original PRD; kept short so other agents know where things stand
   runs through Claude sub-agents, and the loader reads their CSV from
   `data/raw/agent_extraction/` (#7). The first corpus, 99 IDH Farmfit SDM case reports, gave
   1,052 values (916 accepted by the loader). The Gatsby PDF collector is in #6. PDFs are never
-  committed (the repo is public). Price reconciliation and additionality evidence: not started.
+  committed (the repo is public). Since then (open PRs): aliases (#11), price reconciliation
+  (#13), additionality v0 and known operators (#12), a second corpus of 120 reports aimed at the
+  gaps (#14), local-currency and per-m3 conversion (#15). About 2,540 benchmark values load.
 * **Phase 3:** not started. It needs the `20261203 Fellows ventures impact BOTEC` spreadsheet,
   which is not in the repo.
 * **Phase 4:** not started.
+* **Phase 5 (backtest):** pilot started 2026-12-17 (runbook tasks 7–11).
