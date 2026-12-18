@@ -59,13 +59,12 @@ Neighbours are as likely to be competitors for the same raw material as a source
 
 - **Tanzania, cashew.** The World Bank's 1978 Second Cashewnut Development Project planned
   three 10,000-ton factories (President's report P-2314-TA, p. 13). By the 2003 sub-sector
-  study, the twelve government plants (113,000 t a year of capacity) "have become white
-  elephants" and "all of them were closed in the 1985/86 season" (DAI/ECIAfrica 2003, p. 63).
-  Newala I "never operated" (Annex 10, p. 82). After privatisation, all 11 large factories either
+  study, all twelve government plants (113,000 t a year of capacity) had been idle since the
+  1985/86 season (DAI/ECIAfrica 2003, p. 63), and Newala I had never operated (Annex 10, p. 82). After privatisation, all 11 large factories either
   stopped using the large-scale technology or ran far under capacity (UNIDO 2012, p. 28).
 - **Malaysia, wood.** For the Jengka plywood, sawmill and moulding complex, net profits were
-  projected from 1972 at appraisal. In fact it "operated with substantial losses since its
-  inception" (World Bank audit 1978, p. 20).
+  projected from 1972 at appraisal. In fact it made substantial losses from the start (World
+  Bank audit 1978, p. 20).
 - **Congo, wood.** The Ouesso sawmill and veneer plant was never started up: the turnkey
   contractor went bankrupt in 1988, and none of it was operational (World Bank completion report
   1991, p. 12).
@@ -77,11 +76,11 @@ Ask who will run the plant before asking whether the plant pencils out.
 ## 5. A shift in the market standard removes exporters who cannot follow it
 
 **Evidence.** Ghana's fresh-pineapple exporters grew on the Smooth Cayenne variety. When buyers
-switched to MD2 around 2005, "the pineapple business collapsed" for those who could not follow
-(Wageningen 2014, p. 32). Of 54 exporters registered in 2004, only 11 were still exporting in
+switched to MD2 around 2005, the business collapsed for those who could not follow (Wageningen
+2014, p. 32). Of 54 exporters registered in 2004, only 11 were still exporting in
 2008 (DIIS Working Paper 2010:28, p. 34). Farmapine, the World Bank-financed smallholder
-cooperative exporter, "failed to make the switch to MD2 in 2005 and collapsed a few years later"
-(same, p. 34). Ghana's trade data showed a growing industry until the switch, so no screen at
+cooperative exporter, did not make the switch to MD2 and collapsed a few years later (same,
+p. 34). Ghana's trade data showed a growing industry until the switch, so no screen at
 t − 1 could have seen it coming.
 
 **Prior adjustment.** For fresh produce, plausibility needs a capability test as well as a
@@ -90,8 +89,8 @@ cluster of many small exporters with one financed champion is fragile to a stand
 
 ## 6. Plants kept alive by a programme close when it ends
 
-**Evidence.** In Mozambique, cashew factories in Xai-Xai, Macia, Manica and Mandacate "closed in
-2010–2012, following financial and management issues and the termination of an USAID program"
+**Evidence.** In Mozambique, cashew factories in Xai-Xai, Macia, Manica and Mandacate closed in
+2010–2012, after financial and management problems and the end of a USAID programme
 (TechnoServe 2015, p. 6).
 
 **Prior adjustment.** Count programme-dependent processing capacity as unproven until it has run
