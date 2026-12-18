@@ -1,36 +1,40 @@
 comparison,fao_item,region,basis_group,n,n_docs,n_countries,ratio_p25,ratio_median,ratio_p75,share_outside_band
-farmgate_vs_comtrade_export_uv,Avocados,Eastern Africa,modelled_or_scenario,3,3,1,0.016,0.016,0.107,1.0
-farmgate_vs_comtrade_export_uv,Beans; dry,Eastern Africa,modelled_or_scenario,7,3,2,1.361,1.475,1.532,0.0
-farmgate_vs_comtrade_export_uv,Cassava; fresh,Western Africa,modelled_or_scenario,3,3,2,0.049,0.049,0.453,1.0
-farmgate_vs_comtrade_export_uv,Cassava; fresh,Western Africa,observed,4,3,2,0.069,0.393,0.717,0.5
-farmgate_vs_comtrade_export_uv,Chillies and peppers; green (Capsicum spp. and Pimenta spp.),Western Africa,modelled_or_scenario,1,1,1,0.409,0.409,0.409,1.0
+farmgate_vs_comtrade_export_uv,Avocados,Eastern Africa,modelled_or_scenario,4,4,2,0.016,0.062,0.107,0.75
+farmgate_vs_comtrade_export_uv,Bananas,Eastern Africa,modelled_or_scenario,1,1,1,1.636,1.636,1.636,0.0
+farmgate_vs_comtrade_export_uv,Beans; dry,Eastern Africa,modelled_or_scenario,8,4,3,1.361,1.501,1.532,0.0
+farmgate_vs_comtrade_export_uv,Cassava; fresh,Western Africa,modelled_or_scenario,4,3,2,0.049,0.082,0.115,1.0
+farmgate_vs_comtrade_export_uv,Cassava; fresh,Western Africa,observed,5,4,2,0.069,0.097,0.717,0.6
+farmgate_vs_comtrade_export_uv,Chillies and peppers; green (Capsicum spp. and Pimenta spp.),Eastern Africa,modelled_or_scenario,3,1,1,4.186,4.186,4.605,0.667
+farmgate_vs_comtrade_export_uv,Chillies and peppers; green (Capsicum spp. and Pimenta spp.),Western Africa,modelled_or_scenario,2,1,1,0.409,0.703,0.997,0.5
 farmgate_vs_comtrade_export_uv,Cocoa beans,South-eastern Asia,modelled_or_scenario,1,1,1,0.827,0.827,0.827,0.0
 farmgate_vs_comtrade_export_uv,Cocoa beans,South-eastern Asia,observed,1,1,1,0.689,0.689,0.689,0.0
-farmgate_vs_comtrade_export_uv,Cocoa beans,Western Africa,modelled_or_scenario,4,3,2,0.555,0.586,0.617,0.25
-farmgate_vs_comtrade_export_uv,Cocoa beans,Western Africa,observed,4,2,1,0.724,0.725,0.725,0.0
+farmgate_vs_comtrade_export_uv,Cocoa beans,Western Africa,modelled_or_scenario,5,4,2,0.555,0.617,0.68,0.2
+farmgate_vs_comtrade_export_uv,Cocoa beans,Western Africa,observed,9,3,1,0.663,0.724,0.725,0.0
 farmgate_vs_comtrade_export_uv,Coffee; green,Central America,modelled_or_scenario,2,1,1,0.359,0.524,0.688,0.5
-farmgate_vs_comtrade_export_uv,Coffee; green,Eastern Africa,modelled_or_scenario,51,9,3,0.074,0.104,0.492,0.765
+farmgate_vs_comtrade_export_uv,Coffee; green,Eastern Africa,modelled_or_scenario,52,9,3,0.074,0.107,0.492,0.75
 farmgate_vs_comtrade_export_uv,Coffee; green,Eastern Africa,observed,5,2,2,0.235,1.076,1.102,0.4
 farmgate_vs_comtrade_export_uv,Coffee; green,South America,modelled_or_scenario,1,1,1,0.694,0.694,0.694,0.0
-farmgate_vs_comtrade_export_uv,Coffee; green,South-eastern Asia,modelled_or_scenario,2,1,1,0.816,1.108,1.4,0.0
+farmgate_vs_comtrade_export_uv,Coffee; green,South-eastern Asia,modelled_or_scenario,3,2,1,0.903,0.903,1.4,0.0
 farmgate_vs_comtrade_export_uv,Coffee; green,South-eastern Asia,observed,1,1,1,1.097,1.097,1.097,0.0
 farmgate_vs_comtrade_export_uv,Fonio,Western Africa,modelled_or_scenario,14,2,1,1.517,1.517,1.521,0.0
-farmgate_vs_comtrade_export_uv,Ginger; raw,Western Africa,modelled_or_scenario,13,3,2,0.193,0.31,0.437,0.769
+farmgate_vs_comtrade_export_uv,Ginger; raw,Western Africa,modelled_or_scenario,14,3,2,0.193,0.372,0.569,0.714
 farmgate_vs_comtrade_export_uv,Ginger; raw,Western Africa,observed,4,2,2,0.186,0.557,0.927,0.5
 farmgate_vs_comtrade_export_uv,Groundnuts; excluding shelled,Eastern Africa,modelled_or_scenario,3,1,1,0.333,0.333,0.337,1.0
 farmgate_vs_comtrade_export_uv,Groundnuts; excluding shelled,Eastern Africa,observed,3,1,1,0.383,0.383,0.453,1.0
-farmgate_vs_comtrade_export_uv,Maize (corn),Eastern Africa,modelled_or_scenario,16,6,5,0.875,1.024,1.145,0.062
+farmgate_vs_comtrade_export_uv,Maize (corn),Eastern Africa,modelled_or_scenario,18,7,5,0.738,0.993,1.145,0.167
 farmgate_vs_comtrade_export_uv,Maize (corn),Eastern Africa,observed,5,3,3,0.405,0.67,0.922,0.4
-farmgate_vs_comtrade_export_uv,Maize (corn),Western Africa,modelled_or_scenario,7,4,3,0.495,0.499,4.64,1.0
+farmgate_vs_comtrade_export_uv,Maize (corn),Western Africa,modelled_or_scenario,10,4,3,0.495,1.553,2.796,0.7
 farmgate_vs_comtrade_export_uv,Maize (corn),Western Africa,observed,2,1,1,6.132,6.132,6.132,1.0
 farmgate_vs_comtrade_export_uv,Millet,Western Africa,modelled_or_scenario,8,2,1,0.421,0.421,0.421,1.0
 farmgate_vs_comtrade_export_uv,Millet,Western Africa,observed,1,1,1,0.419,0.419,0.419,1.0
+farmgate_vs_comtrade_export_uv,Natural honey,Eastern Africa,modelled_or_scenario,1,1,1,1.128,1.128,1.128,0.0
 farmgate_vs_comtrade_export_uv,Natural rubber in primary forms,South-eastern Asia,observed,6,1,1,0.363,0.404,0.413,1.0
-farmgate_vs_comtrade_export_uv,Other nuts (excluding wild edible nuts and groundnuts); in shell; n.e.c.,Eastern Africa,modelled_or_scenario,6,4,1,0.088,0.092,0.112,1.0
+farmgate_vs_comtrade_export_uv,Other nuts (excluding wild edible nuts and groundnuts); in shell; n.e.c.,Eastern Africa,modelled_or_scenario,7,5,2,0.088,0.095,0.112,1.0
 farmgate_vs_comtrade_export_uv,Other nuts (excluding wild edible nuts and groundnuts); in shell; n.e.c.,Eastern Africa,observed,2,2,1,0.073,0.123,0.173,1.0
 farmgate_vs_comtrade_export_uv,Plantains and cooking bananas,Western Africa,observed,2,1,1,1.841,1.841,1.841,0.0
-farmgate_vs_comtrade_export_uv,Potatoes,Eastern Africa,modelled_or_scenario,2,1,1,0.232,0.813,1.394,0.5
-farmgate_vs_comtrade_export_uv,Rice,Eastern Africa,modelled_or_scenario,6,2,2,1.078,1.166,1.258,0.0
+farmgate_vs_comtrade_export_uv,Potatoes,Eastern Africa,modelled_or_scenario,4,1,1,0.763,1.018,1.272,0.25
+farmgate_vs_comtrade_export_uv,Potatoes,Eastern Africa,observed,3,1,1,0.763,0.763,0.763,0.0
+farmgate_vs_comtrade_export_uv,Rice,Eastern Africa,modelled_or_scenario,7,2,2,1.078,1.078,1.258,0.143
 farmgate_vs_comtrade_export_uv,Rice,Eastern Africa,observed,3,1,1,0.556,0.556,0.782,0.0
 farmgate_vs_comtrade_export_uv,Rice,Western Africa,modelled_or_scenario,42,7,2,0.127,0.152,0.183,0.857
 farmgate_vs_comtrade_export_uv,Rice,Western Africa,observed,12,2,2,0.055,0.056,0.056,0.917
@@ -38,14 +42,15 @@ farmgate_vs_comtrade_export_uv,Sorghum,Eastern Africa,modelled_or_scenario,2,2,1
 farmgate_vs_comtrade_export_uv,Sorghum,Eastern Africa,observed,3,2,2,0.634,0.634,1.269,0.333
 farmgate_vs_comtrade_export_uv,Sorghum,Western Africa,modelled_or_scenario,2,1,1,0.246,0.256,0.266,1.0
 farmgate_vs_comtrade_export_uv,Sorghum,Western Africa,observed,1,1,1,11.15,11.15,11.15,1.0
-farmgate_vs_comtrade_export_uv,Soya beans,Eastern Africa,modelled_or_scenario,1,1,1,0.541,0.541,0.541,0.0
+farmgate_vs_comtrade_export_uv,Soya beans,Eastern Africa,modelled_or_scenario,5,2,2,0.403,0.422,0.499,0.8
 farmgate_vs_comtrade_export_uv,Soya beans,Southern Asia,modelled_or_scenario,1,1,1,0.716,0.716,0.716,0.0
 farmgate_vs_comtrade_export_uv,Soya beans,Western Africa,modelled_or_scenario,4,2,2,0.386,0.648,0.911,0.5
-farmgate_vs_comtrade_export_uv,Soya beans,Western Africa,observed,2,1,1,0.906,0.906,0.906,0.0
+farmgate_vs_comtrade_export_uv,Soya beans,Western Africa,observed,3,2,2,0.906,0.906,0.906,0.0
 farmgate_vs_comtrade_export_uv,Taro,Western Africa,observed,1,1,1,0.214,0.214,0.214,1.0
 farmgate_vs_comtrade_export_uv,Tea leaves,Eastern Africa,modelled_or_scenario,1,1,1,0.084,0.084,0.084,1.0
-farmgate_vs_comtrade_export_uv,Tomatoes,Eastern Africa,modelled_or_scenario,6,2,1,0.869,2.602,2.602,0.833
-farmgate_vs_comtrade_export_uv,Tomatoes,Western Africa,modelled_or_scenario,3,2,2,0.426,0.426,175.008,1.0
+farmgate_vs_comtrade_export_uv,Tomatoes,Eastern Africa,modelled_or_scenario,8,2,1,0.271,1.736,2.602,0.875
+farmgate_vs_comtrade_export_uv,Tomatoes,Eastern Africa,observed,1,1,1,0.165,0.165,0.165,1.0
+farmgate_vs_comtrade_export_uv,Tomatoes,Western Africa,modelled_or_scenario,4,2,2,0.426,5.04,9.654,1.0
 farmgate_vs_comtrade_export_uv,Tomatoes,Western Africa,observed,2,1,1,87.66,87.66,87.66,1.0
 farmgate_vs_comtrade_export_uv,Vanilla; raw,Eastern Africa,modelled_or_scenario,1,1,1,0.003,0.003,0.003,1.0
 farmgate_vs_comtrade_export_uv,Wheat,Southern Asia,modelled_or_scenario,1,1,1,0.771,0.771,0.771,0.0
@@ -55,33 +60,38 @@ farmgate_vs_comtrade_export_uv,Yams,Western Africa,observed,1,1,1,0.644,0.644,0.
 farmgate_vs_fao_producer_price,Avocados,Eastern Africa,modelled_or_scenario,3,3,1,0.083,0.083,0.553,0.667
 farmgate_vs_fao_producer_price,Avocados,Eastern Africa,observed,2,1,1,1.013,1.859,2.706,0.5
 farmgate_vs_fao_producer_price,Beans; dry,Eastern Africa,modelled_or_scenario,2,2,1,0.521,0.756,0.991,0.0
-farmgate_vs_fao_producer_price,Cassava; fresh,Western Africa,modelled_or_scenario,1,1,1,0.969,0.969,0.969,0.0
+farmgate_vs_fao_producer_price,Cassava; fresh,Western Africa,modelled_or_scenario,2,1,1,0.65,0.809,0.969,0.0
 farmgate_vs_fao_producer_price,Cassava; fresh,Western Africa,observed,2,1,1,1.531,1.531,1.531,0.0
 farmgate_vs_fao_producer_price,Cocoa beans,South-eastern Asia,modelled_or_scenario,1,1,1,1.377,1.377,1.377,0.0
 farmgate_vs_fao_producer_price,Cocoa beans,South-eastern Asia,observed,1,1,1,1.148,1.148,1.148,0.0
 farmgate_vs_fao_producer_price,Cocoa beans,Western Africa,modelled_or_scenario,3,2,1,0.721,0.721,0.755,0.0
-farmgate_vs_fao_producer_price,Cocoa beans,Western Africa,observed,4,2,1,0.885,0.886,0.886,0.0
+farmgate_vs_fao_producer_price,Cocoa beans,Western Africa,observed,11,3,1,0.885,0.886,1.232,0.0
 farmgate_vs_fao_producer_price,Coffee; green,Eastern Africa,modelled_or_scenario,5,1,1,0.656,0.668,1.11,0.2
 farmgate_vs_fao_producer_price,Coffee; green,South-eastern Asia,modelled_or_scenario,2,1,1,0.884,1.201,1.517,0.0
-farmgate_vs_fao_producer_price,Maize (corn),Eastern Africa,modelled_or_scenario,6,3,3,0.708,0.726,1.082,0.167
+farmgate_vs_fao_producer_price,Maize (corn),Eastern Africa,modelled_or_scenario,8,4,3,0.71,0.758,1.0,0.125
 farmgate_vs_fao_producer_price,Maize (corn),Eastern Africa,observed,2,1,1,1.093,1.127,1.161,0.0
-farmgate_vs_fao_producer_price,Maize (corn),Western Africa,modelled_or_scenario,7,4,3,0.955,1.18,2.177,0.429
+farmgate_vs_fao_producer_price,Maize (corn),Western Africa,modelled_or_scenario,8,4,3,0.663,1.067,1.221,0.375
 farmgate_vs_fao_producer_price,Maize (corn),Western Africa,observed,2,1,1,1.262,1.262,1.262,0.0
+farmgate_vs_fao_producer_price,Mangoes; guavas and mangosteens,Southern Africa,observed,2,1,1,0.161,0.302,0.442,1.0
 farmgate_vs_fao_producer_price,Millet,Western Africa,modelled_or_scenario,8,2,1,0.417,0.417,0.417,1.0
 farmgate_vs_fao_producer_price,Millet,Western Africa,observed,1,1,1,1.682,1.682,1.682,0.0
+farmgate_vs_fao_producer_price,Oil palm fruit,South-eastern Asia,modelled_or_scenario,2,1,1,0.909,0.957,1.005,0.0
+farmgate_vs_fao_producer_price,Oil palm fruit,South-eastern Asia,observed,2,1,1,0.431,0.503,0.574,0.5
 farmgate_vs_fao_producer_price,Oil palm fruit,Western Africa,observed,2,1,1,5.362,5.362,5.362,1.0
-farmgate_vs_fao_producer_price,Potatoes,Eastern Africa,modelled_or_scenario,2,1,1,0.186,0.653,1.12,0.5
-farmgate_vs_fao_producer_price,Rice,Eastern Africa,modelled_or_scenario,1,1,1,0.59,0.59,0.59,0.0
+farmgate_vs_fao_producer_price,Potatoes,Eastern Africa,modelled_or_scenario,4,1,1,0.621,0.828,1.035,0.25
+farmgate_vs_fao_producer_price,Potatoes,Eastern Africa,observed,3,1,1,0.621,0.621,0.621,0.0
+farmgate_vs_fao_producer_price,Rice,Eastern Africa,modelled_or_scenario,2,1,1,0.514,0.552,0.59,0.0
 farmgate_vs_fao_producer_price,Rice,Eastern Africa,observed,3,1,1,0.59,0.59,0.83,0.0
 farmgate_vs_fao_producer_price,Rice,Western Africa,modelled_or_scenario,35,5,2,0.38,0.416,0.486,0.771
-farmgate_vs_fao_producer_price,Rice,Western Africa,observed,10,2,2,0.713,0.719,0.725,0.0
+farmgate_vs_fao_producer_price,Rice,Western Africa,observed,11,3,3,0.713,0.713,0.725,0.0
 farmgate_vs_fao_producer_price,Seed cotton; unginned,Western Africa,observed,1,1,1,0.767,0.767,0.767,0.0
 farmgate_vs_fao_producer_price,Sorghum,Eastern Africa,observed,1,1,1,1.549,1.549,1.549,0.0
 farmgate_vs_fao_producer_price,Sorghum,Western Africa,modelled_or_scenario,2,1,1,0.756,0.786,0.816,0.0
 farmgate_vs_fao_producer_price,Sorghum,Western Africa,observed,1,1,1,1.733,1.733,1.733,0.0
 farmgate_vs_fao_producer_price,Taro,Western Africa,observed,1,1,1,1.294,1.294,1.294,0.0
-farmgate_vs_fao_producer_price,Tomatoes,Eastern Africa,modelled_or_scenario,6,2,1,1.018,1.323,1.323,0.167
-farmgate_vs_fao_producer_price,Tomatoes,Western Africa,modelled_or_scenario,3,2,2,1.391,1.391,2.122,0.333
+farmgate_vs_fao_producer_price,Tomatoes,Eastern Africa,modelled_or_scenario,8,2,1,0.61,1.171,1.323,0.125
+farmgate_vs_fao_producer_price,Tomatoes,Eastern Africa,observed,1,1,1,0.773,0.773,0.773,0.0
+farmgate_vs_fao_producer_price,Tomatoes,Western Africa,modelled_or_scenario,4,2,2,1.391,1.757,2.122,0.5
 farmgate_vs_fao_producer_price,Tomatoes,Western Africa,observed,2,1,1,1.063,1.063,1.063,0.0
 farmgate_vs_fao_producer_price,Yams,Western Africa,observed,1,1,1,1.446,1.446,1.446,0.0
 fob_vs_comtrade_export_uv,Avocados,Eastern Africa,observed,1,1,1,0.606,0.606,0.606,0.0
