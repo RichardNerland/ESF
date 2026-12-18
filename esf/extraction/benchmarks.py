@@ -1,13 +1,10 @@
-"""Load datamint exports (and manual entries) into validated benchmark tables.
+"""Load extracted benchmarks (and manual entries) into validated benchmark tables.
 
 Inputs
-- data/raw/datamint/*.csv: datamint exports, one row per extracted value (long format).
-  Column names are mapped through config `datamint.columns`, so a change in datamint's
-  export format is a config edit.
-- data/raw/agent_extraction/*.csv: our own sub-agent extraction, mapped through config
-  `agent_extraction.columns`.
-- Any export may cite a document by its PDF file name instead of its doc_id; it is resolved
-  through report_documents.local_file.
+- data/raw/agent_extraction/*.csv: sub-agent extraction (tools/extraction/extract_brief.md),
+  one row per extracted value, columns mapped through config `agent_extraction.columns`.
+  A row may cite its document by PDF file name; it is resolved through
+  report_documents.local_file.
 - seeds/manual_benchmarks.csv: benchmarks typed in by the team, same canonical columns.
 - seeds/report_documents.csv: document registry (doc_id, publisher, url, local_file, ...).
 - data/raw/reports/<local_file>: the PDFs, when available, to verify quotes against pages.
@@ -57,7 +54,7 @@ def load_documents() -> pl.DataFrame:
 
 
 def read_exports(export_dir: Path, mapping: dict[str, str],
-                 extractor: str = "datamint") -> pl.DataFrame:
+                 extractor: str = "agent") -> pl.DataFrame:
     """All CSVs in export_dir, renamed to canonical columns, as strings."""
     frames = []
     for path in sorted(export_dir.glob("*.csv")):
@@ -115,13 +112,13 @@ def validate(raw: pl.DataFrame, known_docs: set[str]) -> tuple[pl.DataFrame, pl.
     good, bad = [], []
     for row in raw.iter_rows(named=True):
         rec = {k: _clean(row.get(k)) for k in CANONICAL if k in row}
-        rec["extractor"] = row.get("extractor", "datamint")
+        rec["extractor"] = row.get("extractor", "agent")
         rec["data_year"], period = split_period(rec.get("data_year"))
         rec["data_period"] = rec.get("data_period") or period
         if rec.get("parameter_name") in units and not rec.get("unit"):
             rec["unit"] = units[rec["parameter_name"]]
         if rec.get("extraction_confidence") is None:
-            rec["extraction_confidence"] = settings()["datamint"]["default_confidence"]
+            rec["extraction_confidence"] = settings()["agent_extraction"]["default_confidence"]
         try:
             rec["value"] = _to_number(rec.get("value"))
             if rec.get("source_doc_id") not in known_docs:
@@ -177,21 +174,16 @@ def verify_quotes(good: pl.DataFrame, docs: pl.DataFrame, pdf_dir: Path) -> pl.D
 
 
 def run() -> dict[str, Path]:
-    cfg = settings()["datamint"]
+    cfg = settings()["agent_extraction"]
     p = paths()
-    export_dir = p.raw / "datamint"
-    export_dir.mkdir(parents=True, exist_ok=True)
     pdf_dir = p.raw / "reports"
 
     docs = load_documents()
     agent_dir = p.raw / "agent_extraction"
     agent_dir.mkdir(parents=True, exist_ok=True)
-    raw = pl.concat([read_exports(export_dir, cfg["columns"]),
-                     read_exports(agent_dir, settings()["agent_extraction"]["columns"], "agent"),
-                     read_manual()], how="diagonal")
+    raw = pl.concat([read_exports(agent_dir, cfg["columns"]), read_manual()], how="diagonal")
     if raw.is_empty():
-        log.warning("no exports in %s or %s and no seeds/manual_benchmarks.csv",
-                    export_dir, agent_dir)
+        log.warning("no extraction CSVs in %s and no seeds/manual_benchmarks.csv", agent_dir)
     raw = resolve_doc_ids(raw, docs)
     good, bad = validate(raw, set(docs["doc_id"]))
     good = verify_quotes(good, docs, pdf_dir)
