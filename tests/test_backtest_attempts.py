@@ -79,3 +79,11 @@ def test_search_sources_validates_and_maps():
     assert r["source_type"] == "search_case_study" and r["success_sampled"] is None
     with pytest.raises(ValueError, match="row 2"):
         A.search_sources(raw.with_columns(timing=pl.lit("later")), "fruit")
+
+
+def test_year_ranges_and_bad_text():
+    assert A._year("2010-2012", min) == 2010 and A._year("2010-2012", max) == 2012
+    assert A._year("c. 1974", min) == 1974 and A._year("1999.0", min) == 1999
+    assert A._year(" ", min) is None
+    with pytest.raises(ValueError):
+        A._year("mid-eighties", min)

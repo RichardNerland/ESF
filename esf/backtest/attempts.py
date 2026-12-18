@@ -144,6 +144,16 @@ def operator_sources(ops: pl.DataFrame, docs: pl.DataFrame, rules: pl.DataFrame)
     return pl.DataFrame(rows, schema=SOURCE_SCHEMA)
 
 
+def _year(text: str | None, pick) -> int | None:
+    """'1999', '1999.0', 'c. 1974' or '2010-2012' (pick = min or max); other text fails."""
+    if not text or not text.strip():
+        return None
+    years = [int(y) for y in re.findall(r"(?<!\d)(1[89]\d\d|20\d\d)(?!\d)", text)]
+    if not years:
+        raise ValueError(f"no year in {text!r}")
+    return pick(years)
+
+
 SEARCH_COLUMNS = ["company_or_program", "country_iso3", "start_year", "stage_reached", "ended",
                   "ended_year", "source_url", "source_type", "source_pub_year", "timing",
                   "product", "page"]
@@ -163,14 +173,13 @@ def search_sources(raw: pl.DataFrame, family: str) -> pl.DataFrame:
                 timing not in ("ex_ante", "during", "ex_post"):
             raise ValueError(f"agent_attempts/{family}.csv row {i + 2}: stage {stage!r}, "
                              f"ended {ended!r}, timing {timing!r}")
-        year = lambda v: int(float(v)) if v and str(v).strip() else None
         rows.append({
             "source_type": f"search_{(r['source_type'] or 'other').strip()}",
             "source_name": r["source_url"], "record_id": f"{family}:{i}:p{r['page'] or ''}",
             "family": family, "matched": None, "company": r["company_or_program"],
             "country_iso3": (r["country_iso3"] or "").strip() or None,
-            "country_text": r["country_iso3"], "start_year": year(r["start_year"]),
-            "stage_reached": stage, "ended": ended, "ended_year": year(r["ended_year"]),
+            "country_text": r["country_iso3"], "start_year": _year(r["start_year"], min),
+            "stage_reached": stage, "ended": ended, "ended_year": _year(r["ended_year"], max),
             "amount_usd": None, "timing": timing, "success_sampled": None,
             "description": r["product"],
         })
