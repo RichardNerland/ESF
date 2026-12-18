@@ -97,6 +97,16 @@ def step_backtest_attempts(args) -> None:
     attempts.run()
 
 
+def step_atlas_history(args) -> None:
+    from esf.etl import atlas_history
+    atlas_history.run(refresh=args.refresh)
+
+
+def step_backtest_outcomes(args) -> None:
+    from esf.backtest import outcomes
+    outcomes.run()
+
+
 def step_rank(args) -> None:
     from esf.rankings import paper_boom
     paper_boom.run()
@@ -126,6 +136,8 @@ STEPS = {
     "atlas": step_atlas,
     "dfi": step_dfi,
     "backtest-attempts": step_backtest_attempts,
+    "atlas-history": step_atlas_history,
+    "backtest-outcomes": step_backtest_outcomes,
     "rank": step_rank,
     "warehouse": step_warehouse,
     "codebook": step_codebook,
