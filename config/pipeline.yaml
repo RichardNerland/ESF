@@ -10,6 +10,8 @@ api_limits:
     min_interval_s: 0.2
   atlas.hks.harvard.edu:
     min_interval_s: 0.55   # documented: 120 requests/minute
+  dataverse.harvard.edu:
+    min_interval_s: 1.0    # bulk files; be polite
   unstats.un.org:
     min_interval_s: 1.0
 
@@ -104,3 +106,21 @@ atlas:
   year_max: 2024           # latest year per the API's dataAvailability query (checked 2026-12)
   country_batch_size: 25   # countries per aliased countryYear request
   request_pause_s: 0.6     # API limit is 120 requests/minute
+
+atlas_history:
+  # Growth Lab bulk trade files on Harvard Dataverse (CC0; cite the Atlas). Long histories for
+  # the backtest (PRD section 9): HS92 1995+, SITC rev. 2 1962+. File ids are resolved per run.
+  dataverse_api: https://dataverse.harvard.edu/api
+  datasets:
+    hs92: doi:10.7910/DVN/T4CHWJ          # International Trade Data (HS, 92)
+    sitc: doi:10.7910/DVN/H8SFD2          # International Trade Data (SITC, Rev. 2)
+    classifications: doi:10.7910/DVN/3BAL1O
+  files:
+    atlas_hist_hs92_4: {dataset: hs92, file: hs92_country_product_year_4.csv}
+    atlas_hist_hs92_6: {dataset: hs92, file: hs92_country_product_year_6.csv}
+    atlas_hist_sitc_4: {dataset: sitc, file: sitc_country_product_year_4.csv}
+    atlas_hist_hs92_world_4: {dataset: hs92, file: hs92_product_year_4.csv}
+    atlas_hist_sitc_world_4: {dataset: sitc, file: sitc_product_year_4.csv}
+    atlas_hist_product_hs92: {dataset: classifications, file: product_hs92.csv}
+    atlas_hist_product_sitc: {dataset: classifications, file: product_sitc.csv}
+    atlas_hist_country: {dataset: classifications, file: location_country.csv}
