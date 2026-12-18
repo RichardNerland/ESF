@@ -28,6 +28,8 @@ TABLES = {
     "atlas_hist_product_hs92": "atlas_hist_product_hs92/*.parquet",
     "atlas_hist_product_sitc": "atlas_hist_product_sitc/*.parquet",
     "atlas_hist_country": "atlas_hist_country/*.parquet",
+    "backtest_family_exports": "backtest_family_exports/*.parquet",
+    "backtest_outcomes": "backtest_outcomes/*.parquet",
     "dim_geography": "dim_geography/*.parquet",
     "dim_product_crosswalk": "dim_product_crosswalk/*.parquet",
     "conversion_templates": "conversion_templates/*.parquet",
