@@ -98,12 +98,18 @@ def esc(v) -> str:
     return html.escape("" if v is None else str(v))
 
 
+def nice_ticks(v: float) -> list[float]:
+    """Gridline values 0..top: a round tick (1, 2, 2.5 or 5 x 10^k) about v/5, top the first
+    tick at or above v. Four to six lines, and the top hugs the data."""
+    v = v if v > 0 else 1.0
+    tick = next(s * m for m in (0.001, 0.01, 0.1, 1, 10, 100, 1000)
+                for s in (1, 2, 2.5, 5) if s * m >= v / 5)
+    n = max(1, -(-round(v / tick, 9) // 1))
+    return [tick * i for i in range(int(n) + 1)]
+
+
 def nice_max(v: float) -> float:
-    for step in (1, 2, 2.5, 5):
-        for mag in (0.1, 1, 10, 100):
-            if step * mag * 4 >= v:
-                return step * mag * 4
-    return v
+    return nice_ticks(v)[-1]
 
 
 def line_chart(years: list[int], series: list[tuple[str, list[float]]], title: str) -> str:
@@ -111,12 +117,12 @@ def line_chart(years: list[int], series: list[tuple[str, list[float]]], title: s
     w, h, left, right, top, bottom = 960, 300, 48, 120, 12, 28
     pw, ph = w - left - right, h - top - bottom
     ymax = nice_max(max((max(v) for _, v in series), default=1.0) or 1.0)
+
     dx = pw / max(len(years) - 1, 1)
     x = lambda i: left + i * dx
     y = lambda v: top + ph - v / ymax * ph
     parts = [f'<svg viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="{esc(title)}">']
-    for k in range(5):
-        v = ymax * k / 4
+    for v in nice_ticks(ymax):
         parts.append(f'<line x1="{left}" x2="{left + pw}" y1="{y(v):.1f}" y2="{y(v):.1f}" '
                      f'stroke="var(--grid)" stroke-width="1"/>'
                      f'<text x="{left - 8}" y="{y(v) + 4:.1f}" text-anchor="end">{v:g}%</text>')
@@ -194,7 +200,7 @@ def family_page(family: str, t: dict[str, pl.DataFrame]) -> str:
                   .select((pl.col("n_hat") - pl.col("observed")).sum()).item() or 0)
     tiles = [(att.height, "documented attempts"), (n_failed, "ended in failure"),
              (booms.height, "export booms since 1995 (+10y test)"),
-             (f"≥{unseen:.0f}", "attempts estimated unseen (strata with overlap)")]
+             (f"≥{unseen:.0f}", "attempts no list recorded (rough capture–recapture estimate, wide error)")]
     body = [(f'<h1>{family.title()}</h1><p class="sub">Who tried to build an export industry, '
             f'what the a-priori screens said at the time, and what happened.</p>'),
             '<div class="tiles">' + "".join(f'<div class="tile"><b>{esc(v)}</b><span>{esc(k)}'

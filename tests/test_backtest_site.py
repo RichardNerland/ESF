@@ -6,7 +6,9 @@ from esf.backtest import site
 
 def test_nice_max_covers_value():
     for v in (0.3, 1, 3.7, 12, 55, 240):
-        assert site.nice_max(v) >= v
+        assert v <= site.nice_max(v) <= 2.5 * v               # covers it, and stays tight
+    assert site.nice_max(4.3) == 5 and site.nice_max(22) == 25 and site.nice_max(0.86) == 1
+    assert site.nice_ticks(22) == [0, 5, 10, 15, 20, 25]
 
 
 def test_line_chart_series_labels_and_escaping():
