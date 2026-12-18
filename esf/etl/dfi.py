@@ -195,6 +195,11 @@ def parse_iati(xml_bytes: bytes) -> list[dict]:
             currency = currency or v.get("currency") or act.get("default-currency")
         status = act.find("activity-status")
         country = act.find("recipient-country")
+        # IDB Invest gives the country only as <location ref="MX"><name>Mexico</name>
+        loc = act.find("location")
+        loc_ref = loc.get("ref") if loc is not None else None
+        loc_code = loc_ref if loc_ref and re.fullmatch(r"[A-Z]{2}", loc_ref) else None
+        loc_name = _narrative(loc.find("name")) if loc is not None else None
         sectors = [s for s in (_narrative(s) or s.get("code") for s in act.findall("sector")) if s]
         implementer = next((_narrative(o) for o in act.findall("participating-org")
                             if o.get("role") in ("4", "Implementing")), None)
@@ -203,7 +208,8 @@ def parse_iati(xml_bytes: bytes) -> list[dict]:
         out.append({
             "deal_id": (act.findtext("iati-identifier") or "").strip(),
             "project_name": _narrative(act.find("title")), "company": implementer,
-            "country": _narrative(country), "country_code": country.get("code") if country is not None else None,
+            "country": _narrative(country) if country is not None else loc_name,
+            "country_code": country.get("code") if country is not None else loc_code,
             "sector": " | ".join(sectors) or None,
             "description": _narrative(act.find("description")),
             "status": IATI_STATUS.get(status.get("code"), status.get("code")) if status is not None else None,
