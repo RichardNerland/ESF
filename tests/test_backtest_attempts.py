@@ -49,9 +49,11 @@ def test_build_attempts_merges_same_company_across_sources():
     rows = [
         {"source_type": "dfi_commitment", "source_name": "ifc", "record_id": "1",
          "company": "Kenya Nut Company Ltd", "start_year": 2005, "stage_reached": "financed",
+         "ended": "dfi_exit",
          "success_sampled": False, "timing": "ex_ante", "amount_usd": 5e6},
         {"source_type": "report_operator", "source_name": "DOC", "record_id": "p3",
          "company": "Kenya Nut Co.", "start_year": 1974, "stage_reached": "built",
+         "ended": "closed",
          "success_sampled": True, "timing": "during", "amount_usd": None},
         {"source_type": "report_operator", "source_name": "DOC", "record_id": "p4",
          "company": "Other", "start_year": None, "stage_reached": "built",
@@ -65,6 +67,7 @@ def test_build_attempts_merges_same_company_across_sources():
     assert knc["n_sources"] == 2 and knc["start_year"] == 1974
     assert knc["stage_reached"] == "built" and knc["has_unselected_source"]
     assert knc["source_types"] == "dfi_commitment+report_operator"
+    assert knc["ended"] == "closed"                          # failure beats dfi_exit
     ep = A.build_episodes(att)
     assert ep.select("decade", "n_attempts", "n_multi_source").rows() == [(1970, 1, 1)]
 
