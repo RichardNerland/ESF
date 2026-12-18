@@ -53,4 +53,15 @@ def test_to_parquet_keeps_leading_zeros_in_codes(tmp_path):
 
 def test_config_lists_the_backtest_tables():
     files = settings()["atlas_history"]["files"]
-    assert {"atlas_hist_hs92_4", "atlas_hist_hs92_6", "atlas_hist_sitc_4"} <= set(files)
+    assert {"atlas_hist_hs92_4", "atlas_hist_hs92_6", "atlas_hist_sitc_4",
+            "atlas_hist_hs12_6", "atlas_hist_product_hs12"} <= set(files)
+
+
+def test_up_to_date_needs_same_file_version_and_a_parquet():
+    new = {"doi": "doi:X", "version": "18.0", "id": 7, "file": "f.csv", "size": 1}
+    old = {**new, "rows": 10}
+    assert atlas_history.up_to_date(new, old, parquet_exists=True)
+    assert not atlas_history.up_to_date(new, old, parquet_exists=False)
+    assert not atlas_history.up_to_date(new, None, parquet_exists=True)
+    assert not atlas_history.up_to_date(new, {**old, "version": "17.0"}, parquet_exists=True)
+    assert not atlas_history.up_to_date(new, {k: v for k, v in old.items() if k != "rows"}, True)

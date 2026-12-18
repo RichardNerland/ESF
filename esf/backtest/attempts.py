@@ -7,7 +7,7 @@ v0 inputs
   keyword rules on their commodity and process text. A report names operators that exist when it
   is written, so they are success-sampled, and timing depends on the report's year.
 
-- Targeted searches for documented attempts (data/raw/agent_attempts/<family>.csv, one row per
+- Targeted searches for documented attempts (data/raw/agent_attempts/<family>[__<round>].csv, one row per
   attempt per source, each with URL, page and verbatim quote; written by research sub-agents
   that look for failures first). The search is not success-sampled in the way an operator list
   is, but it is not a census either, so `success_sampled` is left null for these rows.
@@ -173,22 +173,25 @@ SEARCH_COLUMNS = ["company_or_program", "country_iso3", "start_year", "stage_rea
 ENDED = {"closed", "sold", "nationalised", "never_built", "discontinued", "cancelled"}
 
 
-def search_sources(raw: pl.DataFrame, family: str) -> pl.DataFrame:
-    """One family's agent_attempts CSV (all text) -> source records; bad values fail loudly."""
+def search_sources(raw: pl.DataFrame, stem: str) -> pl.DataFrame:
+    """One agent_attempts CSV (all text) -> source records; bad values fail loudly.
+
+    The file stem is `<family>` or `<family>__<round>` (one file per search round)."""
+    family = stem.split("__")[0]
     missing = set(SEARCH_COLUMNS) - set(raw.columns)
     if missing:
-        raise ValueError(f"agent_attempts/{family}.csv lacks columns {sorted(missing)}")
+        raise ValueError(f"agent_attempts/{stem}.csv lacks columns {sorted(missing)}")
     rows = []
     for i, r in enumerate(raw.iter_rows(named=True)):
         stage, ended = (r["stage_reached"] or "").strip(), (r["ended"] or "").strip() or None
         timing = (r["timing"] or "").strip()
         if stage not in STAGES or (ended and ended not in ENDED) or \
                 timing not in ("ex_ante", "during", "ex_post"):
-            raise ValueError(f"agent_attempts/{family}.csv row {i + 2}: stage {stage!r}, "
+            raise ValueError(f"agent_attempts/{stem}.csv row {i + 2}: stage {stage!r}, "
                              f"ended {ended!r}, timing {timing!r}")
         rows.append({
             "source_type": f"search_{(r['source_type'] or 'other').strip()}",
-            "source_name": r["source_url"], "record_id": f"{family}:{i}:p{r['page'] or ''}",
+            "source_name": r["source_url"], "record_id": f"{stem}:{i}:p{r['page'] or ''}",
             "family": family, "matched": None, "company": r["company_or_program"],
             "country_iso3": _iso3(r["country_iso3"]),
             "country_text": r["country_iso3"], "start_year": _year(r["start_year"], min),
