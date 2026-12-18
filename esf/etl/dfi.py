@@ -243,6 +243,8 @@ def parse_norfund(path: Path) -> list[dict]:
     for i, r in enumerate(sheet("Investments by instrument")):
         committed = r.get("Committed Date")
         committed = committed.date() if hasattr(committed, "date") else None
+        if committed and committed.year < 1997:      # Norfund began in 1997; 1900 = blank cell
+            committed = None
         usd = (r.get("Commitment (USD)") or 0) or -(r.get("Invested (USD) - Exits only") or 0)
         country = countries.get(r["Investee"], (0, None))[1]
         out.append({
@@ -317,7 +319,8 @@ def pdf_layout_text(pdf: Path) -> str:
 # --- families -------------------------------------------------------------------------------
 
 def match_families(deals: pl.DataFrame, rules: pl.DataFrame) -> pl.DataFrame:
-    """Deals x rules where the rule's regex (case-insensitive) hits the deal's own text.
+    """Deals x rules where the rule's regex (case-insensitive) hits the deal's own text and its
+    optional `unless` regex does not.
 
     Only project name, company and description are searched: sector labels are taxonomies
     ("Agribusiness & Forestry") that would match every deal in a broad class.
@@ -328,9 +331,10 @@ def match_families(deals: pl.DataFrame, rules: pl.DataFrame) -> pl.DataFrame:
     hits = []
     for rule in rules.iter_rows(named=True):
         rx = re.compile(rule["pattern"], re.IGNORECASE)
+        unless = re.compile(rule["unless"], re.IGNORECASE) if rule.get("unless") else None
         for r in text.iter_rows(named=True):
             m = rx.search(r["text"] or "")
-            if m:
+            if m and not (unless and unless.search(r["text"] or "")):
                 hits.append({"source": r["source"], "deal_id": r["deal_id"],
                              "family": rule["family"], "rule": rule["pattern"],
                              "matched": m.group(0)})
