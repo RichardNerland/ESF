@@ -145,6 +145,9 @@ def test_every_registered_local_file_is_unique():
     (None, (None, None)),
     ("2020-2015", ("2020-2015", None)),   # reversed: left as is, so it is rejected
     ("FY2019", ("FY2019", None)),
+    ("2016/17", ("2016", "2016/17")),
+    ("2001-02", ("2001", "2001-02")),
+    ("2019/18", ("2019/18", None)),     # reversed short form: left as is
 ])
 def test_split_period(text, expected):
     assert benchmarks.split_period(text) == expected

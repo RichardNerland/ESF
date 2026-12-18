@@ -101,14 +101,19 @@ def _to_number(value: str | None) -> float | None:
 
 
 def split_period(text: str | None) -> tuple[str | None, str | None]:
-    """'2015-2016' or '2014/2015' -> ('2015', '2015-2016'): data_year is the start year and the
-    original text is kept as data_period. Anything else passes through unchanged."""
+    """'2015-2016', '2014/2015' or '2016/17' -> ('2015', '2015-2016'): data_year is the start
+    year and the original text is kept as data_period. Anything else passes through unchanged."""
     if text is None:
         return None, None
-    m = re.fullmatch(r"(\d{4})\s*[-/\u2013]\s*(\d{4})", text)
-    if m is None or int(m.group(1)) > int(m.group(2)):
+    m = re.fullmatch(r"(\d{4})\s*[-/\u2013]\s*(\d{4}|\d{2})", text)
+    if m is None:
         return text, None
-    return m.group(1), text
+    start, end = m.group(1), m.group(2)
+    if len(end) == 2:  # '2016/17': the end shares the start's century
+        end = start[:2] + end
+    if int(start) > int(end):
+        return text, None
+    return start, text
 
 
 def validate(raw: pl.DataFrame, known_docs: set[str]) -> tuple[pl.DataFrame, pl.DataFrame]:
