@@ -14,6 +14,10 @@ Outputs (Parquet + DuckDB views)
 - extracted_benchmarks: rows that passed BenchmarkRecord validation, with
   quote_on_stated_page / quote_found_on_pages when the PDF is available.
 - benchmark_rejects: every row that failed, with the reason. Nothing is dropped silently.
+
+A row whose value is blank but which gives native_value (with native_currency / native_per)
+is converted by esf.extraction.native; the arithmetic is appended to extractor_reasoning and
+kept in converted_from. A row that cannot be converted is rejected with the reason.
 """
 
 from __future__ import annotations
@@ -26,6 +30,7 @@ import polars as pl
 from pydantic import ValidationError
 
 from esf.config import SEEDS_DIR, paths, settings
+from esf.extraction import native
 from esf.extraction.schema import BenchmarkRecord, codebook
 
 log = logging.getLogger(__name__)
@@ -40,7 +45,7 @@ GOOD_SCHEMA = {
     "commodity": pl.Utf8, "conversion_process": pl.Utf8, "data_year": pl.Int64,
     "data_period": pl.Utf8,
     "scale_note": pl.Utf8, "extractor_reasoning": pl.Utf8, "number_in_quote": pl.Boolean,
-    "source_file": pl.Utf8,
+    "converted_from": pl.Utf8, "source_file": pl.Utf8,
 }
 REJECT_SCHEMA = {**{k: pl.Utf8 for k in CANONICAL}, "source_file": pl.Utf8,
                  "reject_reason": pl.Utf8}
@@ -116,7 +121,8 @@ def split_period(text: str | None) -> tuple[str | None, str | None]:
     return start, text
 
 
-def validate(raw: pl.DataFrame, known_docs: set[str]) -> tuple[pl.DataFrame, pl.DataFrame]:
+def validate(raw: pl.DataFrame, known_docs: set[str],
+             tables: native.Tables | None = None) -> tuple[pl.DataFrame, pl.DataFrame]:
     units = {k: v["unit"] for k, v in codebook()["variables"].items()}
     good, bad = [], []
     for row in raw.iter_rows(named=True):
@@ -128,8 +134,20 @@ def validate(raw: pl.DataFrame, known_docs: set[str]) -> tuple[pl.DataFrame, pl.
             rec["unit"] = units[rec["parameter_name"]]
         if rec.get("extraction_confidence") is None:
             rec["extraction_confidence"] = settings()["agent_extraction"]["default_confidence"]
+        converted = None
         try:
             rec["value"] = _to_number(rec.get("value"))
+            if rec["value"] is None and _clean(row.get("native_value")):
+                if tables is None:
+                    raise ValueError("native_value given but no conversion tables loaded")
+                rec["value"], converted = native.convert(
+                    _to_number(_clean(row["native_value"])), _clean(row.get("native_currency")),
+                    _clean(row.get("native_per")),
+                    int(rec["data_year"]) if rec["data_year"] else None,
+                    native.density_for({k: _clean(row.get(k)) for k in
+                                        ("density_t_per_m3", "wood_form")}, tables), tables)
+                rec["extractor_reasoning"] = "; ".join(
+                    x for x in (rec.get("extractor_reasoning"), converted) if x)
             if rec.get("source_doc_id") not in known_docs:
                 raise ValueError(f"source_doc_id {rec.get('source_doc_id')!r} not in "
                                  "report_documents.csv")
@@ -141,7 +159,7 @@ def validate(raw: pl.DataFrame, known_docs: set[str]) -> tuple[pl.DataFrame, pl.
                         "source_file": row.get("source_file"), "reject_reason": msg})
             continue
         good.append({**model.model_dump(), "number_in_quote": model.number_in_quote,
-                     "source_file": row.get("source_file")})
+                     "converted_from": converted, "source_file": row.get("source_file")})
     good_df = pl.DataFrame(good, schema=GOOD_SCHEMA)
     bad_df = pl.DataFrame(bad, schema=REJECT_SCHEMA)
     return good_df, bad_df
@@ -194,7 +212,7 @@ def run() -> dict[str, Path]:
     if raw.is_empty():
         log.warning("no extraction CSVs in %s and no seeds/manual_benchmarks.csv", agent_dir)
     raw = resolve_doc_ids(raw, docs)
-    good, bad = validate(raw, set(docs["doc_id"]))
+    good, bad = validate(raw, set(docs["doc_id"]), native.load_tables())
     good = verify_quotes(good, docs, pdf_dir)
     if not good.is_empty():
         n_off = good.filter(pl.col("quote_on_stated_page").not_()).height
@@ -208,5 +226,6 @@ def run() -> dict[str, Path]:
         dest.parent.mkdir(parents=True, exist_ok=True)
         df.write_parquet(dest)
         out[table] = dest
-    log.info("benchmarks: %d accepted, %d rejected", good.height, bad.height)
+    log.info("benchmarks: %d accepted, %d rejected; %d converted from native currency/unit",
+             good.height, bad.height, good.filter(pl.col("converted_from").is_not_null()).height)
     return out
