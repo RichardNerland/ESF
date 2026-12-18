@@ -105,3 +105,11 @@ def test_operator_validation_accepts_and_resolves_file():
 def test_operator_validation_rejects(over, fragment):
     good, bad = operators.validate(_op_rows(**over), {"r.pdf": "DOC-1"}, {"T007"})
     assert good.height == 0 and fragment in bad["reject_reason"].item()
+
+
+def test_file_to_doc_map_includes_bare_name_of_subfolder_file():
+    docs = pl.DataFrame({"doc_id": ["C2-X", "IDH-Y", "NOFILE"],
+                         "local_file": ["corpus2/C2-X.pdf", "y.pdf", None]})
+    m = operators.file_to_doc_map(docs)
+    assert m["C2-X.pdf"] == m["corpus2/C2-X.pdf"] == "C2-X"
+    assert m["y.pdf"] == "IDH-Y" and m["NOFILE"] == "NOFILE"

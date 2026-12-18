@@ -86,14 +86,24 @@ def validate(raw: pl.DataFrame, file_to_doc: dict[str, str],
     return pl.DataFrame(good, schema=good_schema), pl.DataFrame(bad, schema=bad_schema)
 
 
+def file_to_doc_map(docs: pl.DataFrame) -> dict[str, str]:
+    """local_file, its bare file name (agents name the PDF without the subfolder) and the
+    doc_id itself, each -> doc_id."""
+    out = {}
+    for r in docs.iter_rows(named=True):
+        if r["local_file"]:
+            out[r["local_file"]] = r["doc_id"]
+            out[r["local_file"].rsplit("/", 1)[-1]] = r["doc_id"]
+    out.update({d: d for d in docs["doc_id"]})
+    return out
+
+
 def run() -> dict[str, Path]:
     p = paths()
     src = p.raw / "agent_operators"
     src.mkdir(parents=True, exist_ok=True)
     docs = pl.read_csv(SEEDS_DIR / "report_documents.csv", infer_schema=False)
-    file_to_doc = {r["local_file"]: r["doc_id"] for r in docs.iter_rows(named=True)
-                   if r["local_file"]}
-    file_to_doc.update({d: d for d in docs["doc_id"]})
+    file_to_doc = file_to_doc_map(docs)
     templates = set(pl.read_csv(SEEDS_DIR / "conversion_templates.csv")["template_id"])
     good, bad = validate(read_inputs(src), file_to_doc, templates)
     out = {}
