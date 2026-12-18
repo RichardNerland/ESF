@@ -169,3 +169,9 @@ backtest:
     share_multiple: 3.0      # ... and at least 3x its share at t
     share_floor: 0.001       # share at t is floored at 0.1% so tiny bases don't all boom
     value_min_usd: 25000000  # ... and exports at t+h are at least $25M (current USD)
+  screens:                   # a-priori screens at t (esf/backtest/screens.py)
+    feedstock_share_min: 0.01  # holds >= 1% of world exports of the family's raw role
+    nascent_min: 0.0005        # already holds >= 0.05% of the target role (and < share_min)
+    peer_share_min: 0.05       # other countries in its region hold >= 5% of the target role
+  # entrepots whose exports are largely re-exports: left out of calibration
+  re_export_hubs: [BEL, NLD, LUX, HKG, SGP, ARE, PAN]

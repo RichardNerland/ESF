@@ -107,6 +107,11 @@ def step_backtest_outcomes(args) -> None:
     outcomes.run()
 
 
+def step_backtest_screens(args) -> None:
+    from esf.backtest import screens
+    screens.run()
+
+
 def step_rank(args) -> None:
     from esf.rankings import paper_boom
     paper_boom.run()
@@ -138,6 +143,7 @@ STEPS = {
     "backtest-attempts": step_backtest_attempts,
     "atlas-history": step_atlas_history,
     "backtest-outcomes": step_backtest_outcomes,
+    "backtest-screens": step_backtest_screens,
     "rank": step_rank,
     "warehouse": step_warehouse,
     "codebook": step_codebook,
