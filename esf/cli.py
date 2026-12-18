@@ -102,6 +102,16 @@ def step_codebook(args) -> None:
     log.info("datamint codebook -> %s", codebook.write())
 
 
+def step_operators(args) -> None:
+    from esf.extraction import operators
+    operators.run()
+
+
+def step_additionality(args) -> None:
+    from esf.rankings import additionality
+    additionality.run()
+
+
 def step_benchmarks(args) -> None:
     from esf.extraction import benchmarks
     benchmarks.run()
@@ -146,6 +156,8 @@ STEPS = {
     "warehouse": step_warehouse,
     "codebook": step_codebook,
     "benchmarks": step_benchmarks,
+    "operators": step_operators,
+    "additionality": step_additionality,
     "aliases": step_aliases,
     "comtrade-benchmarks": step_comtrade_benchmarks,
     "reconcile": step_reconcile,
