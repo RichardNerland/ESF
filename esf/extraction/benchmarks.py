@@ -77,8 +77,12 @@ def resolve_doc_ids(raw: pl.DataFrame, docs: pl.DataFrame) -> pl.DataFrame:
     """Replace a source_doc_id that is a registered local_file with that file's doc_id."""
     if raw.is_empty() or "source_doc_id" not in raw.columns:
         return raw
-    by_file = {r["local_file"]: r["doc_id"] for r in docs.iter_rows(named=True)
-               if r["local_file"]}
+    by_file = {}
+    for r in docs.iter_rows(named=True):
+        if r["local_file"]:
+            # extraction CSVs name the PDF by its file name; local_file may include a subfolder
+            by_file[r["local_file"]] = r["doc_id"]
+            by_file[r["local_file"].rsplit("/", 1)[-1]] = r["doc_id"]
     return raw.with_columns(pl.col("source_doc_id").replace(by_file))
 
 
@@ -97,14 +101,19 @@ def _to_number(value: str | None) -> float | None:
 
 
 def split_period(text: str | None) -> tuple[str | None, str | None]:
-    """'2015-2016' or '2014/2015' -> ('2015', '2015-2016'): data_year is the start year and the
-    original text is kept as data_period. Anything else passes through unchanged."""
+    """'2015-2016', '2014/2015' or '2016/17' -> ('2015', '2015-2016'): data_year is the start
+    year and the original text is kept as data_period. Anything else passes through unchanged."""
     if text is None:
         return None, None
-    m = re.fullmatch(r"(\d{4})\s*[-/\u2013]\s*(\d{4})", text)
-    if m is None or int(m.group(1)) > int(m.group(2)):
+    m = re.fullmatch(r"(\d{4})\s*[-/\u2013]\s*(\d{4}|\d{2})", text)
+    if m is None:
         return text, None
-    return m.group(1), text
+    start, end = m.group(1), m.group(2)
+    if len(end) == 2:  # '2016/17': the end shares the start's century
+        end = start[:2] + end
+    if int(start) > int(end):
+        return text, None
+    return start, text
 
 
 def validate(raw: pl.DataFrame, known_docs: set[str]) -> tuple[pl.DataFrame, pl.DataFrame]:
