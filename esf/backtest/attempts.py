@@ -127,7 +127,8 @@ def operator_sources(ops: pl.DataFrame, docs: pl.DataFrame, rules: pl.DataFrame)
                                     ignore_nulls=True).alias("description"))
     fam = match_families(text, rules).unique(["deal_id", "family"]).group_by(
         "deal_id", "family").agg(pl.col("matched").first())
-    years = dict(docs.select("doc_id", "pub_year").iter_rows())
+    years = {d: _year(None if y is None else str(y), min)
+             for d, y in docs.select("doc_id", "pub_year").iter_rows()}
     rows = []
     for r in ops.join(fam, left_on="i", right_on="deal_id").iter_rows(named=True):
         pub = years.get(r["source_doc_id"])
