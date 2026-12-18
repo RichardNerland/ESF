@@ -7,6 +7,11 @@ v0 inputs
   keyword rules on their commodity and process text. A report names operators that exist when it
   is written, so they are success-sampled, and timing depends on the report's year.
 
+- Targeted searches for documented attempts (data/raw/agent_attempts/<family>.csv, one row per
+  attempt per source, each with URL, page and verbatim quote; written by research sub-agents
+  that look for failures first). The search is not success-sampled in the way an operator list
+  is, but it is not a census either, so `success_sampled` is left null for these rows.
+
 Outputs
 - attempt_sources: one row per (attempt, source record), with timing and source type.
 - attempts: one row per attempt. Records of the same company, country and family from
@@ -139,6 +144,39 @@ def operator_sources(ops: pl.DataFrame, docs: pl.DataFrame, rules: pl.DataFrame)
     return pl.DataFrame(rows, schema=SOURCE_SCHEMA)
 
 
+SEARCH_COLUMNS = ["company_or_program", "country_iso3", "start_year", "stage_reached", "ended",
+                  "ended_year", "source_url", "source_type", "source_pub_year", "timing",
+                  "product", "page"]
+ENDED = {"closed", "sold", "nationalised", "never_built", "discontinued", "cancelled"}
+
+
+def search_sources(raw: pl.DataFrame, family: str) -> pl.DataFrame:
+    """One family's agent_attempts CSV (all text) -> source records; bad values fail loudly."""
+    missing = set(SEARCH_COLUMNS) - set(raw.columns)
+    if missing:
+        raise ValueError(f"agent_attempts/{family}.csv lacks columns {sorted(missing)}")
+    rows = []
+    for i, r in enumerate(raw.iter_rows(named=True)):
+        stage, ended = (r["stage_reached"] or "").strip(), (r["ended"] or "").strip() or None
+        timing = (r["timing"] or "").strip()
+        if stage not in STAGES or (ended and ended not in ENDED) or \
+                timing not in ("ex_ante", "during", "ex_post"):
+            raise ValueError(f"agent_attempts/{family}.csv row {i + 2}: stage {stage!r}, "
+                             f"ended {ended!r}, timing {timing!r}")
+        year = lambda v: int(float(v)) if v and str(v).strip() else None
+        rows.append({
+            "source_type": f"search_{(r['source_type'] or 'other').strip()}",
+            "source_name": r["source_url"], "record_id": f"{family}:{i}:p{r['page'] or ''}",
+            "family": family, "matched": None, "company": r["company_or_program"],
+            "country_iso3": (r["country_iso3"] or "").strip() or None,
+            "country_text": r["country_iso3"], "start_year": year(r["start_year"]),
+            "stage_reached": stage, "ended": ended, "ended_year": year(r["ended_year"]),
+            "amount_usd": None, "timing": timing, "success_sampled": None,
+            "description": r["product"],
+        })
+    return pl.DataFrame(rows, schema=SOURCE_SCHEMA)
+
+
 SOURCE_SCHEMA = {
     "source_type": pl.Utf8, "source_name": pl.Utf8, "record_id": pl.Utf8, "family": pl.Utf8,
     "matched": pl.Utf8, "company": pl.Utf8, "country_iso3": pl.Utf8, "country_text": pl.Utf8,
@@ -170,7 +208,7 @@ def build_attempts(sources: pl.DataFrame) -> tuple[pl.DataFrame, pl.DataFrame]:
         pl.len().alias("n_sources"),
         pl.col("source_type").unique().sort().str.join("+").alias("source_types"),
         pl.col("source_name").unique().sort().str.join("+").alias("source_names"),
-        (~pl.col("success_sampled")).any().alias("has_unselected_source"),
+        (pl.col("success_sampled") == False).any().alias("has_unselected_source"),
         (pl.col("timing") == "ex_ante").any().alias("has_ex_ante_source"),
     ).with_columns(
         pl.col("stage_rank").replace_strict(dict(enumerate(STAGES)), return_dtype=pl.Utf8)
@@ -185,7 +223,8 @@ def build_episodes(attempts: pl.DataFrame) -> pl.DataFrame:
             .agg(pl.len().alias("n_attempts"),
                  pl.col("has_unselected_source").sum().alias("n_from_unselected_lists"),
                  (pl.col("n_sources") > 1).sum().alias("n_multi_source"),
-                 pl.col("ended").is_in(["discontinued", "cancelled"]).sum().alias("n_failed"),
+                 pl.col("ended").is_in(["discontinued", "cancelled", "closed", "never_built"]).sum()
+        .alias("n_failed"),
                  pl.col("company").sort().str.join("; ").alias("companies"))
             .sort("family", "country_iso3", "decade"))
 
@@ -199,6 +238,8 @@ def run() -> dict[str, Path]:
     sources = pl.concat([
         dfi_sources(read("dfi_deals"), read("dfi_deal_families"), resolver),
         operator_sources(read("known_operators"), read("report_documents"), rules),
+        *(search_sources(pl.read_csv(f, infer_schema_length=0), f.stem)
+          for f in sorted((paths().raw / "agent_attempts").glob("*.csv"))),
     ])
     unresolved = sources.filter(pl.col("country_iso3").is_null())
     if unresolved.height:

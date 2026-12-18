@@ -67,3 +67,15 @@ def test_build_attempts_merges_same_company_across_sources():
     assert knc["source_types"] == "dfi_commitment+report_operator"
     ep = A.build_episodes(att)
     assert ep.select("decade", "n_attempts", "n_multi_source").rows() == [(1970, 1, 1)]
+
+
+def test_search_sources_validates_and_maps():
+    raw = pl.DataFrame({c: ["x"] for c in A.SEARCH_COLUMNS}).with_columns(
+        company_or_program=pl.lit("Farmapine"), country_iso3=pl.lit("GHA"),
+        start_year=pl.lit("1999"), stage_reached=pl.lit("exporting"), ended=pl.lit("closed"),
+        ended_year=pl.lit(""), source_type=pl.lit("case_study"), timing=pl.lit("ex_post"))
+    r = A.search_sources(raw, "fruit").row(0, named=True)
+    assert (r["start_year"], r["ended"], r["ended_year"]) == (1999, "closed", None)
+    assert r["source_type"] == "search_case_study" and r["success_sampled"] is None
+    with pytest.raises(ValueError, match="row 2"):
+        A.search_sources(raw.with_columns(timing=pl.lit("later")), "fruit")
