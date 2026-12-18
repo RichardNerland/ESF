@@ -1,7 +1,7 @@
 # Agent runbook: unattended work sessions
 
 How an agent (Claude Code) works on this repo without Richard watching, for example overnight.
-Read `docs/PRD.md` (v1.1) first: the goal is to find branches that have a **big TAM**, are
+Read `docs/PRD.md` (v1.2) first: the goal is to find branches that have a **big TAM**, are
 **plausible** and are **additional** (PRD section 1.1).
 
 ## Rules
@@ -79,6 +79,35 @@ Each task: the goal, then what counts as done.
 
 6. **Keep PRs mergeable.** Rebase our open PRs on `main` when it moves; resolve conflicts with
    PR #6 in `load_documents()`.
+
+7. **Backtest pilot: long trade histories (PRD section 9.8 step 1).** Export values by
+   country × product × year for all countries, HS92 1995+ and SITC rev. 2 1962+, for the pilot
+   families (nuts, fruit, wood and furniture) at least. Prefer the Growth Lab bulk files when
+   the API would need thousands of calls (see the esf-data-apis skill).
+   *Done:* PR with the loader and tests; row counts and year coverage in the log.
+
+8. **Backtest pilot: DFI portfolios and evaluation ratings (section 9.9).** Loaders for the
+   public portfolio sources (DFC, IFC disclosures, BII, FMO, Proparco, DEG, Norfund, IATI where
+   that is the route) and for ex-post ratings (IEG and the regional banks' evaluation offices).
+   Keep raw rows; classify each deal to a product family and template with a reviewed mapping.
+   *Done:* PR; deals per source, per family and per region; share with an outcome rating.
+
+9. **Backtest pilot: the attempts log (section 9.1).** Build `attempts` and `episodes` from DFI
+   deals, the feasibility studies and named operators already extracted, and a targeted search
+   for agency registers and case studies in the pilot families across Africa, Asia and Latin
+   America (one sub-agent per source, as for reports). Tag every source ex-ante / during /
+   ex-post and flag success-sampled attempts.
+   *Done:* PR with schema, builder and tests; counts by family × region × stage × source type.
+
+10. **Backtest pilot: outcomes and the frozen backtest (sections 9.2–9.4).** Boom definition in
+    config, outcomes at +5/+10 years, point-in-time screens, capture–recapture and detection
+    weights, calibration tables.
+    *Done:* PR; calibration summary with and without the survivorship correction committed
+    under `reports/`; findings in the log.
+
+11. **Backtest pilot: guidebook and site (sections 9.5, 9.7).** First guidebook entries with
+    evidence, and a static Atlas-style site generated from DuckDB for the pilot families.
+    *Done:* PR with the generator; the site builds locally; entries listed in the log.
 
 ## Morning report
 
