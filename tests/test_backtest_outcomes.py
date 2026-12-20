@@ -4,12 +4,14 @@ import pytest
 from esf.backtest import outcomes
 
 FAM = pl.DataFrame({"family": ["nuts", "nuts"], "role": ["raw", "upgraded"],
-                    "hs92": ["0801", "200819"]})
-BOOM = {"share_min": 0.01, "share_multiple": 3.0, "share_floor": 0.001, "value_min_usd": 25e6}
+                    "hs_code": ["0801", "200819"]})
+GROWTH = {"share_multiple": 2.0, "share_floor": 0.0005, "value_min_usd": 100e6}
+BOOM = {"share_min": 0.01, "share_multiple": 3.0, "share_floor": 0.001, "value_min_usd": 25e6,
+        "growth": GROWTH}
 
 
 def _cpy(rows):
-    return pl.DataFrame(rows, schema={"country_iso3_code": pl.Utf8, "product_hs92_code": pl.Utf8,
+    return pl.DataFrame(rows, schema={"country_iso3_code": pl.Utf8, "product_code": pl.Utf8,
                                       "year": pl.Int64, "export_value": pl.Int64},
                         orient="row").lazy()
 
@@ -29,7 +31,8 @@ def test_family_exports_sums_codes_shares_and_fills_zero_years():
 
 
 def test_overlapping_family_codes_are_refused():
-    fam = pl.DataFrame({"family": ["a", "a"], "role": ["raw", "raw"], "hs92": ["0801", "080130"]})
+    fam = pl.DataFrame({"family": ["a", "a"], "role": ["raw", "raw"],
+                        "hs_code": ["0801", "080130"]})
     with pytest.raises(ValueError, match="more than one family code"):
         outcomes.family_exports(_cpy([("VNM", "080130", 1995, 1)]), fam)
 
@@ -58,4 +61,35 @@ def test_boom_needs_share_level_growth_and_value():
 
 def test_seed_families_are_valid():
     fam = outcomes.load_families()
-    assert {"nuts", "fruit", "wood"} <= set(fam["family"])
+    assert {"nuts", "fruit", "wood", "cashew"} <= set(fam["family"])
+    cashew = fam.filter(pl.col("family") == "cashew")
+    assert set(cashew["classification"]) == {"hs12"}
+    assert dict(zip(cashew["hs_code"], cashew["role"])) == {"080131": "raw", "080132": "upgraded"}
+
+
+def test_growth_boom_counts_real_growth_below_one_percent():
+    # Gabon-like: sawnwood $182M -> $794M, share 0.17% -> 0.39%: not big, but growth
+    s = _series([
+        ("GAB", "wood", "upgraded", 2010, 182e6, 0.0017),
+        ("GAB", "wood", "upgraded", 2020, 794e6, 0.0039),
+        ("GHA", "wood", "upgraded", 2010, 300e6, 0.0054),     # fell: neither
+        ("GHA", "wood", "upgraded", 2020, 40e6, 0.0004),
+        ("TGO", "wood", "upgraded", 2010, 0, 0.0),            # from nothing, but too small
+        ("TGO", "wood", "upgraded", 2020, 60e6, 0.0012),
+        ("CMR", "wood", "upgraded", 2010, 0, 0.0),            # from nothing to $150M, 0.12%
+        ("CMR", "wood", "upgraded", 2020, 150e6, 0.0012),
+    ])
+    out = outcomes.outcomes(s, [10], BOOM).filter(pl.col("base_year") == 2010)
+    flags = {r["iso3"]: (r["boom_t10"], r["grow_t10"]) for r in out.iter_rows(named=True)}
+    assert flags == {"GAB": (False, True), "GHA": (False, False), "TGO": (False, False),
+                     "CMR": (False, True)}
+    assert set(outcomes.first_booms(out, 10, "grow")["iso3"]) == {"GAB", "CMR"}
+
+
+def test_family_may_not_mix_classifications(tmp_path, monkeypatch):
+    seed = tmp_path / "backtest_families.csv"
+    seed.write_text("family,classification,hs_code,role,name,note\n"
+                    "a,hs92,080130,raw,x,\na,hs12,080132,upgraded,y,\n")
+    monkeypatch.setattr(outcomes, "SEEDS_DIR", tmp_path)
+    with pytest.raises(ValueError, match="mixing"):
+        outcomes.load_families()

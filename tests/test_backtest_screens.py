@@ -31,12 +31,15 @@ def test_screen_flags_and_peers_exclude_self():
 def test_calibration_excludes_big_and_hubs():
     sc = S.screen_table(_fam(), {"CIV": "Africa", "GHA": "Africa", "VNM": "Asia"}, CFG)
     out = pl.DataFrame({"iso3": ["CIV", "GHA", "VNM"], "family": "nuts", "role": "upgraded",
-                        "base_year": 2000, "boom_t10": [True, True, False]})
-    cal = S.calibration(sc, out, CFG, hubs=["VNM"])
-    feed = cal.filter((pl.col("screen") == "feedstock") & (pl.col("value") == "True")).row(
-        0, named=True)
+                        "base_year": 2000, "boom_t10": [True, True, False],
+                        "grow_t10": [False, True, False]})
+    cal = S.calibration(sc, out, CFG, hubs=["VNM"], horizons=[10])
+    feed = cal.filter((pl.col("screen") == "feedstock") & (pl.col("value") == "True"))
+    big = feed.filter(pl.col("definition") == "big").row(0, named=True)
     # GHA is already big (excluded), VNM is a hub (excluded): only CIV remains
-    assert feed["n_country_years"] == 1 and feed["boom_rate"] == 1.0 and feed["lift"] == 1.0
+    assert big["n_country_years"] == 1 and big["boom_rate"] == 1.0 and big["lift"] == 1.0
+    growth = feed.filter(pl.col("definition") == "growth").row(0, named=True)
+    assert growth["horizon"] == 10 and growth["n_booms"] == 0 and growth["lift"] is None
 
 
 def test_attempt_screens_use_year_before_start():
@@ -45,6 +48,7 @@ def test_attempt_screens_use_year_before_start():
                         "company": ["X"], "start_year": [2001], "stage_reached": ["built"],
                         "ended": ["closed"], "source_types": ["search_case_study"]})
     out = pl.DataFrame({"iso3": ["CIV"], "family": "nuts", "role": "upgraded",
-                        "base_year": [2000], "boom_t10": [False]})
+                        "base_year": [2000], "boom_t10": [False], "grow_t10": [True]})
     r = S.attempt_screens(att, sc, out).row(0, named=True)
     assert r["screen_year"] == 2000 and r["n_screens"] == 3 and r["boom_t10"] is False
+    assert r["grow_t10"] is True

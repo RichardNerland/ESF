@@ -19,7 +19,8 @@ from pathlib import Path
 
 import polars as pl
 
-from esf.config import paths
+from esf.backtest.outcomes import load_families
+from esf.config import paths, settings
 
 log = logging.getLogger(__name__)
 
@@ -38,6 +39,7 @@ body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
 .viz-root { background:var(--surface-1); color:var(--text-primary); min-height:100vh; }
 main { max-width:1040px; margin:0 auto; padding:32px 24px 64px; }
 h1 { font-size:28px; margin:0 0 4px; } h2 { font-size:19px; margin:40px 0 4px; }
+h3 { font-size:15px; margin:20px 0 4px; font-weight:600; }
 .sub, .note { color:var(--text-secondary); } .note { font-size:13px; }
 nav a { margin-right:16px; color:var(--text-primary); }
 .tiles { display:flex; gap:16px; flex-wrap:wrap; margin:24px 0; }
@@ -194,13 +196,20 @@ SCREEN_LABELS = {"feedstock": "Raw-material exporter (≥1% of world)",
 def family_page(family: str, t: dict[str, pl.DataFrame]) -> str:
     att = t["attempts"].filter(pl.col("family") == family)
     n_failed = att.filter(pl.col("ended").is_in(FAILED)).height
-    booms = t["booms"].filter((pl.col("family") == family) & (pl.col("role") != "raw"))
+    booms = t["booms"].filter((pl.col("family") == family) & (pl.col("role") != "raw")
+                              & ~pl.col("iso3").is_in(t["hubs"]))
+    big, grew = booms.filter(pl.col("boom_t10")), booms.filter(pl.col("grow_t10"))
+    since = t["first_year"][family]
     surv = t["survivorship"].filter(pl.col("family") == family)
     unseen = (surv.filter(pl.col("estimable"))
                   .select((pl.col("n_hat") - pl.col("observed")).sum()).item() or 0)
-    tiles = [(att.height, "documented attempts"), (n_failed, "ended in failure"),
-             (booms.height, "export booms since 1995 (+10y test)"),
-             (f"≥{unseen:.0f}", "attempts no list recorded (rough capture–recapture estimate, wide error)")]
+    big_lbl = f"countries with a big export boom since {since} (≥1% of world within 10y)"
+    grow_lbl = f"countries with a growth boom since {since} (2× share, ≥$100M, within 10y)"
+    unseen_lbl = "attempts no list recorded (rough capture–recapture estimate, wide error)"
+    tiles = [(big.height, big_lbl), (grew.height, grow_lbl)]
+    if att.height:
+        tiles = [(att.height, "documented attempts"), (n_failed, "ended in failure"), *tiles,
+                 (f"≥{unseen:.0f}", unseen_lbl)]
     body = [(f'<h1>{family.title()}</h1><p class="sub">Who tried to build an export industry, '
             f'what the a-priori screens said at the time, and what happened.</p>'),
             '<div class="tiles">' + "".join(f'<div class="tile"><b>{esc(v)}</b><span>{esc(k)}'
@@ -218,34 +227,47 @@ def family_page(family: str, t: dict[str, pl.DataFrame]) -> str:
             s = dict(shares.filter(pl.col("iso3") == iso3).select("year", "world_share").iter_rows())
             series.append((t["names"].get(iso3, iso3), [100 * s.get(yr, 0.0) for yr in years]))
         body.append('<h2>Who boomed</h2><p class="note">World share of the family\'s processed '
-                    'exports (HS92), for the largest booming countries.</p>')
+                    f'exports ({t["classification"][family].upper()}), for the largest booming '
+                    'countries (either definition).</p>')
         body.append(line_chart(years, series, f"{family} world share"))
     # what predicted it
     cal = t["calibration"].filter((pl.col("family") == family) & (pl.col("value") == "True")
-                                  & (pl.col("role") == "upgraded"))
-    if cal.height == 0:
-        cal = t["calibration"].filter((pl.col("family") == family) & (pl.col("value") == "True"))
-    rows = [{**r, "label": SCREEN_LABELS.get(r["screen"], r["screen"])}
-            for r in cal.unique("screen", maintain_order=True).iter_rows(named=True)]
-    if rows:
+                                  & (pl.col("horizon") == 10))
+    role = "upgraded" if (cal["role"] == "upgraded").any() else cal["role"].first()
+    cal = cal.filter(pl.col("role") == role)
+    if cal.height:
         body.append('<h2>What the screens predicted</h2><p class="note">Boom rate within 10 '
                     'years among country-years that passed each screen, relative to all '
                     'country-years not yet big. Base years overlap, so counts overstate the '
-                    'independent evidence.</p>')
-        body.append(lift_bars(rows))
+                    f'independent evidence. Trade data starts in {since}, so base years run '
+                    f'from {since} to 10 years before the latest data.</p>')
+        for definition, title in (("big", "Big boom: ≥1% of world exports and ≥3× its share"),
+                                  ("growth", "Growth boom: ≥2× its share and ≥$100M")):
+            rows = [{**r, "label": SCREEN_LABELS.get(r["screen"], r["screen"])}
+                    for r in cal.filter(pl.col("definition") == definition)
+                                .unique("screen", maintain_order=True).iter_rows(named=True)]
+            if rows:
+                body.append(f'<h3>{esc(title)}</h3>')
+                body.append(lift_bars(rows))
     # attempts
     sc = t["attempt_screens"].filter(pl.col("family") == family)
-    sc = sc.group_by("attempt_id").agg(pl.col("n_screens").max(), pl.col("boom_t10").any())
+    sc = sc.group_by("attempt_id").agg(pl.col("n_screens").max(), pl.col("boom_t10").any(),
+                                       pl.col("grow_t10").any())
     att = att.join(sc, on="attempt_id", how="left").sort("start_year", nulls_last=True)
     head = ["Attempt", "Country", "Start", "Stage reached", "Ended", "Screens passed (t−1)",
-            "Industry boomed by +10y", "Sources"]
+            "Big boom by +10y", "Growth boom by +10y", "Sources"]
     trs = []
     for r in att.iter_rows(named=True):
-        boom = {True: "yes", False: "no", None: "—"}[r["boom_t10"]]
+        yn = {True: "yes", False: "no", None: "—"}
         trs.append("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in [
             r["company"], t["names"].get(r["country_iso3"], r["country_iso3"]), r["start_year"],
             r["stage_reached"], r["ended"] or "", "" if r["n_screens"] is None else r["n_screens"],
-            boom, r["source_types"]]) + "</tr>")
+            yn[r["boom_t10"]], yn[r["grow_t10"]], r["source_types"]]) + "</tr>")
+    if att.height == 0:
+        body.append('<h2>The attempts log</h2><p class="note">Attempts are logged under the '
+                    'broader family (cashew attempts sit under Nuts), whose HS92 series covers '
+                    'the years before 2012.</p>')
+        return "".join(body)
     body.append(f'<h2>The attempts log</h2><p class="note">{att.height} attempts from DFI '
                 'commitment lists, operators named in reports, and targeted searches. Click a '
                 'column to sort.</p><table class="sortable"><thead><tr>'
@@ -257,12 +279,18 @@ def family_page(family: str, t: dict[str, pl.DataFrame]) -> str:
 def run() -> Path:
     pq = paths().parquet
     read = lambda name: pl.read_parquet(pq / name / "*.parquet")
-    booms = read("backtest_outcomes").filter(pl.col("boom_t10").fill_null(False)).unique(
-        ["iso3", "family", "role"])
+    booms = (read("backtest_outcomes")
+             .group_by("iso3", "family", "role")
+             .agg(pl.col("boom_t10").fill_null(False).any(), pl.col("grow_t10").fill_null(False).any())
+             .filter(pl.col("boom_t10") | pl.col("grow_t10")))
+    fam_x = read("backtest_family_exports")
+    seed = load_families().unique("family")
     t = {"attempts": read("backtest_attempts"), "survivorship": read("backtest_survivorship"),
          "calibration": read("backtest_calibration"), "attempt_screens":
-         read("backtest_attempt_screens"), "family_exports": read("backtest_family_exports"),
-         "booms": booms,
+         read("backtest_attempt_screens"), "family_exports": fam_x,
+         "booms": booms, "hubs": settings()["backtest"]["re_export_hubs"],
+         "first_year": dict(fam_x.group_by("family").agg(pl.col("year").min()).iter_rows()),
+         "classification": dict(seed.select("family", "classification").iter_rows()),
          "names": dict(read("dim_geography").select("iso3", "short_name").iter_rows())}
     families = sorted(t["calibration"]["family"].unique().to_list())
     out = paths().data / "site"
@@ -271,7 +299,8 @@ def run() -> Path:
         (out / f"{fam}.html").write_text(page(f"{fam.title()} — export attempts",
                                               family_page(fam, t), families))
     index = ('<h1>Export attempts atlas (pilot)</h1><p class="sub">A backtest of a-priori '
-             'export-industry screens against what happened, for three product families.</p>'
+             'export-industry screens against what happened, by product family. Cashew is '
+             'the HS12 split of Nuts (in shell vs kernels, 2012+).</p>'
              + "".join(f'<h2><a href="{f}.html">{f.title()}</a></h2>' for f in families))
     (out / "index.html").write_text(page("Export attempts atlas", index, families))
     log.info("site: %d pages in %s", len(families) + 1, out)

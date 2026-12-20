@@ -7,8 +7,10 @@ For every country x family x year t, screens use only trade data for year t (HS9
 - peers:     other countries in its region together hold >= peer_share_min of the target role.
 
 Calibration: among country-years not yet big in the target role (share < boom share_min) and
-not re-export hubs, the boom rate at t+10 (esf/backtest/outcomes.py) with and without each screen,
-and by the number of screens passed. Overlapping base years are not independent, so `n` overstates
+not re-export hubs, the boom rate at t+h (esf/backtest/outcomes.py) with and without each screen,
+and by the number of screens passed, for each boom definition (big: boom_t{h}; growth:
+grow_t{h}) and horizon. HS12 families (cashew) start in 2012, so they have t+10 outcomes only
+for 2012-2014 and lean on the 5-year horizon. Overlapping base years are not independent, so `n` overstates
 the effective sample; rates are descriptive, not tests.
 
 Attempt-level: each attempt with a start year is scored on its screens at start_year - 1 and on
@@ -54,34 +56,42 @@ def screen_table(fam: pl.DataFrame, region_of: dict[str, str], cfg: dict) -> pl.
     ).with_columns(pl.sum_horizontal(SCREENS).alias("n_screens"))
 
 
+DEFINITIONS = {"big": "boom", "growth": "grow"}
+
+
 def calibration(screens: pl.DataFrame, outcomes: pl.DataFrame, cfg: dict,
-                hubs: list[str]) -> pl.DataFrame:
-    """Boom rate at t+10 by screen, among eligible country-years."""
-    df = (screens.join(outcomes.select("iso3", "family", "role", pl.col("base_year").alias("year"),
-                                       "boom_t10"), on=["iso3", "family", "role", "year"])
-                 .filter(pl.col("boom_t10").is_not_null()
-                         & (pl.col("target_share") < cfg["share_min"])
+                hubs: list[str], horizons: list[int]) -> pl.DataFrame:
+    """Boom rate at t+h by screen, among eligible country-years, per definition and horizon."""
+    flags = [f"{f}_t{h}" for f in DEFINITIONS.values() for h in horizons]
+    df = (screens.join(outcomes.select("iso3", "family", "role",
+                                       pl.col("base_year").alias("year"), *flags),
+                       on=["iso3", "family", "role", "year"])
+                 .filter((pl.col("target_share") < cfg["share_min"])
                          & ~pl.col("iso3").is_in(hubs)))
     rows = []
-    for (family, role), g in df.group_by("family", "role", maintain_order=True):
-        base = g["boom_t10"].mean()
-        n_boom = int(g["boom_t10"].sum())
-        for screen in SCREENS:
-            for passed in (True, False):
-                sub = g.filter(pl.col(screen) == passed)
-                rows.append(_rate_row(family, role, screen, str(passed), sub, base, n_boom))
-        for k in range(len(SCREENS) + 1):
-            sub = g.filter(pl.col("n_screens") == k)
-            rows.append(_rate_row(family, role, "n_screens", str(k), sub, base, n_boom))
-    return pl.DataFrame(rows).sort("family", "role", "screen", "value")
+    for definition, prefix in DEFINITIONS.items():
+        for h in horizons:
+            flag = f"{prefix}_t{h}"
+            known = df.filter(pl.col(flag).is_not_null())
+            for (family, role), g in known.group_by("family", "role", maintain_order=True):
+                key = {"definition": definition, "horizon": h, "family": family, "role": role}
+                base, n_boom = g[flag].mean(), int(g[flag].sum())
+                for screen in SCREENS:
+                    for passed in (True, False):
+                        sub = g.filter(pl.col(screen) == passed)
+                        rows.append(_rate_row(key, screen, str(passed), sub[flag], base, n_boom))
+                for k in range(len(SCREENS) + 1):
+                    sub = g.filter(pl.col("n_screens") == k)
+                    rows.append(_rate_row(key, "n_screens", str(k), sub[flag], base, n_boom))
+    return pl.DataFrame(rows).sort("definition", "horizon", "family", "role", "screen", "value")
 
 
-def _rate_row(family: str, role: str, screen: str, value: str, sub: pl.DataFrame,
-              base: float, n_boom_all: int) -> dict:
-    rate = sub["boom_t10"].mean() if sub.height else None
-    return {"family": family, "role": role, "screen": screen, "value": value,
-            "n_country_years": sub.height, "n_booms": int(sub["boom_t10"].sum()),
-            "share_of_all_booms": (sub["boom_t10"].sum() / n_boom_all) if n_boom_all else None,
+def _rate_row(key: dict, screen: str, value: str, flag: pl.Series, base: float,
+              n_boom_all: int) -> dict:
+    rate = flag.mean() if flag.len() else None
+    return {**key, "screen": screen, "value": value,
+            "n_country_years": flag.len(), "n_booms": int(flag.sum()),
+            "share_of_all_booms": (flag.sum() / n_boom_all) if n_boom_all else None,
             "boom_rate": rate, "base_rate": base,
             "lift": (rate / base) if rate is not None and base else None}
 
@@ -93,7 +103,8 @@ def attempt_screens(attempts: pl.DataFrame, screens: pl.DataFrame,
                  .select("attempt_id", "family", pl.col("country_iso3").alias("iso3"), "company",
                          "start_year", "stage_reached", "ended", "source_types")
                  .with_columns((pl.col("start_year") - 1).cast(pl.Int64).alias("year")))
-    o = outcomes.select("iso3", "family", "role", pl.col("base_year").alias("year"), "boom_t10")
+    o = outcomes.select("iso3", "family", "role", pl.col("base_year").alias("year"),
+                        "boom_t10", "grow_t10")
     return (a.join(screens, on=["iso3", "family", "year"])
              .join(o, on=["iso3", "family", "role", "year"], how="left")
              .rename({"year": "screen_year"}))
@@ -108,7 +119,8 @@ def run() -> dict[str, Path]:
     fam = pl.read_parquet(pq / "backtest_family_exports" / "*.parquet")
     outcomes = pl.read_parquet(pq / "backtest_outcomes" / "*.parquet")
     screens = screen_table(fam, region_of, cfg)
-    calib = calibration(screens, outcomes, cfg, hubs)
+    horizons = [int(h) for h in settings()["backtest"]["horizons"]]
+    calib = calibration(screens, outcomes, cfg, hubs, horizons)
     out = {}
     tables = [("backtest_screens", screens), ("backtest_calibration", calib)]
     attempts_path = pq / "backtest_attempts" / "data.parquet"
