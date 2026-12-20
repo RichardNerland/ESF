@@ -120,6 +120,45 @@ cluster of many small exporters with one financed champion is fragile to a stand
 through at least one season without the programme's support. Ask what the plant earns at
 farm-gate prices without the subsidy, guarantee or technical assistance.
 
+## 7. Relatedness adds little once you know a country already exports a little
+
+**Pattern.** The Growth Lab's relatedness measure (the top quarter of countries by density to
+the product) lifts the growth-boom rate 2.5× (fruit), 4.5× (nuts) and 3.6× (wood) on its own.
+But it is built from what a country already exports, and the lift comes almost entirely from
+countries that already export a little of the product:
+
+| Growth-boom rate | Related only | Exports a little only | Both |
+|---|---|---|---|
+| Fruit | 0 of 143 | 5.4% | 4.0% |
+| Nuts | 0 of 352 | 0.6% | 3.9% |
+| Wood | 6.6% | 9.1% | 13.8% |
+
+**Prior adjustment.** Use relatedness to generate candidates, not to rank them. Among countries
+already exporting a little, it helps in nuts and wood and not in fruit or cashew kernels.
+
+## 8. Processed exports often come before fresh ones
+
+**Pattern.** The usual story runs from raw to processed. The reverse also happens: among
+country-years not yet big in the raw or fresh product, those already exporting a little of the
+processed product were 3.3× (fruit), 3.4× (wood) and 4.2–4.8× (cashew) as likely to have a
+later raw-product growth boom (`reports/backtest_reverse_pilot.csv`). Part of this is size: a
+country exporting the processed product exports more of the family overall.
+
+**Prior adjustment.** A processed niche that already works is evidence for the supply chain
+behind it, not only for more processing. Where fresh export is blocked (cold chain,
+phytosanitary access), a processed product can be the first step rather than the last.
+
+## 9. Half the attempts log rests on claims
+
+**Pattern.** For 53% of the 755 logged attempts, the furthest stage reached is shown only by
+news, case studies or operators named in reports, which mostly relay what firms say. For four
+(including Dénia's cashew plant and Ghana's Buipe shea factory), a source published no earlier
+than a closure report still describes the plant as running.
+
+**Prior adjustment.** Count a firm's stage only when someone outside its management confirms
+it: an evaluation, a register, a buyer, a supplier or former staff. The scoping checklist
+(`docs/scoping_checklist.md`) asks for this for every key firm.
+
 ---
 
 ## Survivorship note

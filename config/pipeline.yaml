@@ -184,5 +184,6 @@ backtest:
     feedstock_share_min: 0.01  # holds >= 1% of world exports of the family's raw role
     nascent_min: 0.0005        # already holds >= 0.05% of the target role (and < share_min)
     peer_share_min: 0.05       # other countries in its region hold >= 5% of the target role
+    related_pct_min: 0.75      # in the top quarter of countries by Atlas relatedness to the target
   # entrepots whose exports are largely re-exports: left out of calibration
   re_export_hubs: [BEL, NLD, LUX, HKG, SGP, ARE, PAN]

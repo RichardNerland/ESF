@@ -18,6 +18,16 @@ Outputs
   different sources are merged on a normalized name key; `n_sources` and `source_types` then
   give the overlap that capture-recapture (PRD 9.4) needs.
 - episodes: country x family x decade counts.
+
+Claimed vs confirmed. Firms overstate what they do, and the press and case studies often repeat
+them. Each source record gets an evidence class (EVIDENCE): an independent record (an
+evaluation, an academic study, an agency register or a project document), a commitment (a DFI
+committed money, which confirms financing and nothing later), or a claim (news, case studies
+and operators named in reports, which mostly relay what firms say). Per attempt,
+`stage_confirmed` is the furthest stage an independent source shows (`financed` if only a
+commitment does), `stage_basis` says whether `stage_reached` rests on a claim, and
+`outcome_conflict` marks attempts whose sources disagree on whether it ended (one says closed,
+another says it runs).
 """
 
 from __future__ import annotations
@@ -214,6 +224,7 @@ def dfi_sources(deals: pl.DataFrame, families: pl.DataFrame,
             "ended_year": r["end_date"].year if ended and r["end_date"] else None,
             "amount_usd": r["amount_usd"], "timing": "ex_ante", "success_sampled": False,
             "description": r["description"] or r["project_name"],
+            "pub_year": r["approval_year"],
         })
     return pl.DataFrame(rows, schema=SOURCE_SCHEMA)
 
@@ -241,7 +252,7 @@ def operator_sources(ops: pl.DataFrame, docs: pl.DataFrame, rules: pl.DataFrame)
             "country_iso3": r["iso3"], "country_text": r["iso3"],
             "start_year": start or pub, "stage_reached": "built", "ended": None,
             "ended_year": None, "amount_usd": None, "timing": timing, "success_sampled": True,
-            "description": r["conversion_process"] or r["commodity"],
+            "description": r["conversion_process"] or r["commodity"], "pub_year": pub,
         })
     return pl.DataFrame(rows, schema=SOURCE_SCHEMA)
 
@@ -292,9 +303,22 @@ def search_sources(raw: pl.DataFrame, stem: str) -> pl.DataFrame:
             "country_text": r["country_iso3"], "start_year": _year(r["start_year"], min),
             "stage_reached": stage, "ended": ended, "ended_year": _year(r["ended_year"], max),
             "amount_usd": None, "timing": timing, "success_sampled": None,
-            "description": r["product"],
+            "description": r["product"], "pub_year": _year(r["source_pub_year"], max),
         })
     return pl.DataFrame(rows, schema=SOURCE_SCHEMA)
+
+
+FAILED = ("discontinued", "cancelled", "closed", "never_built")
+EVIDENCE = {"search_evaluation": "independent", "search_academic": "independent",
+            "search_agency_register": "independent", "search_project_document": "independent",
+            "dfi_commitment": "commitment", "search_news": "claim", "search_case_study": "claim",
+            "report_operator": "claim"}
+
+
+def evidence_of(source_type: str) -> str:
+    if source_type not in EVIDENCE:
+        raise ValueError(f"no evidence class for source type {source_type!r}")
+    return EVIDENCE[source_type]
 
 
 SOURCE_SCHEMA = {
@@ -302,7 +326,7 @@ SOURCE_SCHEMA = {
     "matched": pl.Utf8, "company": pl.Utf8, "country_iso3": pl.Utf8, "country_text": pl.Utf8,
     "start_year": pl.Int32, "stage_reached": pl.Utf8, "ended": pl.Utf8, "ended_year": pl.Int32,
     "amount_usd": pl.Float64, "timing": pl.Utf8, "success_sampled": pl.Boolean,
-    "description": pl.Utf8,
+    "description": pl.Utf8, "pub_year": pl.Int32,
 }
 
 
@@ -328,7 +352,12 @@ def build_attempts(sources: pl.DataFrame, places: frozenset[str] = frozenset()
         .then(pl.concat_str(["country_iso3", "family", "name_key"], separator=":"))
         .otherwise(pl.concat_str([pl.lit("rec"), "source_name", "record_id", "family"],
                                  separator=":"))
-        .alias("attempt_id"))
+        .alias("attempt_id"),
+        pl.col("source_type").map_elements(evidence_of, return_dtype=pl.Utf8).alias("evidence"))
+    keyed = keyed.with_columns(
+        pl.when(pl.col("evidence") == "independent").then(pl.col("stage_rank"))
+        .when(pl.col("evidence") == "commitment").then(pl.lit(stage_rank["financed"], pl.Int8))
+        .alias("confirmed_rank"))
     attempts = keyed.group_by("attempt_id").agg(
         pl.col("country_iso3").first(), pl.col("family").first(),
         pl.col("company").first(),
@@ -343,10 +372,22 @@ def build_attempts(sources: pl.DataFrame, places: frozenset[str] = frozenset()
         pl.col("source_name").unique().sort().str.join("+").alias("source_names"),
         (pl.col("success_sampled") == False).any().alias("has_unselected_source"),
         (pl.col("timing") == "ex_ante").any().alias("has_ex_ante_source"),
+        pl.col("confirmed_rank").max(),
+        pl.col("pub_year").filter((pl.col("evidence") != "commitment")
+                                  & pl.col("ended").is_in(FAILED)).min().alias("_fail_pub"),
+        pl.col("pub_year").filter((pl.col("evidence") != "commitment")
+                                  & pl.col("ended").is_null()).max().alias("_run_pub"),
     ).with_columns(
         pl.col("stage_rank").replace_strict(dict(enumerate(STAGES)), return_dtype=pl.Utf8)
-        .alias("stage_reached")).drop("stage_rank").sort("attempt_id")
-    return keyed.drop("stage_rank"), attempts
+        .alias("stage_reached"),
+        pl.col("confirmed_rank").replace_strict(dict(enumerate(STAGES)), default=None,
+                                                return_dtype=pl.Utf8).alias("stage_confirmed"),
+        pl.when(pl.col("confirmed_rank").fill_null(-1) >= pl.col("stage_rank"))
+        .then(pl.lit("confirmed")).otherwise(pl.lit("claimed")).alias("stage_basis"),
+        # a source published no earlier than a failure report still has it running
+        (pl.col("_run_pub") >= pl.col("_fail_pub")).fill_null(False).alias("outcome_conflict"),
+    ).drop("stage_rank", "confirmed_rank", "_fail_pub", "_run_pub").sort("attempt_id")
+    return keyed.drop("stage_rank", "confirmed_rank"), attempts
 
 
 def build_episodes(attempts: pl.DataFrame) -> pl.DataFrame:

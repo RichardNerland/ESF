@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESF export evidence</title>
+<meta name="claude:search" content="An internal evidence site for scouting new export industries. It shows which a-priori screens predicted past export booms, a log of documented attempts and failures, a sector scoping checklist, and checks of current venture plans against that history. Laid out like a control-room dashboard with lift bars, share charts and sortable tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#262b30);--panel2:light-dark(#eef1f3,#1e2226);
+--ink:light-dark(#0b0d0e,#f1f3f4);--mute:light-dark(#4d555c,#a4adb5);--line:light-dark(#b7c0c8,#3a4148);
+--red:light-dark(#d81e12,#ff4a3d);--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);
+--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#7b5ea7,#9d83c6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,50px);letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,34px);margin-bottom:10px}
+h3{font-size:19px;margin:28px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;padding:0 max(5vw,16px)}
+nav b{flex:none;font-family:"Inter Tight";font-size:17px;margin-right:14px;white-space:nowrap}
+nav a{flex:none;text-decoration:none;padding:14px 12px;font-weight:500;font-size:15px;opacity:.75;border-bottom:3px solid transparent}
+nav a[aria-current]{opacity:1;border-bottom-color:var(--red)}
+nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.panel{background:var(--panel)}
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.readout{white-space:nowrap;margin-top:18px;font-family:"Inter Tight";font-size:clamp(52px,7.5vw,104px);font-weight:700;line-height:.95;letter-spacing:-.03em}
+.sub{color:var(--mute);font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:2px solid var(--ink)}
+.kpis div{padding:16px 16px 8px 0}
+.kpis b{display:block;font-family:"Inter Tight";font-size:36px;line-height:1.1}
+.kpis span{color:var(--mute);font-size:14px}
+.strip{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:4px 14px;align-items:center;margin-bottom:18px}
+.strip .lbl{font-weight:600;font-size:15px}
+.bars{display:grid;gap:3px}
+.bar{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:13px}
+.bar i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--ink);position:relative}
+.bar .track{position:relative;height:14px}
+.bar .one{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed var(--red)}
+.bar em{font-style:normal;color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.card{background:var(--panel2);padding:clamp(16px,2.5vw,28px);border-left:6px solid var(--ink)}
+.card.alarm{border-left-color:var(--red)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:14px;margin:6px 0 14px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:12px 0}
+.chip{background:var(--bg);padding:10px 12px;border:2px solid var(--line)}
+.chip.pass{border-color:var(--ink)}
+.chip b{display:block;font-size:14px}
+.chip .v{font-family:"Inter Tight";font-size:22px}
+.chip small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.verdict{font-family:"Inter Tight";font-size:20px;line-height:1.25;margin:4px 0 8px}
+.tl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tl span{background:var(--bg);border:1px solid var(--line);padding:4px 10px;font-size:14px}
+.tl span.past{opacity:.55;text-decoration:line-through}
+ul{padding-left:1.2em;margin:6px 0 12px}li{margin:4px 0;max-width:75ch}
+.fail{color:var(--red);font-weight:600}
+.tag{display:inline-block;font-size:12px;padding:1px 6px;border:1px solid var(--line);margin-left:4px;color:var(--mute)}
+.tag.claim{border-color:var(--s4)}.tag.conflict{border-color:var(--red);color:var(--red)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;cursor:pointer;white-space:nowrap}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%}
+.chart text{font:12px Inter,system-ui,sans-serif;fill:var(--mute)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 8px;display:none;white-space:nowrap;z-index:3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:6px 0}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+select,input{font:16px Inter,system-ui,sans-serif;min-height:44px;padding:6px 10px;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:6px 14px;background:var(--bg);color:var(--ink);border:2px solid var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.checklist h3{border-top:2px solid var(--ink);padding-top:12px}
+.lesson{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;padding:22px 0;border-top:2px solid var(--ink)}
+@media(max-width:820px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.lesson q{font-family:"Inter Tight";font-size:21px;line-height:1.25;quotes:none;display:block}
+.status{display:inline-block;font-weight:700;font-size:13px;padding:2px 8px;background:var(--ink);color:var(--bg);margin-bottom:8px}
+.status.mixed{background:var(--s4);color:#000}.status.against{background:var(--red);color:#fff}
+@media(max-width:600px){.strip{grid-template-columns:minmax(0,1fr)!important}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap"><b>ESF evidence</b>
+<a href="#overview">Overview</a><a href="#plans">Our plans</a><a href="#lessons">Lessons</a><a href="#checklist">Checklist</a><a href="#families">Families</a><a href="#attempts">Attempts log</a><a href="#method">Method</a>
+</div></nav>
+
+<section class="view" id="v-overview">
+ <div class="band panel"><div class="wrap hero">
+  <div>
+   <h1>Already exporting a little is the most consistent signal we have</h1>
+   <p class="sub" style="margin-top:14px">We tested four a-priori screens against every country's exports since 1995. A small existing export of the product raised the chance of growing a real export industry within 10 years in every family, by a similar margin each time.</p>
+   <div class="readout" id="ov-readout">…</div>
+   <p class="sub" id="ov-readout-sub">Loading the evidence…</p>
+  </div>
+  <div id="ov-strips"></div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <div class="kpis" id="ov-kpis"></div>
+  <h2 style="margin-top:36px">What it says about our plans</h2>
+  <div id="ov-plans"></div>
+ </div></div>
+</section>
+
+<section class="view" id="v-plans"><div class="band"><div class="wrap">
+ <h2>Our plans against the history</h2>
+ <p class="sub">Each plan's product, checked with the same four screens on the latest trade year, the historical boom rate for its exact combination of screens, and every documented attempt in its country and family. The HS codes are our closest proxies for each product.</p>
+ <div id="plans-list" class="grid2"></div>
+</div></div></section>
+
+<section class="view" id="v-lessons"><div class="band"><div class="wrap">
+ <h2>The annual update's lessons, tested</h2>
+ <p class="sub">Each lesson from the year, next to what the backtest and the attempts log say about it.</p>
+ <div id="lessons-list"></div>
+</div></div></section>
+
+<section class="view" id="v-checklist"><div class="band"><div class="wrap checklist">
+ <h2>Sector scoping checklist</h2>
+ <div id="checklist"></div>
+</div></div></section>
+
+<section class="view" id="v-families"><div class="band"><div class="wrap">
+ <h2 id="fam-title">Product families</h2>
+ <div class="controls" id="fam-buttons" role="group" aria-label="Family"></div>
+ <p class="sub" id="fam-sub"></p>
+ <h3>Who boomed</h3><div id="fam-chart"></div>
+ <h3>What the screens predicted (+10 years)</h3><div class="grid2" id="fam-lifts"></div>
+ <h3>Processed first, then fresh?</h3><div id="fam-reverse"></div>
+ <h3>Attempts in this family</h3><div id="fam-att"></div>
+</div></div></section>
+
+<section class="view" id="v-attempts"><div class="band"><div class="wrap">
+ <h2>The attempts log</h2>
+ <p class="sub" id="att-sub"></p>
+ <div class="controls">
+  <label>Family <select id="f-family"><option value="">All</option></select></label>
+  <label>Country <select id="f-country"><option value="">All</option></select></label>
+  <label>Outcome <select id="f-ended"><option value="">All</option><option value="failed">Failed</option><option value="open">No recorded end</option><option value="conflict">Sources disagree</option></select></label>
+  <label>Stage <select id="f-basis"><option value="">All</option><option value="claimed">Claimed only</option><option value="confirmed">Confirmed</option></select></label>
+  <input id="f-q" type="search" placeholder="Search firms" aria-label="Search firms">
+ </div>
+ <div class="scroll"><table class="stack" id="att-table"><thead><tr><th>Attempt</th><th>Country</th><th>Family</th><th>Start</th><th>Stage</th><th>Ended</th><th>Sources</th></tr></thead><tbody></tbody></table></div>
+</div></div></section>
+
+<section class="view" id="v-method"><div class="band"><div class="wrap">
+ <h2>How this was built</h2>
+ <h3>Outcomes</h3>
+ <p>Exports by country and product from the Growth Lab's Atlas bulk files (HS92 from 1995; HS12 from 2012 for cashew kernels). Two boom definitions, judged 10 years after each base year: <strong>big</strong> (world share at least 1%, at least 3 times the starting share, at least $25M) and <strong>growth</strong> (world share at least doubles from a floor of 0.05%, at least $100M). Shares, not values, carry both tests so that prices and world growth do not make everything a boom. Re-export hubs are left out.</p>
+ <h3>Screens</h3>
+ <p>All computed from trade data for the base year only. <strong>Raw-material exporter</strong>: at least 1% of world exports of the raw product. <strong>Already exports a little</strong>: 0.05% to 1% of the processed product. <strong>Regional peers</strong>: other countries in the region hold at least 5%. <strong>Highly related</strong>: top quarter of countries by the Atlas relatedness measure. Lift is the boom rate among country-years that pass a screen, divided by the rate among all country-years not yet big. Base years overlap, so counts overstate the independent evidence.</p>
+ <h3>Attempts</h3>
+ <p>Development-finance commitment lists (IFC, MIGA, AfDB, IDB Invest, EBRD, BII, Norfund, IFU), operators named in industry reports, and targeted searches for documented attempts, failures first. Records are merged on the distinctive part of the firm's name within a country and family. A stage is <strong>confirmed</strong> when an evaluation, academic study, agency register or project document shows it (a commitment confirms financing only); otherwise it rests on a <strong>claim</strong>. Sources <strong>disagree</strong> when one published no earlier than a failure report says the plant is still running.</p>
+ <h3>Unrecorded attempts</h3>
+ <p>Capture-recapture between commitment lists and everything else, by family, region and decade. The lists are not independent, so the estimates are a floor.</p>
+ <p class="note" id="gen-note"></p>
+</div></div></section>
+
+<div class="tip" id="tip"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=(v,d=1)=>v==null?'—':(v*100).toFixed(d)+'%';
+const x=(v,d=1)=>v==null?'—':v.toFixed(d)+'×';
+const musd=v=>v==null?'—':'$'+(v/1e6).toFixed(v>=1e8?0:1)+'M';
+const FAILED=['discontinued','cancelled','closed','never_built'];
+const COLORS=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
+const FAM={fruit:'Fruit',nuts:'Nuts',wood:'Wood',cashew:'Cashew kernels'};
+let D=null,A=[],famSel='fruit';
+const tip=$('#tip');
+const showTip=(e,html)=>{tip.innerHTML=html;tip.style.display='block';const w=tip.offsetWidth;let l=e.clientX+14;if(l+w>innerWidth-8)l=e.clientX-w-14;tip.style.left=l+scrollX+'px';tip.style.top=e.clientY+scrollY+14+'px'};
+document.addEventListener('pointerover',e=>{const t=e.target.closest('[data-tip]');if(t)showTip(e,t.dataset.tip)});
+document.addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]');if(t)showTip(e,t.dataset.tip);else if(!e.target.closest('.chart'))tip.style.display='none'});
+
+function liftBars(rows,max){
+  max=max||Math.max(2,...rows.map(r=>r.lift||0));
+  return '<div class="bars">'+rows.map(r=>{const w=Math.max(0.5,(r.lift||0)/max*100);
+    return `<div class="bar" data-tip="${esc(`${r.label}: ${r.booms} booms in ${r.n} country-years (${pct(r.rate)} vs base ${pct(r.base)})`)}"><span>${esc(r.label)}</span><span class="track"><i style="width:${w}%"></i><span class="one" style="left:${1/max*100}%"></span></span><em>${x(r.lift)}</em></div>`}).join('')+'</div>';
+}
+
+function lineChart(el,years,series,fmt){
+  el.innerHTML=`<div class="legend">${series.map((s,i)=>`<span><i style="background:${COLORS[i%5]}"></i>${esc(s.name)}</span>`).join('')}</div><div class="chart"><svg role="img" aria-label="${esc(series.map(s=>s.name).join(', '))}"></svg></div>`;
+  const svg=el.querySelector('svg'),box=el.querySelector('.chart');
+  const draw=()=>{const W=box.clientWidth||600,H=Math.max(200,Math.min(320,W*.45)),L=48,R=12,T=10,B=26;
+    const vmax=Math.max(...series.flatMap(s=>s.values),1e-9);const step=[1,2,2.5,5].map(m=>m*10**Math.floor(Math.log10(vmax/4))).find(s=>s*5>=vmax)||vmax/4;const top=Math.ceil(vmax/step)*step;
+    const sx=i=>L+i/(years.length-1||1)*(W-L-R),sy=v=>T+(1-v/top)*(H-T-B);
+    let g='';for(let v=0;v<=top+1e-12;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${sy(v)+4}" text-anchor="end">${esc(fmt(v))}</text>`;
+    const every=Math.ceil(years.length/(W/70));years.forEach((y,i)=>{if(i%every==0||i==years.length-1)g+=`<text x="${sx(i)}" y="${H-6}" text-anchor="middle">${y}</text>`});
+    g+=series.map((s,k)=>`<polyline fill="none" stroke="${COLORS[k%5]}" stroke-width="2" points="${s.values.map((v,i)=>sx(i)+','+sy(v)).join(' ')}"/>`).join('');
+    g+=`<line class="cross" y1="${T}" y2="${H-B}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/>`;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=g;
+    svg.onpointermove=e=>{const r=svg.getBoundingClientRect();const i=Math.max(0,Math.min(years.length-1,Math.round((e.clientX-r.left-L)/(W-L-R)*(years.length-1))));const c=svg.querySelector('.cross');c.setAttribute('x1',sx(i));c.setAttribute('x2',sx(i));c.setAttribute('visibility','visible');
+      showTip(e,`<b>${years[i]}</b><br>`+series.map(s=>`${esc(s.name)}: ${esc(fmt(s.values[i]))}`).join('<br>'))};
+    svg.onpointerleave=()=>{tip.style.display='none';svg.querySelector('.cross')?.setAttribute('visibility','hidden')}};
+  const ro=new ResizeObserver(draw);ro.observe(box);
+}
+
+function overview(){
+  const g=D.lifts.growth,nas=g.filter(r=>r.screen=='nascent');
+  const lo=Math.min(...nas.map(r=>r.lift)),hi=Math.max(...nas.map(r=>r.lift));
+  $('#ov-readout').textContent=`${lo.toFixed(1)}–${hi.toFixed(1)}×`;
+  $('#ov-readout-sub').textContent=`more likely to grow the product into a real export industry within 10 years, for countries already exporting 0.05–1% of world trade in it (${nas.map(r=>FAM[r.family].toLowerCase()).join(', ')}).`;
+  const max=Math.max(...g.map(r=>r.lift||0));
+  $('#ov-strips').innerHTML=D.screens.map(s=>`<div class="strip"><div class="lbl">${esc(D.screen_labels[s])}</div>${liftBars(g.filter(r=>r.screen==s).map(r=>({...r,label:FAM[r.family]})),max)}</div>`).join('')+'<p class="note">Lift over the base rate, growth booms within 10 years. Dashed line: the base rate (1×).</p>';
+  const s=D.attempt_summary;
+  $('#ov-kpis').innerHTML=[[s.n,'documented attempts at an export industry'],[s.n_failed,'ended in failure'],[pct(s.n_claimed/s.n,0),'of attempts rest on claims only'],[s.n_conflict,'where sources disagree on the outcome'],[D.plans.length,'of our plans checked']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  $('#ov-plans').innerHTML=D.plans.length?D.plans.map(r=>`<div class="strip" style="grid-template-columns:minmax(0,16em) minmax(0,1fr)"><div class="lbl"><a href="#plans">${esc(r.plan.name)}</a></div><div>${esc(verdict(r))}</div></div>`).join(''):'<p class="note">No plans file found when the site was built.</p>';
+}
+
+function verdict(r){
+  const near=r.screens&&!r.screens.flags.nascent&&r.screens.target_share>=D.cfg.nascent_min/2&&r.screens.target_share<D.cfg.nascent_min;
+  if(r.plan.kind!='trade')return 'Not a traded good: the trade screens do not apply. Judge it on buyer demand, verification and who has tried it.';
+  const s=r.screens,c=r.combo,passed=D.screens.filter(k=>s.flags[k]).map(k=>D.screen_labels[k].toLowerCase());
+  const hist=c.n_country_years?`${c.n_booms} of ${c.n_country_years} past country-years with the same screens grew into a real industry within 10 years (${pct(c.boom_rate)})`:'no past country-year had this exact combination';
+  const t=s.target_series,last=t[t.length-1].export_value,prev=t[t.length-2].export_value;
+  const nearTxt=near?` But its exports sit just under the ${pct(D.cfg.nascent_min,2)} bar where the nascent signal starts${prev>0&&last>=2*prev?`, and grew ${(last/prev).toFixed(1)}× in ${t[t.length-1].year}`:''}: one more year like that and it passes.`:'';
+  return `${passed.length?'Passes: '+passed.join(', '):'Passes none of the four screens'}. ${hist}${c.n_country_years&&c.n_country_years<100?', a small sample':''}.${nearTxt}`;
+}
+
+function plans(){
+  const today=new Date();const ym=today.getFullYear()*100+today.getMonth()+1;const td=today.getFullYear()*10000+(today.getMonth()+1)*100+today.getDate();
+  $('#plans-list').innerHTML=D.plans.map((r,k)=>{const p=r.plan,a=r.attempts,s=r.screens,e=r.evidence;
+    const past=m=>{const d=m.date.split('-').map(Number);return d.length==3?d[0]*10000+d[1]*100+d[2]<td:d[0]*100+d[1]<ym};
+    let h=`<article class="card${a.n_failed?' alarm':''}"><h3 style="margin-top:0">${esc(p.name)}</h3><div class="meta"><span>${esc(p.lead||'')}</span><span>${esc(r.country_name)}</span><span>${esc(p.product)}</span><span>${esc(p.market||'')}</span></div>`;
+    h+=`<p class="verdict">${esc(verdict(r))}</p>`;
+    if(s){h+=`<div class="chips">${D.screens.map(q=>{const on=s.flags[q];const val=q=='feedstock'?pct(s.raw_share,2):q=='nascent'?pct(s.target_share,3):q=='peers'?pct(s.peer_share,1):(s.related_pct==null?'—':'top '+Math.round((1-s.related_pct)*100)+'%');
+        return `<div class="chip${on?' pass':''}"><b>${on?'● ':'○ '}${esc(D.screen_labels[q])}</b><span class="v">${esc(val)}</span><small>${on?'passes':'does not pass'} · historically ${x(e.lift[q])} the base rate in ${esc(FAM[p.family].toLowerCase())}</small></div>`}).join('')}</div>`;
+      h+=`<p class="note">Codes: ${esc((p.target_hs92||[]).join(', '))} (product), ${esc((p.raw_hs92||[]).join(', '))} (raw). Trade year ${s.year}. Base rate in the family: ${pct(e.base_rate)}.</p><div class="pchart" id="pc-${k}"></div>`;}
+    h+=`<h3>What the team is doing</h3><p>${esc(p.status||'')}</p>${p.uncertainty?`<p><strong>Biggest uncertainty:</strong> ${esc(p.uncertainty)}</p>`:''}${p.test?`<p><strong>Next test:</strong> ${esc(p.test)}</p>`:''}`;
+    if(p.milestones?.length)h+=`<div class="tl">${p.milestones.map(m=>`<span class="${past(m)?'past':''}">${esc(m.date)} · ${esc(m.text)}</span>`).join('')}</div>`;
+    h+=`<h3>What the history says to check</h3><ul>${r.questions.map(q=>`<li>${esc(q.text)} <a href="#checklist" class="tag">checklist ${q.ref}</a></li>`).join('')}</ul>`;
+    h+=`<h3>Documented attempts here (${a.n})</h3>`;
+    h+=a.rows.length?`<ul>${a.rows.slice(0,12).map(t=>`<li class="${FAILED.includes(t.ended)?'fail':''}">${esc(t.company)}${t.start_year?' ('+t.start_year+')':''}: ${esc(t.stage_reached)}${t.ended?', '+esc(t.ended)+(t.ended_year?' '+t.ended_year:''):''}${t.stage_basis=='claimed'?'<span class="tag claim">claimed</span>':''}${t.outcome_conflict?'<span class="tag conflict">sources disagree</span>':''}</li>`).join('')}</ul>${a.rows.length>12?`<p class="note">${a.rows.length-12} more in the attempts log.</p>`:''}`:'<p class="note">None logged yet. That is a gap to fill, not evidence that nobody tried.</p>';
+    return h+'</article>'}).join('');
+  D.plans.forEach((r,k)=>{if(!r.screens)return;const s=r.screens,el=$('#pc-'+k);if(!el)return;
+    lineChart(el,s.target_series.map(v=>v.year),[{name:r.country_name+' exports of '+(r.plan.target_hs92||[]).join(' + '),values:s.target_series.map(v=>v.export_value)}],v=>musd(v))});
+}
+
+function lessons(){
+  const L={};const nr=D.nascent_related,g=D.lifts.growth;
+  const cell=(f,n,r)=>nr.find(q=>q.family==f&&q.nascent==n&&q.related==r)||{};
+  L.relatedness={status:'Mostly supported',body:`<p>Taken alone, relatedness looks useful (${g.filter(r=>r.screen=='related'&&r.family!='cashew').map(r=>x(r.lift)).join(', ')} for fruit, nuts and wood). But almost all of that comes from countries that already export a little: without a small existing export, highly related countries grew no new fruit or nut industry at all. Among countries already exporting a little, relatedness helps in nuts and wood but not in fruit, and not for cashew kernels. Use it to generate candidates, not to rank them.</p>`+liftBars(['fruit','nuts','wood'].flatMap(f=>[{label:FAM[f]+', related only',...rate(cell(f,false,true),f)},{label:FAM[f]+', exports a little',...rate(cell(f,true,false),f)},{label:FAM[f]+', both',...rate(cell(f,true,true),f)}]))};
+  function rate(c,f){const b=g.find(r=>r.family==f)?.base;return {n:c.n||0,booms:c.booms||0,rate:c.rate,base:b,lift:b?(c.rate||0)/b:null}}
+  const nas=g.filter(r=>r.screen=='nascent').map(r=>({...r,label:FAM[r.family]}));
+  L.nascent={status:'Supported',body:`<p>The strongest result in the backtest. It is also cheap to check: one trade series.</p>${liftBars(nas)}<p class="note">But most such country-years still do not boom: the rate is ${nas.map(r=>pct(r.rate)).join(', ')} by family.</p>`};
+  L.hidden_constraints={status:'Supported',body:`<p>The failures in the attempts log mostly turn on things no trade series shows: who ran the plant (state-built capacity in Tanzanian cashew and Malaysian and Congolese wood failed while appraisals expected profit), a shift in the buyer's standard (Ghana's pineapple exporters fell from 54 to 11 when buyers moved to MD2), and support that ended (Mozambique's cashew plants closed when a USAID programme did). In each case the constraint shows up in sources written after the event, or from inside the industry.</p>`};
+  const s=D.attempt_summary;
+  L.claims={status:'Supported',body:`<p>${pct(s.n_claimed/s.n,0)} of the ${s.n} attempts in the log reach their furthest stage only on claims (news, case studies, firm statements); for ${s.n_conflict}, sources published after a closure report still describe the plant as running. The checklist now asks for independent confirmation of every key firm.</p>`};
+  L.process={status:'Built in',body:`<p>The <a href="#checklist">scoping checklist</a> is the structure: the same questions for every candidate, each tied to evidence, so research staff improve with every pass and founders get a sector that has already been through it.</p>`};
+  $('#lessons-list').innerHTML=D.lessons.length?D.lessons.map(l=>{const e=L[l.key]||{status:'Not yet tested',body:''};
+    return `<div class="lesson"><div><span class="status${e.status=='Supported'||e.status=='Built in'?'':' mixed'}">${esc(e.status)}</span><q>${esc(l.lesson)}</q></div><div>${e.body}</div></div>`}).join(''):'<p class="note">No lessons file found when the site was built.</p>';
+}
+
+function families(){
+  $('#fam-buttons').innerHTML=D.families.map(f=>`<button type="button" data-f="${esc(f.family)}" aria-pressed="${f.family==famSel}">${esc(FAM[f.family])}</button>`).join('');
+  const f=D.families.find(q=>q.family==famSel);
+  $('#fam-title').textContent=FAM[famSel];
+  const big=f.booms.filter(b=>b.big).length,gr=f.booms.filter(b=>b.growth).length;
+  $('#fam-sub').textContent=`${big} countries had a big export boom and ${gr} a growth boom since ${f.first_year} (${f.classification.toUpperCase()} data, re-export hubs left out).`;
+  f.series.length?lineChart($('#fam-chart'),f.years,f.series.map(s=>({name:s.name,values:s.values})),v=>(v*100).toFixed(v<.1?1:0)+'%'):($('#fam-chart').innerHTML='<p class="note">No booms.</p>');
+  $('#fam-lifts').innerHTML=['growth','big'].map(d=>`<div><p><strong>${d=='growth'?'Growth boom (2× share, ≥$100M)':'Big boom (≥1% of world, 3× share)'}</strong></p>${liftBars(D.lifts[d].filter(r=>r.family==famSel).map(r=>({...r,label:D.screen_labels[r.screen]})))}</div>`).join('');
+  const rv=D.reverse.filter(r=>r.family==famSel&&r.lift!=null);
+  $('#fam-reverse').innerHTML=rv.length?`<p>Countries that already exported the processed product were later more likely to boom in the raw or fresh one too: the raisins-before-grapes path happens.</p>${liftBars(rv.map(r=>({label:r.definition=='growth'?'Growth boom':'Big boom',lift:r.lift,rate:r.boom_rate,base:r.base_rate,n:r.n_country_years,booms:r.n_booms})))}<p class="note">Part of this is size: a country exporting the processed product tends to export more of the family overall.</p>`:'<p class="note">Not enough raw-product booms to test.</p>';
+  const rows=A.filter(r=>r.family==(famSel=='cashew'?'nuts':famSel));
+  $('#fam-att').innerHTML=`<p>${rows.length} attempts, ${rows.filter(r=>FAILED.includes(r.ended)).length} ended in failure. ${famSel=='cashew'?'Cashew attempts are logged under nuts. ':''}<a href="#attempts">Open the full log</a>.</p>`;
+}
+
+function attempts(){
+  const fam=$('#f-family').value,cty=$('#f-country').value,en=$('#f-ended').value,ba=$('#f-basis').value,q=$('#f-q').value.trim().toLowerCase();
+  const rows=A.filter(r=>(!fam||r.family==fam)&&(!cty||r.country==cty)&&(!ba||r.basis==ba)&&(!q||String(r.company).toLowerCase().includes(q))&&(!en||(en=='failed'?FAILED.includes(r.ended):en=='open'?!r.ended:r.conflict)));
+  $('#att-sub').textContent=`${rows.length} of ${A.length} attempts shown. Failures in red; "claimed" means no independent source confirms the stage.`;
+  $('#att-table tbody').innerHTML=rows.map(r=>`<tr><td>${esc(r.company)}</td><td>${esc(r.country)}</td><td>${esc(r.family)}</td><td>${esc(r.start??'')}</td><td>${esc(r.stage)}${r.basis=='claimed'?'<span class="tag claim">claimed</span>':''}</td><td class="${FAILED.includes(r.ended)?'fail':''}">${esc(r.ended??'')}${r.ended_year?' '+r.ended_year:''}${r.conflict?'<span class="tag conflict">disagree</span>':''}</td><td>${esc(String(r.sources).replaceAll('+',', '))}</td></tr>`).join('');
+  window._rows=rows;
+}
+
+const views=['overview','plans','lessons','checklist','families','attempts','method'];
+function route(){let v=location.hash.slice(1);if(!views.includes(v))v='overview';
+  views.forEach(n=>$('#v-'+n).classList.toggle('on',n==v));
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+v));tip.style.display='none'}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+route();
+
+$('#fam-buttons').addEventListener('click',e=>{const b=e.target.closest('button');if(b){famSel=b.dataset.f;families()}});
+['#f-family','#f-country','#f-ended','#f-basis','#f-q'].forEach(s=>$(s).addEventListener('input',attempts));
+document.querySelector('#att-table thead').addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const keys=['company','country','family','start','stage','ended','sources'];const k=keys[th.cellIndex];const dir=th.dataset.dir=th.dataset.dir=='asc'?'desc':'asc';
+  A.sort((a,b)=>{const p=a[k]??'',q=b[k]??'';return (p>q?1:p<q?-1:0)*(dir=='asc'?1:-1)});attempts()});
+addEventListener('claude:export',e=>e.detail.setRows('#att-table',(window._rows||A).map(r=>({Attempt:r.company,Country:r.country,Family:r.family,Start:r.start??'',Stage:r.stage,Basis:r.basis,Ended:r.ended??'',Sources:r.sources}))));
+
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('attempts.json').then(r=>r.json())]).then(([d,a])=>{
+  D=d;A=a;
+  $('#checklist').innerHTML=D.checklist_html;
+  [...new Set(A.map(r=>r.family))].sort().forEach(v=>$('#f-family').insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`));
+  [...new Set(A.map(r=>r.country).filter(Boolean))].sort().forEach(v=>$('#f-country').insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`));
+  $('#gen-note').textContent=`Plans as of ${D.as_of||'—'}. Trade data through ${Math.max(...D.families.flatMap(f=>f.years))}.`;
+  overview();plans();lessons();families();attempts();
+}).catch(err=>{$('#ov-readout-sub').textContent='Could not load the data files: '+err});
+}
+</script>
+</body>
+</html>

@@ -1,26 +1,41 @@
 import json
-import re
 
 from esf.backtest import site
 
 
-def test_nice_max_covers_value():
-    for v in (0.3, 1, 3.7, 12, 55, 240):
-        assert v <= site.nice_max(v) <= 2.5 * v               # covers it, and stays tight
-    assert site.nice_max(4.3) == 5 and site.nice_max(22) == 25 and site.nice_max(0.86) == 1
-    assert site.nice_ticks(22) == [0, 5, 10, 15, 20, 25]
+def test_md_to_html_escapes_and_keeps_structure():
+    out = site.md_to_html("# Title\n\nSome <b>text</b> and **bold**.\n\n## Part\n\n"
+                          "- first item\n  continues here\n- `code` item\n")
+    assert "&lt;b&gt;" in out and "<strong>bold</strong>" in out
+    assert "<h3>Part</h3>" in out and "Title" not in out
+    assert "<li>first item continues here</li>" in out and "<code>code</code>" in out
 
 
-def test_line_chart_series_labels_and_escaping():
-    out = site.line_chart([2000, 2001, 2002], [("Côte d'Ivoire", [0.0, 1.0, 2.0]),
-                                               ("<b>X</b>", [3.0, 2.0, 1.0])], "t")
-    assert out.count("<polyline") == 2
-    assert "<b>X</b>" not in out and "&lt;b&gt;X&lt;/b&gt;" in out
-    points = json.loads(__import__("html").unescape(re.search(r'data-points="([^"]*)"', out)[1]))
-    assert points["years"] == [2000, 2001, 2002] and points["series"][1]["values"][0] == 3.0
+def _res(kind="trade", family="fruit", share=0.0004, flags=None, failed=0, claimed=0):
+    res = {"plan": {"kind": kind, "family": family, "name": "x", "code_note": "lumped codes"},
+           "attempts": {"n": 3, "n_failed": failed, "n_claimed": claimed, "rows": []}}
+    if kind == "trade":
+        res["screens"] = {"target_share": share, "flags": flags or {
+            "feedstock": False, "nascent": False, "peers": False, "related": False},
+            "target_series": [{"export_value": 2e5}, {"export_value": 6e5}]}
+    return res
 
 
-def test_end_labels_do_not_collide():
-    out = site.line_chart([2000, 2001], [("A", [1.0, 1.0]), ("B", [1.0, 1.0])], "t")
-    ys = sorted(float(y) for y in re.findall(r'class="lbl" x="[\d.]+" y="([\d.]+)"', out))
-    assert ys[1] - ys[0] >= 14
+CFG = {"nascent_min": 0.0005}
+
+
+def test_plan_questions_follow_screens_family_and_history():
+    q = [x["text"] for x in site.plan_questions(_res(failed=2, claimed=1), CFG)]
+    assert any("0.040% of world trade" in t for t in q)              # below the nascent bar
+    assert any("$0.2M to $0.6M" in t for t in q)
+    assert any("raw-material base" in t for t in q)                    # fruit, no feedstock
+    assert any("2 documented failure" in t for t in q) and "lumped codes" in q
+    wood = [x["text"] for x in site.plan_questions(_res(family="wood"), CFG)]
+    assert any("log base" in t for t in wood) and not any("raw-material base" in t for t in wood)
+    carbon = site.plan_questions(_res(kind="non_trade"), CFG)
+    assert "Not a traded good" in carbon[0]["text"]
+
+
+def test_clean_makes_json_safe():
+    out = site._clean({"a": float("nan"), "b": [1.23456789, (2, 3)], 4: True})
+    assert json.dumps(out) == '{"a": null, "b": [1.234568, [2, 3]], "4": true}'

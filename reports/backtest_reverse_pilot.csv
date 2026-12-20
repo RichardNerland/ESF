@@ -1,0 +1,17 @@
+definition,horizon,family,role,screen,value,n_country_years,n_booms,share_of_all_booms,boom_rate,base_rate,lift
+big,10,cashew,raw,processed_first,False,573,6,0.5455,0.0105,0.0174,0.6026
+big,10,cashew,raw,processed_first,True,60,5,0.4545,0.0833,0.0174,4.7955
+big,10,fruit,raw,processed_first,False,2861,3,0.0811,0.001,0.0094,0.1119
+big,10,fruit,raw,processed_first,True,1089,34,0.9189,0.0312,0.0094,3.3331
+big,10,nuts,raw,processed_first,False,3256,1,0.1,0.0003,0.0024,0.1256
+big,10,nuts,raw,processed_first,True,834,9,0.9,0.0108,0.0024,4.4137
+big,10,wood,raw,processed_first,False,2984,11,0.1864,0.0037,0.015,0.2453
+big,10,wood,raw,processed_first,True,942,48,0.8136,0.051,0.015,3.3907
+growth,10,cashew,raw,processed_first,False,573,3,0.6,0.0052,0.0079,0.6628
+growth,10,cashew,raw,processed_first,True,60,2,0.4,0.0333,0.0079,4.22
+growth,10,fruit,raw,processed_first,False,2861,3,0.039,0.001,0.0195,0.0538
+growth,10,fruit,raw,processed_first,True,1089,74,0.961,0.068,0.0195,3.4859
+growth,10,nuts,raw,processed_first,False,3256,0,,0.0,0.0,
+growth,10,nuts,raw,processed_first,True,834,0,,0.0,0.0,
+growth,10,wood,raw,processed_first,False,2984,24,0.1967,0.008,0.0311,0.2588
+growth,10,wood,raw,processed_first,True,942,98,0.8033,0.104,0.0311,3.3478
