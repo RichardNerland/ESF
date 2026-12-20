@@ -25,6 +25,7 @@ from __future__ import annotations
 import logging
 import re
 import unicodedata
+from difflib import SequenceMatcher
 from pathlib import Path
 
 import polars as pl
@@ -57,7 +58,8 @@ DFI_STATUS = {
 
 LEGAL_FORMS = re.compile(
     r"\b(?:s\.?a\.?r?\.?l?|ltd|limited|plc|inc|llc|co|company|corp(?:oration)?|gmbh|bv|nv|"
-    r"pvt|private|pte|sa|sas|spa|srl|ltda|cia|group|holdings?|the|de|of|and)\b")
+    r"pvt|private|pte|sa|sas|spa|srl|ltda|lda|limitada|cia|jsc|fzco|fze|sac|sapi|cv|"
+    r"group|holdings?|the|de|of|and)\b")
 
 
 def name_key(name: str | None) -> str | None:
@@ -70,6 +72,99 @@ def name_key(name: str | None) -> str | None:
     s = LEGAL_FORMS.sub(" ", s)
     s = " ".join(s.split())
     return s or None
+
+
+# Words that describe what a firm does or where, not who it is. Dropped before names are
+# compared, so "Mim Cashew and Agricultural Products Ltd" and "MIM Cashew" share the core "mim".
+_GENERIC_WORDS = """
+cashew cashews cashewnut cashewnuts nut nuts kernel kernels shea butter karite brazil coconut
+coconuts macadamia groundnut groundnuts peanut peanuts caju cajou castanha fruit fruits juice juices mango mangoes
+pineapple pineapples avocado avocados papaya banana bananas berries berry pulp puree wood woods
+timber sawmill sawmills sawmilling plywood veneer lumber furniture panel panels board boards
+particle mdf osb forestry forest forestal madeira madeiras maderas bois compensados processing
+processor processors plant plants factory factories mill mills unit units industries industry
+industrial industria industrie industrias products product agricultural agriculture agro
+agribusiness export exports exporter exporters exporting trading international enterprise
+enterprises development developments investment investments integrated farm farms estate
+estates companhia compagnie societe sociedad empresa cooperative cooperativa cooperatives
+association project programme program sector cluster cohort comercio commerce
+e y et des du da do la le los las el
+"""
+GENERIC = frozenset(_GENERIC_WORDS.split())
+
+
+def name_core(name: str | None, place_words: frozenset[str] = frozenset()) -> tuple[str, ...]:
+    """Distinctive words of a company name, in order, for fuzzy matching within one country
+    and family. The part after a dash, comma or semicolon (a site or a description) is dropped,
+    as are legal forms, GENERIC words, place names and 1-2 letter tokens. If nothing is left,
+    the result is ("=", *all words), which only ever matches an identical name."""
+    if not name:
+        return ()
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"\([^)]*\)", " ", s)
+    s = re.split(r"\s[-\u2013\u2014]\s|[,;:]", s)[0].replace(".", "")
+    words = LEGAL_FORMS.sub(" ", re.sub(r"[^a-z0-9 ]", " ", s)).split()
+    core = tuple(w for w in words if NUMBER.fullmatch(w)
+                 or (w not in GENERIC and w not in place_words and len(w) > 2))
+    return core if core else ("=", *words)
+
+
+NUMBER = re.compile(r"\d+|[ivx]+")      # plant numbers: Newala I vs Newala II, Horcones 2
+
+
+def same_firm(a: tuple[str, ...], b: tuple[str, ...]) -> bool:
+    """Two name cores name the same firm: one is a prefix of the other (word by word), or they
+    are near-identical spellings (PATISEN / PATISSEN). Cores with different plant numbers
+    never match."""
+    if not a or not b:
+        return False
+    if a[0] == "=" or b[0] == "=":
+        return a == b
+    if {w for w in a if NUMBER.fullmatch(w)} != {w for w in b if NUMBER.fullmatch(w)}:
+        return False
+    short, long_ = sorted((a, b), key=len)
+    if long_[:len(short)] == short:
+        return True
+    ja, jb = " ".join(a), " ".join(b)
+    return min(len(ja), len(jb)) >= 6 and SequenceMatcher(None, ja, jb).ratio() >= 0.9
+
+
+def firm_clusters(names: list[str], place_words: frozenset[str] = frozenset()) -> dict[str, str]:
+    """Names from one country and family -> {name: canonical name_key of its cluster}.
+
+    Complete linkage: a name joins a cluster only if it matches every member, so a vague name
+    ("Newala Processing group") cannot chain two different plants (Newala I, Newala II)
+    together. Names are taken in order of core length, then alphabetically, so the result is
+    deterministic. The canonical key is the shortest name_key in the cluster (then
+    alphabetical)."""
+    named = sorted({n for n in names if name_key(n)})
+    cores = {n: name_core(n, place_words) for n in named}
+    exact: dict[str, list[str]] = {}                  # identical keys always merge
+    for n in named:
+        exact.setdefault(name_key(n), []).append(n)
+    clusters: list[list[str]] = []
+    for key in sorted(exact, key=lambda k: (len(cores[exact[k][0]]), k)):
+        core = cores[exact[key][0]]
+        for c in clusters:
+            if all(same_firm(core, cores[m]) for m in c):
+                c.extend(exact[key])
+                break
+        else:
+            clusters.append(list(exact[key]))
+    out = {}
+    for c in clusters:
+        canon = min((name_key(n) for n in c), key=lambda k: (len(k), k))
+        out.update({n: canon for n in c})
+    return out
+
+
+def place_words(geo: pl.DataFrame) -> frozenset[str]:
+    """Words of country names (ghana, cote, ivoire, ...), dropped from name cores."""
+    words = set()
+    for col in ("name", "short_name"):
+        for v in geo[col].drop_nulls():
+            words.update(name_key(v).split() if name_key(v) else [])
+    return frozenset(w for w in words if len(w) > 2)
 
 
 def country_resolver(geo: pl.DataFrame, aliases: pl.DataFrame) -> dict[str, str]:
@@ -211,11 +306,22 @@ SOURCE_SCHEMA = {
 }
 
 
-def build_attempts(sources: pl.DataFrame) -> tuple[pl.DataFrame, pl.DataFrame]:
-    """Source records -> (attempt_sources with attempt_id, attempts)."""
+def build_attempts(sources: pl.DataFrame, places: frozenset[str] = frozenset()
+                   ) -> tuple[pl.DataFrame, pl.DataFrame]:
+    """Source records -> (attempt_sources with attempt_id, attempts).
+
+    Records are merged into one attempt when their country and family agree and their company
+    names match (firm_clusters): exact keys, or a shared distinctive core."""
     stage_rank = {s: i for i, s in enumerate(STAGES)}
+    canon: dict[tuple, str] = {}
+    named = sources.filter(pl.col("country_iso3").is_not_null() & pl.col("company").is_not_null())
+    for (iso3, family), g in named.group_by("country_iso3", "family"):
+        for n, k in firm_clusters(g["company"].to_list(), places).items():
+            canon[(iso3, family, n)] = k
     keyed = sources.with_columns(
-        pl.col("company").map_elements(name_key, return_dtype=pl.Utf8).alias("name_key"))
+        pl.struct("country_iso3", "family", "company").map_elements(
+            lambda r: canon.get((r["country_iso3"], r["family"], r["company"]),
+                                name_key(r["company"])), return_dtype=pl.Utf8).alias("name_key"))
     keyed = keyed.with_columns(
         pl.col("stage_reached").replace_strict(stage_rank, return_dtype=pl.Int8).alias("stage_rank"),
         pl.when(pl.col("name_key").is_not_null() & pl.col("country_iso3").is_not_null())
@@ -273,7 +379,7 @@ def run() -> dict[str, Path]:
     if unresolved.height:
         log.warning("attempts: %d records with no country (e.g. %s)", unresolved.height,
                     unresolved["country_text"].drop_nulls().unique().head(8).to_list())
-    keyed, attempts = build_attempts(sources)
+    keyed, attempts = build_attempts(sources, place_words(geo))
     episodes = build_episodes(attempts)
     strata = survivorship.estimate(attempts, dict(geo.select("iso3", "region_name").iter_rows()))
     report = REPO_ROOT / "reports" / "backtest_survivorship_pilot.csv"

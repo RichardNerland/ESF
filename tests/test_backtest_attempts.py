@@ -99,3 +99,56 @@ def test_dfi_completed_is_an_exit_not_a_failure():
                         "rule": ["x"], "matched": ["Cashew"]})
     r = A.dfi_sources(_deals(status="Completed", outcome_flag=None), fam, {}).row(0, named=True)
     assert r["ended"] == "dfi_exit"
+
+
+PLACES = frozenset({"ghana", "mali", "malawi", "tanzania", "cote", "ivoire"})
+
+
+def test_name_core_keeps_the_distinctive_words():
+    assert A.name_core("Mim Cashew and Agricultural Products Ltd - cashew processing",
+                       PLACES) == ("mim",)
+    assert A.name_core("MALI SHI SA", PLACES) == ("shi",)
+    assert A.name_core("Newala II factory (CATA)", PLACES) == ("newala", "ii")
+    # nothing distinctive left: exact-only marker
+    assert A.name_core("Malawi Mangoes (Salima)", PLACES) == ("=", "malawi", "mangoes")
+
+
+def test_same_firm_prefix_spelling_and_plant_numbers():
+    core = lambda n: A.name_core(n, PLACES)
+    assert A.same_firm(core("Dorado FZCO"), core("Dorado Free Zone Company"))
+    assert A.same_firm(core("INDUSTRIA DE COMPENSADOS SUDATI LTDA"),
+                       core("Industria de Compensados Sudati - 2nd MDF line"))
+    assert A.same_firm(core("PATISEN SA"), core("PATISSEN"))
+    assert A.same_firm(core("Mohamed Enterprises Ltd"), core("Mohammed Enterprises Tanzania"))
+    assert not A.same_firm(core("Newala I factory"), core("Newala II factory"))
+    assert not A.same_firm(core("Mtama Cashewnut Processing Factory"),
+                           core("Mtwara Cashewnut Company"))
+    assert not A.same_firm(core("Ghana cashew processing plants"), core("Ghana cashew exporters"))
+
+
+def test_firm_clusters_do_not_chain_different_plants():
+    names = ["Newala I factory (CATA)", "Newala II factory (CATA)", "Newala Processing group"]
+    cl = A.firm_clusters(names, PLACES)
+    assert cl["Newala I factory (CATA)"] != cl["Newala II factory (CATA)"]
+    cl = A.firm_clusters(["Farmapine GH Ltd (cooperative-owned)", "Farmapine Ghana Ltd",
+                          "Blue Skies Ltd"], PLACES)
+    assert cl["Farmapine GH Ltd (cooperative-owned)"] == cl["Farmapine Ghana Ltd"] == "farmapine gh"
+    assert cl["Blue Skies Ltd"] == "blue skies"
+
+
+def test_build_attempts_matches_dfi_and_search_names():
+    rows = [
+        {"source_type": "dfi_commitment", "source_name": "ifc", "record_id": "1",
+         "company": "MALI SHI SA", "start_year": 2006, "stage_reached": "financed",
+         "success_sampled": False, "timing": "ex_ante"},
+        {"source_type": "search_news", "source_name": "u", "record_id": "2",
+         "company": "Mali Shi SA shea butter plant, Bamako (IFC loan)", "start_year": 2007,
+         "stage_reached": "built", "ended": "closed", "timing": "ex_post"},
+    ]
+    src = pl.DataFrame([{**{k: None for k in A.SOURCE_SCHEMA}, "family": "nuts",
+                         "country_iso3": "MLI", **r} for r in rows], schema=A.SOURCE_SCHEMA)
+    _, att = A.build_attempts(src, PLACES)
+    assert att.height == 1
+    r = att.row(0, named=True)
+    assert r["attempt_id"] == "MLI:nuts:mali shi" and r["n_sources"] == 2
+    assert r["source_types"] == "dfi_commitment+search_news" and r["ended"] == "closed"

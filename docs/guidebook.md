@@ -126,10 +126,17 @@ farm-gate prices without the subsidy, guarantee or technical assistance.
 
 DFI commitment lists keep their failures, while lists from reports and case studies favour
 survivors. Their overlap by family × region × decade gives a capture–recapture estimate of the
-attempts that no list recorded (`reports/backtest_survivorship_pilot.csv`). The overlap is still
-small (7 strata can be estimated), so use the estimates only as a floor. Two things would
-tighten them: better name matching across lists, and IFU's audited history extended to other
-bilateral DFIs.
+attempts that no list recorded (`reports/backtest_survivorship_pilot.csv`).
+
+Records are matched on the distinctive part of the company name within a country and family
+("MALI SHI SA" in IFC's list and "Mali Shi SA shea butter plant, Bamako" in a news search), not
+on the exact name. That raised the overlap from 8 to 18 attempts and the estimable strata from 8
+to 12. In the three largest African strata (nuts 2000s–2020s, wood 2010s) the estimates imply
+roughly 1.4–1.9 times the attempts we have documented, with standard errors of about a quarter
+to a third of the estimate. Most strata still rest on one to three overlapping attempts, so use
+the estimates only as a floor. Matching is at firm level: two plants of one firm in one country
+are one attempt. A firm named only by its town (Tanzania's state cashew factories) can still be
+merged with another firm in the same town.
 
 ## Open items for the next entries
 
