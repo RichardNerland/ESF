@@ -21,6 +21,7 @@ import shutil
 from pathlib import Path
 
 import polars as pl
+import yaml
 
 from esf.backtest import plans as P
 from esf.backtest import prospects
@@ -38,16 +39,25 @@ SCREEN_LABELS = {"feedstock": "Raw-material exporter", "nascent": "Already expor
 
 
 def md_to_html(md: str) -> str:
-    """The small Markdown subset the checklist uses: #/## headings, '- ' bullets (with
-    continuation lines), paragraphs, **bold** and `code`. Text is escaped first."""
-    out, para, items = [], [], []
+    """The small Markdown subset our docs use: #/## headings, '- ' bullets (with continuation
+    lines), paragraphs, simple tables, **bold**, *italic* and `code`. Text is escaped first."""
+    out, para, items, table = [], [], [], []
 
     def inline(t: str) -> str:
         t = html.escape(t, quote=False)
         t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+        t = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", t)
         return re.sub(r"`(.+?)`", r"<code>\1</code>", t)
 
     def flush():
+        if table:
+            head, *body = [[inline(c.strip()) for c in r.strip("|").split("|")] for r in table
+                           if not re.fullmatch(r"[|\s:-]+", r)]
+            out.append('<div class="scroll"><table class="stack"><thead><tr>'
+                       + "".join(f"<th>{c}</th>" for c in head) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
+                                 for r in body) + "</tbody></table></div>")
+            table.clear()
         if para:
             out.append(f"<p>{inline(' '.join(para))}</p>")
             para.clear()
@@ -59,6 +69,10 @@ def md_to_html(md: str) -> str:
         s = line.strip()
         if not s:
             flush()
+        elif s.startswith("|"):
+            if para or items:
+                flush()
+            table.append(s)
         elif s.startswith("## "):
             flush()
             out.append(f"<h3>{inline(s[3:])}</h3>")
@@ -231,6 +245,18 @@ def prospects_block(reports: Path, reviews: Path, cfg: dict) -> dict:
             "rows": prospects.best(longlist, reviews, cfg) if reviews.exists() else []}
 
 
+def ranking_block(reports: Path, path: Path) -> dict | None:
+    """The reviewed ranking (private, gitignored) with the held-back test of the model."""
+    if not path.exists():
+        log.warning("site: no %s, so no ranking view", path)
+        return None
+    doc = yaml.safe_load(path.read_text())
+    places = [r["place"] for r in doc["rows"]]
+    if places != list(range(1, len(places) + 1)):
+        raise ValueError(f"{path}: places must run 1, 2, 3 in order, got {places}")
+    return {**doc, "test": pl.read_csv(reports / "booms_heldback_test.csv").to_dicts()}
+
+
 def attempts_rows(attempts: pl.DataFrame, names: dict[str, str]) -> list[dict]:
     return [{"family": r["family"], "chain": CHAIN_LABELS[r["family"]],
              "country": names.get(r["country_iso3"], r["country_iso3"]),
@@ -287,6 +313,8 @@ def run() -> Path:
         "all_products": all_products(REPO_ROOT / "reports"),
         "prospects": prospects_block(REPO_ROOT / "reports", data_dir / "prospects.yaml",
                                      bt["prospects"]),
+        "ranking": ranking_block(REPO_ROOT / "reports", data_dir / "ranking.yaml"),
+        "playbooks_html": md_to_html((REPO_ROOT / "docs" / "playbooks.md").read_text()),
         "plans": [], "lessons": [], "as_of": None,
     }
     plans_path = data_dir / "plans.yaml"

@@ -177,3 +177,9 @@ African country could repeat it?
 ### Round 5 (in progress)
 Four more confirmed surges: ceramic tiles, diapers, bottle-grade PET resin and frozen potato products.
 Tiles stand out because importers record growth from seven African countries at once.
+- Results: tiles, diapers and PET resin have no good copy; frozen potato products have one possible
+  copy, with low confidence. The tile and diaper booms added a seventh playbook.
+
+### Round 6 (last, in progress)
+The eight best prospects each get a second, independent review: six key facts rechecked at the
+source, and the one question that would end the idea answered from the desk where possible.

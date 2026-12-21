@@ -1,6 +1,7 @@
 import json
 
 import polars as pl
+import pytest
 
 from esf.backtest import site
 
@@ -89,3 +90,21 @@ def test_attempt_coverage_counts_sources_and_failures_per_chain():
 def test_clean_makes_json_safe():
     out = site._clean({"a": float("nan"), "b": [1.23456789, (2, 3)], 4: True})
     assert json.dumps(out) == '{"a": null, "b": [1.234568, [2, 3]], "4": true}'
+
+
+def test_md_to_html_tables_and_italics():
+    out = site.md_to_html("Before\n| A | B |\n|---|---|\n| **x** | 2 |\n\n*Ghana (tiles)*\n")
+    assert out.startswith("<p>Before</p>") and "<th>A</th><th>B</th>" in out
+    assert "<td><strong>x</strong></td><td>2</td>" in out and "---" not in out
+    assert "<p><em>Ghana (tiles)</em></p>" in out
+
+
+def test_ranking_block_needs_places_in_order(tmp_path):
+    (tmp_path / "booms_heldback_test.csv").write_text("codes,booms\nhs,2\n")
+    path = tmp_path / "ranking.yaml"
+    assert site.ranking_block(tmp_path, path) is None
+    path.write_text("rows: [{place: 1}, {place: 2}]")
+    assert site.ranking_block(tmp_path, path)["test"] == [{"codes": "hs", "booms": 2}]
+    path.write_text("rows: [{place: 1}, {place: 3}]")
+    with pytest.raises(ValueError, match="places must run"):
+        site.ranking_block(tmp_path, path)
