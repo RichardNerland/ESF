@@ -96,3 +96,8 @@ after six rounds.
 - **1959-61 tables transcribed**: Korea 1959-60 and 13 African territories in 1961, checked against
   printed totals. Item lists are partial, and Uganda and Kenya do not line up with the 1962 data,
   so they are context, not part of the ranking test.
+- **The forecast is weakest where a founder would add most.** With at most two picks per country,
+  v2 finds 2.2 times as many lasting booms as chance. For industries under 0.1% of the world market
+  it is 1.9; for those also not growing, 1.4 (23 booms against 17 by chance, 13 distinct). A list of
+  likely booms tends to be a list of booms already under way, so the ranking must be split: early
+  industries are ranked apart, and additionality is judged by review, not by the model.
