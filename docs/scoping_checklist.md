@@ -12,8 +12,9 @@ spoken to. "The firm told us" is a claim, not an answer (section 4).
 
 - **What share of world exports of the processed product does the country hold now?** Between
   0.05% and 1% is the sweet spot. Countries already exporting a little of the processed product
-  went on to grow it at 3.6 to 5.2 times the base rate (fruit, nuts, wood), and 8 to 10 times for
-  cashew kernels. It is the only screen that works in every family.
+  went on to grow it at about 6 times the base rate across all products, and 3.6 to 5.2 times in
+  fruit, nuts and wood. It is the strongest single screen in 20 of 21 product sections. Starting
+  from zero almost never works: 0.03% of such country-years grew a real industry in 10 years.
 - **Is that small export growing?** Look at the last five years, not one year.
 - **Which 6-digit codes is the product declared under, and what else sits in them?** Many
   products share a code with others (lychee with durian, rubberwood with all tropical hardwood).
@@ -21,18 +22,24 @@ spoken to. "The firm told us" is a claim, not an answer (section 4).
 
 ## 2. Is there a raw-material base, and does it matter in this family?
 
-- **Does the country hold at least 1% of world exports of the raw material?** In fruit, nuts and
-  cashew this is a strong signal (about 15 to 26 times the base rate). In wood it is weak (2
-  times): a log base plus an export ban grew Gabon's processed exports several-fold, but not to
-  world scale.
+- **Does the country hold at least 1% of world exports of the raw material, and is the step
+  simple?** Across 29 raw-to-processed chains, a raw base helps most for simple steps near the
+  source: shelling nuts, filleting fish, peeling shrimp, slaughter, milling, crushing oilseeds
+  (10 to 24 times the base rate on big booms). It does little or nothing for capital-heavy or
+  market-facing steps: sawnwood, paper, steel, dairy, apparel, prepared meat. With all fresh
+  fruit as the raw base, fruit processing sits in between (about 3 times). Published research
+  finds supplier links do not predict new exports in developing countries in general, so treat
+  a raw base as a reason to look, not a reason to expect.
 - **If the raw material is not exported, how do you know it exists at the volume needed?**
   Plantation inventories, harvest data, named suppliers.
 
 ## 3. Do not lean on relatedness or neighbours
 
-- **Relatedness** (the Atlas "what can a country make next" measure) adds almost nothing once you
-  know whether the country already exports a little. Without a small existing export, related
-  countries had no fruit or nut booms at all. Use it to generate candidates, never to rank them.
+- **Relatedness** (the Atlas "what can a country make next" measure) helps most in manufacturing (machinery, vehicles, instruments) and a little in farm and food products, even among countries already exporting a little. In resource-based
+  products (wood, minerals, precious metals, most of our sectors) it adds nothing once you know
+  whether the country already exports a little, and without a small existing export related
+  countries had no fruit or nut booms at all. There, use it to generate candidates, not to rank
+  them.
 - **Regional peers** lift the boom rate only 1.4 to 1.7 times and lower it for cashew, where
   neighbours compete for the same raw nuts.
 

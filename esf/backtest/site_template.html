@@ -96,15 +96,15 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </head>
 <body>
 <nav><div class="wrap"><b>ESF evidence</b>
-<a href="#overview">Overview</a><a href="#plans">Our plans</a><a href="#lessons">Lessons</a><a href="#checklist">Checklist</a><a href="#families">Families</a><a href="#attempts">Attempts log</a><a href="#method">Method</a>
+<a href="#overview">Overview</a><a href="#plans">Our plans</a><a href="#lessons">Lessons</a><a href="#checklist">Checklist</a><a href="#products">All products</a><a href="#literature">Literature</a><a href="#families">Pilot families</a><a href="#attempts">Attempts log</a><a href="#method">Method</a>
 </div></nav>
-<div class="pilot"><div class="wrap"><b>Pilot.</b> These results come from three hand-picked product groups (fruit, nuts, wood), with cashew as a case study inside nuts. A test across all products and a review against published research are under way. Treat the numbers as provisional.</div></div>
+<div class="pilot"><div class="wrap"><b>Updated.</b> Now tested on every product (1,241 HS headings in 21 sections, plus 29 raw-to-processed chains) and checked against published research. The lifts are simple ratios without country or product controls, and they favour large economies; see <a href="#literature">Literature</a>.</div></div>
 
 <section class="view" id="v-overview">
  <div class="band panel"><div class="wrap hero">
   <div>
-   <h1>In the pilot, already exporting a little was the most consistent signal</h1>
-   <p class="sub" style="margin-top:14px">We tested four a-priori screens against every country's exports since 1995, in three product groups chosen to match our current work. In each, a small existing export of the product raised the chance of growing a real export industry within 10 years by a similar margin. Whether that holds for other products is being tested now.</p>
+   <h1>Across every product, already exporting a little is the strongest single signal</h1>
+   <p class="sub" style="margin-top:14px">We tested a-priori screens against every country's exports of every product since 1995. A small existing export of the product was the strongest single predictor of growing a real export industry within 10 years in 20 of 21 product sections. Published research agrees, though most of it leaves this group out by design.</p>
    <div class="readout" id="ov-readout">…</div>
    <p class="sub" id="ov-readout-sub">Loading the evidence…</p>
   </div>
@@ -131,7 +131,25 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 
 <section class="view" id="v-checklist"><div class="band"><div class="wrap checklist">
  <h2>Sector scoping checklist</h2>
- <div id="checklist"></div>
+ <div id="checklist-body"></div>
+</div></div></section>
+
+<section class="view" id="v-products"><div class="band"><div class="wrap">
+ <h2>Every product, by section</h2>
+ <p class="sub">Each of 1,241 HS92 headings treated as its own target, every country, base years 1995–2014, growth booms within 10 years. Lift is the boom rate among country-years that pass a screen over the rate among all not yet at 1% of world trade.</p>
+ <div class="scroll"><table class="stack" id="sec-table"><thead><tr><th>Section</th><th>Country-years</th><th>Booms</th><th>Exports a little</th><th>Highly related</th><th>Regional peers</th></tr></thead><tbody></tbody></table></div>
+ <h3>Starting from zero almost never works</h3><div id="ladder"></div>
+ <h3>Does relatedness help once you already export a little?</h3>
+ <p class="sub">Growth-boom rate for countries with 0.2–1% of world trade in the product, with and without high relatedness. Country-years in brackets. It adds about 2 points overall and most in machinery, vehicles and instruments (5–7 points); about 1–2 points in farm and food products; nothing in wood, minerals, precious metals or footwear.</p>
+ <div class="scroll"><table class="stack" id="rel-table"><thead><tr><th>Section</th><th>Not highly related</th><th>Highly related</th><th>Difference</th></tr></thead><tbody></tbody></table></div>
+ <h3>Raw-material base, chain by chain</h3>
+ <p class="sub">Big-boom lift for the processed product when the country holds at least 1% of world exports of the raw input, and the reverse: processed first, raw later. A raw base helps for simple steps near the source (shelling, filleting, slaughter, milling, crushing) and not for capital-heavy or market-facing ones. Small samples: each raw-base cell has 57–257 country-years.</p>
+ <div class="scroll"><table class="stack" id="chain-table"><thead><tr><th>Chain</th><th>Raw base → processed (big)</th><th>Booms / country-years</th><th>Raw base → processed (growth)</th><th>Processed first → raw</th></tr></thead><tbody></tbody></table></div>
+</div></div></section>
+
+<section class="view" id="v-literature"><div class="band"><div class="wrap checklist">
+ <h2>What published research says</h2>
+ <div id="lit-body"></div>
 </div></div></section>
 
 <section class="view" id="v-families"><div class="band"><div class="wrap">
@@ -211,12 +229,13 @@ function lineChart(el,years,series,fmt){
 }
 
 function overview(){
-  const g=D.lifts.growth.filter(MAIN),nas=g.filter(r=>r.screen=='nascent');
-  const lo=Math.min(...nas.map(r=>r.lift)),hi=Math.max(...nas.map(r=>r.lift));
-  $('#ov-readout').textContent=`${lo.toFixed(1)}–${hi.toFixed(1)}×`;
-  $('#ov-readout-sub').textContent=`more likely to grow the product into a real export industry within 10 years, for countries already exporting 0.05–1% of world trade in it (${nas.map(r=>FAM[r.family].toLowerCase()).join(', ')}).`;
-  const max=Math.max(...g.map(r=>r.lift||0));
-  $('#ov-strips').innerHTML=D.screens.map(s=>`<div class="strip"><div class="lbl">${esc(D.screen_labels[s])}</div>${liftBars(g.filter(r=>r.screen==s).map(r=>({...r,label:FAM[r.family]})),max)}</div>`).join('')+'<p class="note">Lift over the base rate, growth booms within 10 years. Dashed line: the base rate (1×).</p>';
+  const P=D.all_products,all=P.sections.find(r=>r.section=='All products'),secs=P.sections.filter(r=>r.section!='All products');
+  $('#ov-readout').textContent=x(all.lift.nascent);
+  $('#ov-readout-sub').textContent=`more likely to grow the product into a real export industry within 10 years, for countries already exporting 0.05–1% of world trade in it. Across all ${all.n.toLocaleString()} country-years; by section the lift runs ${x(Math.min(...secs.map(r=>r.lift.nascent)))} to ${x(Math.max(...secs.map(r=>r.lift.nascent)))}.`;
+  const med=a=>{a=a.filter(v=>v!=null).sort((p,q)=>p-q);return a.length?a[Math.floor(a.length/2)]:null};
+  const rows=[['nascent','Already exports a little'],['related','Highly related (Atlas)'],['peers','Regional peers export it']].map(([k,l])=>({label:l,lift:all.lift[k],n:all.n,booms:all.booms,rate:null,base:all.base}));
+  rows.push({label:'Raw-material exporter (median of 29 chains)',lift:med(P.chains.map(c=>c.growth_lift)),n:'',booms:'',rate:null,base:null});
+  $('#ov-strips').innerHTML=`<div class="strip"><div class="lbl">All products</div>${liftBars(rows)}</div>`+'<p class="note">Lift over the base rate, growth booms within 10 years. Dashed line: the base rate (1×). <a href="#products">By section and chain</a>.</p>';
   const s=D.attempt_summary;
   $('#ov-kpis').innerHTML=[[s.n,'documented attempts at an export industry'],[s.n_failed,'ended in failure'],[pct(s.n_claimed/s.n,0),'of attempts rest on claims only'],[s.n_conflict,'where sources disagree on the outcome'],[D.plans.length,'of our plans checked']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
   $('#ov-plans').innerHTML=D.plans.length?D.plans.map(r=>`<div class="strip" style="grid-template-columns:minmax(0,16em) minmax(0,1fr)"><div class="lbl"><a href="#plans">${esc(r.plan.name)}</a></div><div>${esc(verdict(r))}</div></div>`).join(''):'<p class="note">No plans file found when the site was built.</p>';
@@ -254,16 +273,33 @@ function plans(){
 function lessons(){
   const L={};const nr=D.nascent_related,g=D.lifts.growth;
   const cell=(f,n,r)=>nr.find(q=>q.family==f&&q.nascent==n&&q.related==r)||{};
-  L.relatedness={status:'Mostly supported',body:`<p>Taken alone, relatedness looks useful (${g.filter(r=>r.screen=='related'&&r.family!='cashew').map(r=>x(r.lift)).join(', ')} for fruit, nuts and wood). But almost all of that comes from countries that already export a little: without a small existing export, highly related countries grew no new fruit or nut industry at all. Among countries already exporting a little, relatedness helps in nuts and wood but not in fruit, and not for cashew kernels. Use it to generate candidates, not to rank them.</p>`+liftBars(['fruit','nuts','wood'].flatMap(f=>[{label:FAM[f]+', related only',...rate(cell(f,false,true),f)},{label:FAM[f]+', exports a little',...rate(cell(f,true,false),f)},{label:FAM[f]+', both',...rate(cell(f,true,true),f)}]))};
+  const band=(sec,rel)=>D.all_products.bands.find(b=>b.section==sec&&b.share_band=='d 0.2-1%'&&b.related==rel)||{};
+  const relSec=['All products','XVI Machinery and electrical','II Vegetable products','IX Wood and articles of wood','V Mineral products'];
+  L.relatedness={status:'Supported for resource-based products',body:`<p>Across all products, at the same starting share (0.2–1% of world trade), high relatedness adds most in manufacturing (machinery, vehicles, instruments), a little in farm and food products, and nothing in wood, minerals or precious metals. Our sectors are resource-based, which is where it says least. Published work agrees it adds only modestly beyond a simple baseline (Li and Neffke 2023).</p><div class="bars">${relSec.map(sc=>{const a=band(sc,false),b=band(sc,true);return `<div class="bar" style="grid-template-columns:minmax(0,16em) minmax(0,1fr)"><span>${esc(sc.replace(/^[IVX]+ /,''))}</span><span>${pct(a.boom_rate)} → ${pct(b.boom_rate)} with high relatedness</span></div>`}).join('')}</div><p>In the pilot: taken alone, relatedness looks useful (${g.filter(r=>r.screen=='related'&&r.family!='cashew').map(r=>x(r.lift)).join(', ')} for fruit, nuts and wood). But almost all of that comes from countries that already export a little: without a small existing export, highly related countries grew no new fruit or nut industry at all. Among countries already exporting a little, relatedness helps in nuts and wood but not in fruit, and not for cashew kernels. Use it to generate candidates, not to rank them.</p>`+liftBars(['fruit','nuts','wood'].flatMap(f=>[{label:FAM[f]+', related only',...rate(cell(f,false,true),f)},{label:FAM[f]+', exports a little',...rate(cell(f,true,false),f)},{label:FAM[f]+', both',...rate(cell(f,true,true),f)}]))};
   function rate(c,f){const b=g.find(r=>r.family==f)?.base;return {n:c.n||0,booms:c.booms||0,rate:c.rate,base:b,lift:b?(c.rate||0)/b:null}}
   const nas=g.filter(r=>r.screen=='nascent'&&MAIN(r)).map(r=>({...r,label:FAM[r.family]}));
-  L.nascent={status:'Supported',body:`<p>The strongest result in the pilot. It is also cheap to check: one trade series.</p>${liftBars(nas)}<p class="note">But most such country-years still do not boom: the rate is ${nas.map(r=>pct(r.rate)).join(', ')} by family.</p>`};
-  L.hidden_constraints={status:'Supported',body:`<p>The failures in the attempts log mostly turn on things no trade series shows: who ran the plant (state-built capacity in Tanzanian cashew and Malaysian and Congolese wood failed while appraisals expected profit), a shift in the buyer's standard (Ghana's pineapple exporters fell from 54 to 11 when buyers moved to MD2), and support that ended (Mozambique's cashew plants closed when a USAID programme did). In each case the constraint shows up in sources written after the event, or from inside the industry.</p>`};
+  L.nascent={status:'Supported across all products',body:`<p>The strongest single screen in 20 of 21 product sections (${x(D.all_products.sections.find(r=>r.section=='All products').lift.nascent)} across all products), and cheap to check: one trade series. In our pilot families:</p>${liftBars(nas)}<p class="note">But most such country-years still do not boom: the rate is ${nas.map(r=>pct(r.rate)).join(', ')} by family.</p>`};
+  L.hidden_constraints={status:'Supported',body:`<p>The failures in the attempts log mostly turn on things no trade series shows: who ran the plant (state-built capacity in Tanzanian cashew and Malaysian and Congolese wood failed while appraisals expected profit), a shift in the buyer's standard (Ghana's registered pineapple exporters fell from 54 in 2004 to 11 still exporting in 2008 as buyers moved to MD2, per Whitfield 2010), and support that ended (Mozambique's cashew plants closed when a USAID programme did). In each case the constraint shows up in sources written after the event, or from inside the industry.</p>`};
   const s=D.attempt_summary;
   L.claims={status:'Supported',body:`<p>${pct(s.n_claimed/s.n,0)} of the ${s.n} attempts in the log reach their furthest stage only on claims (news, case studies, firm statements); for ${s.n_conflict}, sources published after a closure report still describe the plant as running. The checklist now asks for independent confirmation of every key firm.</p>`};
   L.process={status:'Built in',body:`<p>The <a href="#checklist">scoping checklist</a> is the structure: the same questions for every candidate, each tied to evidence, so research staff improve with every pass and founders get a sector that has already been through it.</p>`};
   $('#lessons-list').innerHTML=D.lessons.length?D.lessons.map(l=>{const e=L[l.key]||{status:'Not yet tested',body:''};
-    return `<div class="lesson"><div><span class="status${e.status=='Supported'||e.status=='Built in'?'':' mixed'}">${esc(e.status)}</span><q>${esc(l.lesson)}</q></div><div>${e.body}</div></div>`}).join(''):'<p class="note">No lessons file found when the site was built.</p>';
+    return `<div class="lesson"><div><span class="status${e.status.startsWith('Supported')||e.status=='Built in'?'':' mixed'}">${esc(e.status)}</span><q>${esc(l.lesson)}</q></div><div>${e.body}</div></div>`}).join(''):'<p class="note">No lessons file found when the site was built.</p>';
+}
+
+const ROM=s=>{if(s=='All products')return 0;const v={I:1,V:5,X:10};const t=s.split(' ')[0];let n=0;for(let i=0;i<t.length;i++){const a=v[t[i]],b=v[t[i+1]]||0;n+=a<b?-a:a}return n};
+const bySec=(a,b)=>ROM(a)-ROM(b);
+function products(){
+  const P=D.all_products,secs=[...P.sections].sort((a,b)=>bySec(a.section,b.section));
+  $('#sec-table tbody').innerHTML=secs.map(r=>`<tr${r.section=='All products'?' style="font-weight:700"':''}><td>${esc(r.section)}</td><td>${r.n.toLocaleString()}</td><td>${r.booms.toLocaleString()}</td><td>${x(r.lift.nascent)}</td><td>${x(r.lift.related)}</td><td>${x(r.lift.peers)}</td></tr>`).join('');
+  const lad=P.bands.filter(b=>b.section=='All products'&&!b.related);
+  const names={'a 0':'No exports','b under 0.05%':'Under 0.05%','c 0.05-0.2%':'0.05–0.2%','d 0.2-1%':'0.2–1%'};
+  $('#ladder').innerHTML=`<p class="sub">Growth-boom rate within 10 years by starting share of world trade (all products, countries not highly related).</p><div class="bars">${lad.sort((a,b)=>a.share_band<b.share_band?-1:1).map(b=>`<div class="bar" style="grid-template-columns:minmax(0,10em) minmax(0,1fr) 5em" data-tip="${esc(`${b.n_booms} booms in ${b.n_country_years.toLocaleString()} country-years`)}"><span>${esc(names[b.share_band]||b.share_band)}</span><span class="track"><i style="width:${Math.max(0.5,b.boom_rate/0.05*100)}%"></i></span><em>${pct(b.boom_rate,2)}</em></div>`).join('')}</div>`;
+  const sn=[...new Set(P.bands.map(b=>b.section))].sort(bySec);
+  $('#rel-table tbody').innerHTML=sn.map(sc=>{const f=P.bands.find(b=>b.section==sc&&b.share_band=='d 0.2-1%'&&!b.related)||{},t=P.bands.find(b=>b.section==sc&&b.share_band=='d 0.2-1%'&&b.related)||{};const d=(t.boom_rate??0)-(f.boom_rate??0);
+    return `<tr><td>${esc(sc)}</td><td>${pct(f.boom_rate)} <small class="note">(${f.n_country_years??0})</small></td><td>${pct(t.boom_rate)} <small class="note">(${t.n_country_years??0})</small></td><td>${d>=0?'+':''}${(d*100).toFixed(1)} pts</td></tr>`}).join('');
+  const ch=[...P.chains].sort((a,b)=>(b.big_lift??-1)-(a.big_lift??-1));
+  $('#chain-table tbody').innerHTML=ch.map(c=>`<tr><td>${esc(c.family.replaceAll('_',' '))}</td><td>${c.big_booms?x(c.big_lift):'no booms'}</td><td>${c.big_booms}/${c.big_n}</td><td>${x(c.growth_lift)}</td><td>${x(c.reverse_lift)}</td></tr>`).join('');
 }
 
 function families(){
@@ -288,7 +324,7 @@ function attempts(){
   window._rows=rows;
 }
 
-const views=['overview','plans','lessons','checklist','families','attempts','method'];
+const views=['overview','plans','lessons','checklist','products','literature','families','attempts','method'];
 function route(){let v=location.hash.slice(1);if(!views.includes(v))v='overview';
   views.forEach(n=>$('#v-'+n).classList.toggle('on',n==v));
   document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+v));tip.style.display='none'}
@@ -303,11 +339,11 @@ addEventListener('claude:export',e=>e.detail.setRows('#att-table',(window._rows|
 
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('attempts.json').then(r=>r.json())]).then(([d,a])=>{
   D=d;A=a;
-  $('#checklist').innerHTML=D.checklist_html;
+  $('#checklist-body').innerHTML=D.checklist_html;$('#lit-body').innerHTML=D.literature_html;
   [...new Set(A.map(r=>r.family))].sort().forEach(v=>$('#f-family').insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`));
   [...new Set(A.map(r=>r.country).filter(Boolean))].sort().forEach(v=>$('#f-country').insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`));
   $('#gen-note').textContent=`Plans as of ${D.as_of||'—'}. Trade data through ${Math.max(...D.families.flatMap(f=>f.years))}.`;
-  overview();plans();lessons();families();attempts();
+  overview();plans();lessons();products();families();attempts();
 }).catch(err=>{$('#ov-readout-sub').textContent='Could not load the data files: '+err});
 }
 </script>

@@ -175,6 +175,41 @@ def family_block(fam: str, t: dict) -> dict:
                       for r in ranked.iter_rows(named=True)]}
 
 
+def all_products(reports: Path, horizon: int = 10) -> dict:
+    """Summary tables from the all-products backtest (esf/backtest/all_products.py)."""
+    rd = lambda name: pl.read_csv(reports / name)
+    at = lambda d, definition="growth": d.filter((pl.col("definition") == definition)
+                                                  & (pl.col("horizon") == horizon))
+    sec = at(rd("backtest_all_products_by_section.csv")).filter(
+        pl.col("screen").is_in(["nascent", "related", "peers"]) & (pl.col("value") == "True"))
+    n_all = at(rd("backtest_all_products_by_section.csv")).filter(
+        pl.col("screen") == "nascent").group_by("section").agg(
+        pl.col("n_country_years").sum().alias("n"), pl.col("n_booms").sum().alias("booms"),
+        pl.col("base_rate").first().alias("base"))
+    sections = []
+    for r in n_all.sort("section").iter_rows(named=True):
+        lifts = {x["screen"]: x["lift"] for x in sec.filter(pl.col("section") == r["section"])
+                 .iter_rows(named=True)}
+        sections.append({**r, "lift": lifts})
+    bands = at(rd("backtest_all_products_share_bands.csv"))
+    chains = at(rd("backtest_chains_calibration.csv"), "big").filter(
+        (pl.col("screen") == "feedstock") & (pl.col("value") == "True"))
+    grow = at(rd("backtest_chains_calibration.csv")).filter(
+        (pl.col("screen") == "feedstock") & (pl.col("value") == "True"))
+    rev = at(rd("backtest_chains_reverse.csv")).filter(pl.col("value"))
+    g = {r["family"]: r for r in grow.iter_rows(named=True)}
+    v = {r["family"]: r for r in rev.iter_rows(named=True)}
+    return {
+        "sections": sections,
+        "nascent_related": at(rd("backtest_all_products_nascent_related.csv")).to_dicts(),
+        "bands": bands.to_dicts(),
+        "chains": [{"family": r["family"], "big_lift": r["lift"], "big_n": r["n_country_years"],
+                    "big_booms": r["n_booms"],
+                    "growth_lift": g.get(r["family"], {}).get("lift"),
+                    "reverse_lift": v.get(r["family"], {}).get("lift")}
+                   for r in chains.sort("family").iter_rows(named=True)]}
+
+
 def attempts_rows(attempts: pl.DataFrame, names: dict[str, str]) -> list[dict]:
     return [{"family": r["family"], "country": names.get(r["country_iso3"], r["country_iso3"]),
              "iso3": r["country_iso3"], "company": r["company"], "start": r["start_year"],
@@ -213,6 +248,7 @@ def run() -> Path:
     cal, screens = read("backtest_calibration"), read("backtest_screens")
     attempts, surv = read("backtest_attempts"), read("backtest_survivorship")
     reverse = pl.read_csv(REPO_ROOT / "reports" / "backtest_reverse_pilot.csv")
+    chain_cal = read("backtest_chain_calibration")
 
     data = {
         "screens": SCREENS, "screen_labels": SCREEN_LABELS, "cfg": cfg,
@@ -232,6 +268,8 @@ def run() -> Path:
             "family", "region", "decade", "n_a", "n_b", "m", "observed", "n_hat", "n_hat_se"
         ).to_dicts(),
         "checklist_html": md_to_html((REPO_ROOT / "docs" / "scoping_checklist.md").read_text()),
+        "literature_html": md_to_html((REPO_ROOT / "docs" / "literature_review.md").read_text()),
+        "all_products": all_products(REPO_ROOT / "reports"),
         "plans": [], "lessons": [], "as_of": None,
     }
     plans_path = data_dir / "plans.yaml"
@@ -246,7 +284,9 @@ def run() -> Path:
         h4 = (pl.scan_parquet(pq / "atlas_hist_hs92_4" / "data.parquet")
                 .filter(pl.col("product_hs92_code").is_in(sorted({c[:4] for c in codes})))
                 .select("country_iso3_code", "product_hs92_code", "year", "distance").collect())
-        results = P.evaluate(doc, cpy6, h4, region_of, cfg, cal, read("backtest_screen_combos"),
+        # Screen lifts for plans come from the all-product chains, whose raw sets are broader
+        # than the pilot's (e.g. all fresh fruit, not only tropical).
+        results = P.evaluate(doc, cpy6, h4, region_of, cfg, chain_cal, read("backtest_screen_combos"),
                              attempts)
         for r in results:
             r["questions"] = plan_questions(r, cfg)
