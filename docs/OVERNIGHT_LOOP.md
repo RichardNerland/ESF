@@ -209,7 +209,7 @@ seven sources, reviewed blind to the source.
 | Raw to processed | 21 | Country sells $50M+ of a raw material and little of the next product |
 | Random | 21 | Any product the country sells for $0.3-50M |
 | Named investor | 22 | A dated move by a foreign maker or buyer, 2023 to 2026 |
-| First list | 22 | Names from the first list never retested |
+| First list | 22 | Names from the first list never retested (see correction below) |
 
 - World trade in the exact product must be at least $1 billion. The five drawn sources allow at most two products per
   country and two per heading. First-list cases skip these limits.
@@ -227,7 +227,7 @@ seven sources, reviewed blind to the source.
 
 | Source | Cases | Mean of 50 | Against random (90% range) | Same, at equal size | Possible |
 |---|---|---|---|---|---|
-| First list | 22 | 22.6 | +8.1 (5.7 to 10.5) | +4.1 (1.4 to 6.8) | 9 |
+| Long list, top rows | 22 | 22.6 | +8.1 (5.7 to 10.5) | +4.1 (1.4 to 6.8) | 9 |
 | Confirmed surge | 21 | 19.9 | +5.4 (3.0 to 7.8) | +2.3 (-0.2 to 4.7) | 3 |
 | Named investor | 22 | 17.2 | +2.7 (-0.1 to 5.3) | +3.9 (1.6 to 6.2) | 2 |
 | Copy a neighbour | 21 | 16.4 | +1.9 (-0.2 to 4.0) | +1.1 (-0.9 to 3.1) | 0 |
@@ -236,8 +236,11 @@ seven sources, reviewed blind to the source.
 | Random | 21 | 14.5 | | | 1 |
 
 - The "equal size" column was added after seeing results. It allows for the size of today's exports in buyers'
-  records, since first-list names were already larger (median $75M against $1.5M). First-list names had also
-  passed a desk review before, so they are not a fair test of a trade-data screen.
+  records, since long-list names were already larger (median $75M against $1.5M).
+- **Correction to the design.** The 22 "first list" cases were the top rows of the 80-name long list in trade-data
+  order, not the published 25. Only 7 were published; an earlier desk review had dropped the other 15. The group
+  therefore tests the trade-data ordering, which beat random draws. The names the desk review had kept averaged 25.1,
+  the ones it had dropped 21.4. The 11 published names still untested were then reviewed too, for 211 cases in all.
 - **Copying a neighbour and filling China's space did not beat random.** Both are common arguments for a new industry.
 - **Main reasons for failure**, one per review: already happening without us 31, market too small 29, nothing there 28,
   costs more than rivals 22, input missing 14, trade on paper only or re-exports 14, all others 26.
@@ -250,3 +253,15 @@ sits under a code that changed, so some real trade looked like nothing. Converte
 128 African surges are confirmed at the 6-digit code, not 57**; 70 of the 80 also show real growth from 2018 (before: 50 of
 57). Buyers' records alone show 409 surges, not 353. The screen in rounds 3 and 4 was too harsh.
 Other traps found: some EU national records carry wrong origins that Eurostat does not show, and one odd record can look like a boom.
+
+### Round 7 closed: second reviews
+- 22 cases had a second, independent review built to kill them: every case rated possible, plus three left untested in
+  round 6. They averaged 26.0 of 50 before and 22.0 after. **Three stayed possible.**
+- With two survivors from round 6, five prospects of 211 have now passed two reviews. None is strong.
+  Three of the five were among the 25 names first published.
+- **Neighbouring customs codes must be added up.** One surge was a move from one code to the next; one boom sat under a code
+  the data pack did not show.
+- **A missing buyer's record is not proof of a phantom.** DR Congo records almost none of the branded goods Zambia and
+  Uganda declare. Imports of the same goods, input purchases and other buyers' records help tell the two apart.
+- **Ask what an outsider adds.** Several of the best-scoring cases are real booms that others are paying for.
+- What this does not show: scores are reviewers' judgement, not outcomes. No score has been tested against what happened next.
