@@ -196,3 +196,26 @@ source, and the one question that would end the idea answered from the desk wher
 - Order of checks for a new prospect: importers' records at both ends; the last twelve months;
   volume as well as value; one buyer or many; whether it is happening without us; then the one
   question that would end it.
+
+## Round 7: 200 cases (design written before any result, 2026-12-21)
+The first 51 cases could not say which way of *finding* a prospect works. This round adds 149, from
+seven sources, reviewed blind to the source.
+
+| Source | Cases | How chosen |
+|---|---|---|
+| Confirmed surge | 21 | Drawn from African exports whose growth buyers' records confirm, 2018 to 2023 |
+| Copy a neighbour | 21 | Same products, in another African country that sells $0.3-50M |
+| Leader retreating | 21 | China's share fell 5 points or more, 2018 to 2024, in a growing market; country sells $0.3-50M |
+| Raw to processed | 21 | Country sells $50M+ of a raw material and little of the next product |
+| Random | 21 | Any product the country sells for $0.3-50M |
+| Named investor | 22 | A dated move by a foreign maker or buyer, 2023 to 2026 |
+| First list | 22 | Names from the first list never retested |
+
+- World trade in the exact product must be at least $1 billion. The five drawn sources allow at most two products per
+  country and two per heading. First-list cases skip these limits.
+- **Main measure:** mean score out of 50 for each source minus random, with a 90% range from
+  resampling cases. Second measure: share of cases still "possible" or "strong" after a second,
+  independent review. With 21 or so per source, only gaps of about 4 points can be told from noise.
+- Fifteen cases are reviewed twice by different reviewers, to measure how far scores can be trusted.
+- Every reviewer names one main reason for failure from a fixed list, so reasons can be counted.
+- The best dozen get a second review built to kill them. No ranking is published from first reviews alone.
