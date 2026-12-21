@@ -16,8 +16,9 @@ Output (Parquet + DuckDB view)
 - dfi_deals: source, deal_id, project_name, company, country, country_code, sector, description,
   status, approval_year, start_date, end_date, amount_usd, amount, currency, url,
   outcome_flag (e.g. "discontinued" when the source says the operation failed).
-- dfi_deal_families: deals matched to a backtest family by seeds/dfi_family_rules.csv
-  (keyword rules, reviewed), with the rule that matched.
+
+match_families() assigns deals to the backtest's chains by keyword (seeds/dfi_family_rules.csv);
+esf/backtest/attempts.py runs it, so a rule change needs no new pull.
 """
 
 from __future__ import annotations
@@ -31,7 +32,7 @@ from pathlib import Path
 import polars as pl
 
 from esf import http
-from esf.config import SEEDS_DIR, paths, settings
+from esf.config import paths, settings
 
 log = logging.getLogger(__name__)
 
@@ -318,26 +319,38 @@ def pdf_layout_text(pdf: Path) -> str:
 
 # --- families -------------------------------------------------------------------------------
 
+SHORT_TEXT = 250   # characters: a deal text this short is about whatever it names
+
+
 def match_families(deals: pl.DataFrame, rules: pl.DataFrame) -> pl.DataFrame:
-    """Deals x rules where the rule's regex (case-insensitive) hits the deal's own text and its
-    optional `unless` regex does not.
+    """Deals x rules where the rule's regex (case-insensitive) hits the deal's own text, its
+    optional `unless` regex does not, and the family is what the deal is about.
 
     Only project name, company and description are searched: sector labels are taxonomies
-    ("Agribusiness & Forestry") that would match every deal in a broad class.
+    ("Agribusiness & Forestry") that would match every deal in a broad class. Long descriptions
+    mention products in passing (inputs, a parent group's other businesses, a retailer's
+    range), so a family counts only if one of its words is in the project or company name, the
+    whole text is short (SHORT_TEXT), or its words occur at least twice.
     """
-    text = deals.select("source", "deal_id", pl.concat_str(
-        ["project_name", "company", "description"], separator=" | ", ignore_nulls=True
-    ).alias("text"))
-    hits = []
+    compiled: dict[str, list] = {}
     for rule in rules.iter_rows(named=True):
-        rx = re.compile(rule["pattern"], re.IGNORECASE)
-        unless = re.compile(rule["unless"], re.IGNORECASE) if rule.get("unless") else None
-        for r in text.iter_rows(named=True):
-            m = rx.search(r["text"] or "")
-            if m and not (unless and unless.search(r["text"] or "")):
-                hits.append({"source": r["source"], "deal_id": r["deal_id"],
-                             "family": rule["family"], "rule": rule["pattern"],
-                             "matched": m.group(0)})
+        compiled.setdefault(rule["family"], []).append(
+            (rule["pattern"], re.compile(rule["pattern"], re.IGNORECASE),
+             re.compile(rule["unless"], re.IGNORECASE) if rule.get("unless") else None))
+    hits = []
+    for r in deals.select("source", "deal_id", "project_name", "company",
+                          "description").iter_rows(named=True):
+        name = " | ".join(t for t in (r["project_name"], r["company"]) if t)
+        text = " | ".join(t for t in (name, r["description"]) if t)
+        for family, rxs in compiled.items():
+            found = [(pattern, m) for pattern, rx, unless in rxs
+                     if not (unless and unless.search(text)) for m in rx.finditer(text)]
+            if not (len(found) >= 2 or (found and len(text) <= SHORT_TEXT)
+                    or any(m.start() < len(name) for _, m in found)):
+                continue
+            first = {pattern: m.group(0) for pattern, m in reversed(found)}
+            hits += [{"source": r["source"], "deal_id": r["deal_id"], "family": family,
+                      "rule": pattern, "matched": matched} for pattern, matched in first.items()]
     return pl.DataFrame(hits, schema={"source": pl.Utf8, "deal_id": pl.Utf8, "family": pl.Utf8,
                                       "rule": pl.Utf8, "matched": pl.Utf8})
 
@@ -389,13 +402,8 @@ def run(*, refresh: bool = False, only: list[str] | None = None) -> dict[str, Pa
     if deals.select("source", "deal_id").is_duplicated().any():
         dup = deals.filter(deals.select("source", "deal_id").is_duplicated())
         log.warning("dfi: %d duplicate (source, deal_id) rows kept", dup.height)
-    families = match_families(deals, pl.read_csv(SEEDS_DIR / "dfi_family_rules.csv"))
-    out = {}
-    for table, df in (("dfi_deals", deals), ("dfi_deal_families", families)):
-        dest = paths().parquet / table / "data.parquet"
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        df.write_parquet(dest)
-        out[table] = dest
-    log.info("dfi: %d deals, %d family matches (%d deals)", deals.height, families.height,
-             families.select("source", "deal_id").unique().height)
-    return out
+    dest = paths().parquet / "dfi_deals" / "data.parquet"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    deals.write_parquet(dest)
+    log.info("dfi: %d deals", deals.height)
+    return {"dfi_deals": dest}

@@ -29,8 +29,6 @@ big,5,meat_to_prepared,raw,processed_first,False,4146,0,0.0,0.0,0.0008,0.0
 big,5,meat_to_prepared,raw,processed_first,True,817,4,1.0,0.0049,0.0008,6.0747
 big,5,nuts,raw,processed_first,False,4046,3,0.3333,0.0007,0.0018,0.4116
 big,5,nuts,raw,processed_first,True,950,6,0.6667,0.0063,0.0018,3.506
-big,5,nuts_cashew_hs12,raw,processed_first,False,1536,10,0.8333,0.0065,0.0071,0.9147
-big,5,nuts_cashew_hs12,raw,processed_first,True,150,2,0.1667,0.0133,0.0071,1.8733
 big,5,oilseeds,raw,processed_first,False,3875,2,0.1667,0.0005,0.0023,0.2212
 big,5,oilseeds,raw,processed_first,True,1268,10,0.8333,0.0079,0.0023,3.38
 big,5,petroleum,raw,processed_first,False,3463,2,0.1429,0.0006,0.0029,0.2024
@@ -89,8 +87,6 @@ growth,5,meat_to_prepared,raw,processed_first,False,4146,41,0.4607,0.0099,0.0179
 growth,5,meat_to_prepared,raw,processed_first,True,817,48,0.5393,0.0588,0.0179,3.2762
 growth,5,nuts,raw,processed_first,False,4046,31,0.62,0.0077,0.01,0.7656
 growth,5,nuts,raw,processed_first,True,950,19,0.38,0.02,0.01,1.9984
-growth,5,nuts_cashew_hs12,raw,processed_first,False,1536,5,1.0,0.0033,0.003,1.0977
-growth,5,nuts_cashew_hs12,raw,processed_first,True,150,0,0.0,0.0,0.003,0.0
 growth,5,oilseeds,raw,processed_first,False,3875,47,0.3821,0.0121,0.0239,0.5072
 growth,5,oilseeds,raw,processed_first,True,1268,76,0.6179,0.0599,0.0239,2.5061
 growth,5,petroleum,raw,processed_first,False,3463,39,0.3421,0.0113,0.0232,0.4848
@@ -149,8 +145,6 @@ big,10,meat_to_prepared,raw,processed_first,False,3310,6,0.375,0.0018,0.0041,0.4
 big,10,meat_to_prepared,raw,processed_first,True,625,10,0.625,0.016,0.0041,3.935
 big,10,nuts,raw,processed_first,False,3255,11,0.4783,0.0034,0.0058,0.5816
 big,10,nuts,raw,processed_first,True,703,12,0.5217,0.0171,0.0058,2.9375
-big,10,nuts_cashew_hs12,raw,processed_first,False,573,6,0.5455,0.0105,0.0174,0.6026
-big,10,nuts_cashew_hs12,raw,processed_first,True,60,5,0.4545,0.0833,0.0174,4.7955
 big,10,oilseeds,raw,processed_first,False,3093,2,0.1429,0.0006,0.0034,0.1883
 big,10,oilseeds,raw,processed_first,True,983,12,0.8571,0.0122,0.0034,3.5541
 big,10,petroleum,raw,processed_first,False,2706,2,0.0606,0.0007,0.0085,0.0872
@@ -209,8 +203,6 @@ growth,10,meat_to_prepared,raw,processed_first,False,3310,98,0.5355,0.0296,0.046
 growth,10,meat_to_prepared,raw,processed_first,True,625,85,0.4645,0.136,0.0465,2.9244
 growth,10,nuts,raw,processed_first,False,3255,43,0.5513,0.0132,0.0197,0.6703
 growth,10,nuts,raw,processed_first,True,703,35,0.4487,0.0498,0.0197,2.5264
-growth,10,nuts_cashew_hs12,raw,processed_first,False,573,3,0.6,0.0052,0.0079,0.6628
-growth,10,nuts_cashew_hs12,raw,processed_first,True,60,2,0.4,0.0333,0.0079,4.22
 growth,10,oilseeds,raw,processed_first,False,3093,69,0.377,0.0223,0.0449,0.4969
 growth,10,oilseeds,raw,processed_first,True,983,114,0.623,0.116,0.0449,2.5831
 growth,10,petroleum,raw,processed_first,False,2706,37,0.2984,0.0137,0.0319,0.4292

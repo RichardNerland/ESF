@@ -171,8 +171,8 @@ SCORES = ["market", "plausible", "additional", "startable", "evidence"]
 
 def best(longlist: pl.DataFrame, path: Path, cfg: dict) -> list[dict]:
     """The reviewed long list (data/prospects.yaml: one item per row, scores 0-2) with its trade
-    figures, best first. `place` is 1..n for the chosen ones: highest total score, ties by
-    long-list rank, never a 'drop', at most best_per_country and best_per_heading of each."""
+    figures, best first. `place` is 1..n for the chosen ones: 'keep' before 'maybe', then highest
+    total score, then long-list rank; never a 'drop', at most best_per_country and best_per_heading of each."""
     items = {i["rank"]: i for i in yaml.safe_load(path.read_text())}
     rows = []
     for r in longlist.iter_rows(named=True):
@@ -183,7 +183,8 @@ def best(longlist: pl.DataFrame, path: Path, cfg: dict) -> list[dict]:
             raise ValueError(f"bad scores in review {r['rank']}: {i['scores']}")
         rows.append({**r, **{k: v for k, v in i.items() if k not in r}, "heading": r["product"],
                      "product": i["product"], "total": sum(i["scores"].values())})
-    rows.sort(key=lambda r: (r["verdict"] == "drop", -r["total"], r["rank"]))
+    order = ["keep", "maybe", "drop"]
+    rows.sort(key=lambda r: (order.index(r["verdict"]), -r["total"], r["rank"]))
     kept = pl.DataFrame([{"iso3": r["iso3"], "hs4": r["hs4"], "rank": r["rank"]}
                          for r in rows if r["verdict"] != "drop"],
                         schema={"iso3": pl.Utf8, "hs4": pl.Utf8, "rank": pl.Int64})

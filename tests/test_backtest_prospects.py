@@ -67,11 +67,11 @@ def _review(rank, iso3, total, verdict="keep"):
             "scores": dict(zip(P.SCORES, vals + [0] * (5 - len(vals)), strict=True))}
 
 
-def test_best_orders_by_review_score_and_never_places_a_drop(tmp_path):
+def test_best_puts_keeps_first_then_score_and_never_places_a_drop(tmp_path):
     longlist = pl.DataFrame({"rank": [1, 2, 3], "iso3": ["A", "B", "C"], "hs4": ["0304"] * 3,
                              "product": ["Fish fillets"] * 3})
     f = tmp_path / "r.yaml"
-    f.write_text(yaml.safe_dump([_review(1, "A", 5), _review(2, "B", 8),
+    f.write_text(yaml.safe_dump([_review(1, "A", 9, "maybe"), _review(2, "B", 8),
                                  _review(3, "C", 10, "drop")]))
     rows = P.best(longlist, f, CFG)
     assert [(r["iso3"], r["place"]) for r in rows] == [("B", 1), ("A", 2), ("C", None)]

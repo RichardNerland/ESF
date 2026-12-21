@@ -43,18 +43,21 @@ def test_load_plans_validates(tmp_path):
     f.write_text("plans:\n  - {id: a, name: A, kind: carbon, country: GHA, family: wood}\n")
     with pytest.raises(ValueError, match="kind"):
         P.load_plans(f)
+    f.write_text("plans:\n  - {id: a, name: A, kind: non_trade, country: GHA, family: pine}\n")
+    with pytest.raises(ValueError, match="not a chain"):
+        P.load_plans(f)
     f.write_text("plans:\n  - {id: a, name: A, kind: non_trade, country: GHA, family: wood}\n")
     assert P.load_plans(f)["plans"][0]["id"] == "a"
 
 
 def test_combo_evidence_picks_the_exact_combination():
-    combos = pl.DataFrame({"family": ["wood"] * 2, "role": ["upgraded"] * 2,
+    combos = pl.DataFrame({"family": ["rice", "rice"],
                            "combo": ["nascent+related", "nascent"], "n_country_years": [62, 66],
                            "n_booms": [1, 2], "boom_rate": [1 / 62, 2 / 66],
                            "definition": ["growth"] * 2, "horizon": [10] * 2})
-    e = P.combo_evidence("wood", "upgraded", {"feedstock": False, "nascent": True,
-                                              "peers": False, "related": True}, combos)
+    e = P.combo_evidence("rice", {"feedstock": False, "nascent": True, "peers": False,
+                                  "related": True}, combos)
     assert e["combo"] == "nascent+related" and e["n_booms"] == 1
-    none = P.combo_evidence("wood", "upgraded", dict.fromkeys(["feedstock", "nascent", "peers",
-                                                               "related"], False), combos)
+    none = P.combo_evidence("rice", dict.fromkeys(["feedstock", "nascent", "peers", "related"],
+                                                  False), combos)
     assert none == {"combo": "none", "n_country_years": 0, "n_booms": 0, "boom_rate": None}

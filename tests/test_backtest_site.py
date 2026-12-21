@@ -1,5 +1,7 @@
 import json
 
+import polars as pl
+
 from esf.backtest import site
 
 
@@ -11,29 +13,77 @@ def test_md_to_html_escapes_and_keeps_structure():
     assert "<li>first item continues here</li>" in out and "<code>code</code>" in out
 
 
-def _res(kind="trade", family="fruit", share=0.0004, flags=None, failed=0, claimed=0):
-    res = {"plan": {"kind": kind, "family": family, "name": "x", "code_note": "lumped codes"},
-           "attempts": {"n": 3, "n_failed": failed, "n_claimed": claimed, "rows": []}}
+def _res(kind="trade", share=0.0004, failed=0, claimed=0, raw_lift=4.8, big_rate=0.02):
+    res = {"plan": {"kind": kind, "family": "cocoa", "name": "x", "code_note": "lumped codes"},
+           "attempts": {"n": 3, "n_failed": failed, "n_claimed": claimed, "rows": []},
+           "evidence": {"lift": {"feedstock": raw_lift}},
+           "evidence_big": {"n_if_passed": {"feedstock": 137},
+                            "rate_if_passed": {"feedstock": big_rate}}}
     if kind == "trade":
-        res["screens"] = {"target_share": share, "flags": flags or {
-            "feedstock": False, "nascent": False, "peers": False, "related": False},
-            "target_series": [{"export_value": 2e5}, {"export_value": 6e5}]}
+        res["screens"] = {"target_share": share, "flags": dict.fromkeys(site.SCREENS, False),
+                          "target_series": [{"export_value": 2e5}, {"export_value": 6e5}]}
     return res
 
 
 CFG = {"nascent_min": 0.0005}
 
 
-def test_plan_questions_follow_screens_family_and_history():
-    q = [x["text"] for x in site.plan_questions(_res(failed=2, claimed=1), CFG)]
+def _questions(**kw):
+    return [x["text"] for x in site.plan_questions(_res(**kw), CFG)]
+
+
+def test_plan_questions_follow_screens_chain_and_history():
+    q = _questions(failed=2, claimed=1)
     assert any("0.040% of world trade" in t for t in q)              # below the nascent bar
     assert any("$0.2M to $0.6M" in t for t in q)
-    assert any("raw-material base" in t for t in q)                    # fruit, no feedstock
+    assert any("4.8 times the base rate" in t for t in q)
     assert any("2 documented failure" in t for t in q) and "lumped codes" in q
-    wood = [x["text"] for x in site.plan_questions(_res(family="wood"), CFG)]
-    assert any("log base" in t for t in wood) and not any("raw-material base" in t for t in wood)
-    carbon = site.plan_questions(_res(kind="non_trade"), CFG)
-    assert "Not a traded good" in carbon[0]["text"]
+    assert not any("None of the" in t for t in q)
+    # a chain where a raw base has not helped, and has never led to a big boom
+    q = _questions(raw_lift=0.2, big_rate=0.0)
+    assert not any("times the base rate" in t for t in q)
+    assert any("None of the 137 past country-years" in t for t in q)
+    # a chain with no booms at all has no lift
+    assert not any("raw-material base shows" in t for t in _questions(raw_lift=None))
+    assert "Not a traded good" in _questions(kind="non_trade")[0]
+
+
+def test_chain_blocks_cover_every_chain_in_order():
+    fam = list(site.CHAIN_LABELS)
+    grid = [(f, i, y) for f in fam for i in ("BRA", "KEN", "NLD") for y in (2000, 2010)]
+    share = {("rice", "KEN", 2010): 0.02, ("rice", "BRA", 2010): 0.03, ("rice", "NLD", 2010): 0.4}
+    base = pl.DataFrame(grid, schema=["family", "iso3", "year"], orient="row").with_columns(
+        role=pl.lit("upgraded"))
+    boom = (pl.col("family") == "rice") & (pl.col("year") == 2000)
+    lifts = pl.DataFrame([{"family": f, "definition": d, "horizon": 10, "value": "True",
+                           "screen": s, "lift": 1.0, "boom_rate": 0.1, "base_rate": 0.1,
+                           "n_country_years": 1, "n_booms": 0}
+                          for f in fam for d in ("growth", "big") for s in reversed(site.SCREENS)])
+    blocks = site.chain_blocks({
+        "outcomes": base.with_columns(boom_t10=boom & (pl.col("iso3") != "KEN"), grow_t10=boom),
+        "exports": base.with_columns(world_share=pl.Series([share.get(g, 0.0) for g in grid])),
+        "calibration": lifts, "names": {"KEN": "Kenya", "BRA": "Brazil"}, "hubs": ["NLD"],
+        "reverse": pl.DataFrame({"family": ["rice"], "value": [True], "horizon": [10],
+                                 "lift": [8.8]})})
+    assert [b["family"] for b in blocks] == fam
+    rice = next(b for b in blocks if b["family"] == "rice")
+    assert [(s["name"], s["values"]) for s in rice["series"]] == [("Brazil", [0.0, 0.03]),
+                                                                  ("Kenya", [0.0, 0.02])]
+    assert [(b["iso3"], b["big"], b["growth"]) for b in rice["booms"]] == [
+        ("BRA", True, True), ("KEN", False, True)]
+    assert [r["screen"] for r in rice["lifts"]["big"]] == site.SCREENS
+    assert len(rice["reverse"]) == 1 and blocks[0]["booms"] == [] and blocks[0]["series"] == []
+
+
+def test_attempt_coverage_counts_sources_and_failures_per_chain():
+    a = pl.DataFrame({"family": ["rice", "rice", "wood"], "ended": ["closed", None, "dfi_exit"],
+                      "source_types": ["dfi_commitment+search_news", "report_operator",
+                                       "dfi_commitment"]})
+    c = {r["family"]: r for r in site.attempt_coverage(a)}
+    assert list(c) == list(site.CHAIN_LABELS)
+    assert (c["rice"]["n"], c["rice"]["commitments"], c["rice"]["reports"], c["rice"]["searches"],
+            c["rice"]["failed"]) == (2, 1, 1, 1, 1)
+    assert c["wood"]["failed"] == 0 and c["tea"]["n"] == 0
 
 
 def test_clean_makes_json_safe():
