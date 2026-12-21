@@ -45,3 +45,8 @@ after six rounds.
 - **Tested and rejected:** "already far below its own past peak" does not predict failure.
 - **Tested, small gain:** past booms in the same product group, and recent booms by other poor
   countries in the same product.
+- **Tested and rejected:** "an earlier boom that stalled" is not a warning sign. African exporters
+  now under 0.1% of the world market that once boomed and lost over two thirds of it had a big boom
+  4.1% of the time, against 1.9% for those never above 0.1%. Not yet checked for reporting noise.
+- **Not testable yet:** dependence on a single buyer, and exporter figures far above importers'.
+  Both need trade by partner over many years, which we do not hold.
