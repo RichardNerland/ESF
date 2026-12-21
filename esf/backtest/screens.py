@@ -46,10 +46,15 @@ TARGET_ROLES = ["upgraded", "raw_or_upgraded"]
 def relatedness(h4: pl.LazyFrame, families: pl.DataFrame) -> pl.DataFrame:
     """Atlas 4-digit rows (country_iso3_code, product_hs92_code, year, distance) and the family
     seed -> iso3, year, family, role, relatedness (1 - mean distance over the role's 4-digit
-    codes) and related_pct (its percentile among countries that family-role-year, 1 = most)."""
+    codes) and related_pct (its percentile among countries that family-role-year, 1 = most).
+    A 6-digit code counts as its heading (HS12 cashew 080132 -> 0801); a chapter code covers
+    every heading in it."""
     tgt = families.filter(pl.col("role").is_in(TARGET_ROLES)).with_columns(
-        pl.col("hs_code").str.slice(0, 4).alias("hs4"))     # HS12 cashew 080132 -> 0801
-    pairs = tgt.select("family", "role", "hs4").unique()
+        pl.col("hs_code").str.slice(0, 4).alias("prefix"))
+    codes = h4.select(pl.col("product_hs92_code").alias("hs4")).unique().collect()
+    pairs = (codes.join(tgt.select("family", "role", "prefix").unique(), how="cross")
+                  .filter(pl.col("hs4").str.starts_with(pl.col("prefix")))
+                  .select("family", "role", "hs4").unique())
     return (h4.filter(pl.col("distance").is_not_null())
               .join(pairs.lazy(), left_on="product_hs92_code", right_on="hs4")
               .group_by(pl.col("country_iso3_code").alias("iso3"), "year", "family", "role")
@@ -96,31 +101,78 @@ def screen_table(fam: pl.DataFrame, region_of: dict[str, str], cfg: dict,
 DEFINITIONS = {"big": "boom", "growth": "grow"}
 
 
+def eligible(screens: pl.DataFrame, outcomes: pl.DataFrame, cfg: dict, hubs: list[str],
+             flags: list[str]) -> pl.DataFrame:
+    """Screens joined to outcome flags, keeping country-years not yet big in the target role
+    (share < share_min) and not re-export hubs."""
+    return (screens.join(outcomes.select("iso3", "family", "role",
+                                         pl.col("base_year").alias("year"), *flags),
+                         on=["iso3", "family", "role", "year"])
+                   .filter((pl.col("target_share") < cfg["share_min"])
+                           & ~pl.col("iso3").is_in(hubs)))
+
+
+def rates_by(df: pl.DataFrame, by: list[str], flag: str) -> pl.DataFrame:
+    """Boom rate (flag) with and without each screen, and by number of screens passed, per
+    group `by`, among rows with a known outcome. One row per group x screen x value, empty
+    cells included (n_country_years 0, boom_rate null)."""
+    known = df.filter(pl.col(flag).is_not_null())
+    base = known.group_by(by).agg(pl.col(flag).mean().alias("base_rate"),
+                                  pl.col(flag).sum().cast(pl.Int64).alias("n_boom_all"))
+    counts = []
+    for screen in [*SCREENS, "n_screens"]:
+        value = (pl.col(screen).cast(pl.Utf8) if screen == "n_screens"
+                 else pl.when(pl.col(screen)).then(pl.lit("True")).otherwise(pl.lit("False")))
+        counts.append(known.group_by(*by, value.alias("value"))
+                           .agg(pl.len().cast(pl.Int64).alias("n_country_years"),
+                                pl.col(flag).sum().cast(pl.Int64).alias("n_booms"))
+                           .with_columns(screen=pl.lit(screen)))
+    cells = pl.DataFrame(
+        [(s, v) for s in SCREENS for v in ("True", "False")]
+        + [("n_screens", str(k)) for k in range(len(SCREENS) + 1)],
+        schema=["screen", "value"], orient="row")
+    n = pl.col("n_country_years")
+    return (base.join(cells, how="cross")
+                .join(pl.concat(counts, how="diagonal"), on=[*by, "screen", "value"], how="left")
+                .with_columns(n.fill_null(0), pl.col("n_booms").fill_null(0))
+                .with_columns(
+                    pl.when(pl.col("n_boom_all") > 0)
+                      .then(pl.col("n_booms") / pl.col("n_boom_all")).alias("share_of_all_booms"),
+                    pl.when(n > 0).then(pl.col("n_booms") / n).alias("boom_rate"))
+                .with_columns(pl.when(pl.col("base_rate") > 0)
+                                .then(pl.col("boom_rate") / pl.col("base_rate")).alias("lift"))
+                .select(*by, "screen", "value", "n_country_years", "n_booms",
+                        "share_of_all_booms", "boom_rate", "base_rate", "lift"))
+
+
 def calibration(screens: pl.DataFrame, outcomes: pl.DataFrame, cfg: dict,
-                hubs: list[str], horizons: list[int]) -> pl.DataFrame:
-    """Boom rate at t+h by screen, among eligible country-years, per definition and horizon."""
+                hubs: list[str], horizons: list[int],
+                by: tuple[str, ...] = ("family", "role")) -> pl.DataFrame:
+    """Boom rate at t+h by screen, among eligible country-years, per definition and horizon,
+    per group `by` (columns of screens)."""
     flags = [f"{f}_t{h}" for f in DEFINITIONS.values() for h in horizons]
-    df = (screens.join(outcomes.select("iso3", "family", "role",
-                                       pl.col("base_year").alias("year"), *flags),
-                       on=["iso3", "family", "role", "year"])
-                 .filter((pl.col("target_share") < cfg["share_min"])
-                         & ~pl.col("iso3").is_in(hubs)))
-    rows = []
-    for definition, prefix in DEFINITIONS.items():
-        for h in horizons:
-            flag = f"{prefix}_t{h}"
-            known = df.filter(pl.col(flag).is_not_null())
-            for (family, role), g in known.group_by("family", "role", maintain_order=True):
-                key = {"definition": definition, "horizon": h, "family": family, "role": role}
-                base, n_boom = g[flag].mean(), int(g[flag].sum())
-                for screen in SCREENS:
-                    for passed in (True, False):
-                        sub = g.filter(pl.col(screen) == passed)
-                        rows.append(_rate_row(key, screen, str(passed), sub[flag], base, n_boom))
-                for k in range(len(SCREENS) + 1):
-                    sub = g.filter(pl.col("n_screens") == k)
-                    rows.append(_rate_row(key, "n_screens", str(k), sub[flag], base, n_boom))
-    return pl.DataFrame(rows).sort("definition", "horizon", "family", "role", "screen", "value")
+    df = eligible(screens, outcomes, cfg, hubs, flags)
+    parts = [rates_by(df, list(by), f"{prefix}_t{h}")
+             .with_columns(definition=pl.lit(definition), horizon=pl.lit(h))
+             for definition, prefix in DEFINITIONS.items() for h in horizons]
+    return (pl.concat(parts).select("definition", "horizon", *by, pl.exclude("definition",
+                                                                              "horizon", *by))
+              .sort("definition", "horizon", *by, "screen", "value"))
+
+
+def nascent_related_rates(df: pl.DataFrame, by: list[str], flag: str) -> pl.DataFrame:
+    """df from eligible(): boom rate (flag) for neither / related only / nascent only / both,
+    per group `by`. Shows whether relatedness adds anything beyond already exporting a little."""
+    combo = (pl.when(pl.col("nascent") & pl.col("related")).then(pl.lit("both"))
+               .when(pl.col("nascent")).then(pl.lit("nascent only"))
+               .when(pl.col("related")).then(pl.lit("related only"))
+               .otherwise(pl.lit("neither")))
+    return (df.filter(pl.col(flag).is_not_null())
+              .group_by(*by, combo.alias("combo"))
+              .agg(pl.len().cast(pl.Int64).alias("n_country_years"),
+                   pl.col(flag).sum().cast(pl.Int64).alias("n_booms"),
+                   pl.col(flag).mean().alias("boom_rate"))
+              .sort(*by, "combo"))
 
 
 def _rate_row(key: dict, screen: str, value: str, flag: pl.Series, base: float,

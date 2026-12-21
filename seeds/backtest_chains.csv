@@ -1,0 +1,209 @@
+family,classification,hs_code,role,name,note
+live_to_meat,hs92,0102,raw,Live bovine animals,Roles by HS heading (not the official HS-BEC table): live animals are the primary input to slaughter
+live_to_meat,hs92,0103,raw,Live swine,
+live_to_meat,hs92,0104,raw,Live sheep and goats,
+live_to_meat,hs92,0105,raw,Live poultry,
+live_to_meat,hs92,0201,upgraded,Bovine meat fresh or chilled,Slaughter and dressing is the processing step
+live_to_meat,hs92,0202,upgraded,Bovine meat frozen,
+live_to_meat,hs92,0203,upgraded,Swine meat,
+live_to_meat,hs92,0204,upgraded,Sheep or goat meat,
+live_to_meat,hs92,0207,upgraded,Poultry meat and offal,
+meat_to_prepared,hs92,0201,raw,Bovine meat fresh or chilled,Carcass meat is the input to curing and meat preparations
+meat_to_prepared,hs92,0202,raw,Bovine meat frozen,
+meat_to_prepared,hs92,0203,raw,Swine meat,
+meat_to_prepared,hs92,0204,raw,Sheep or goat meat,
+meat_to_prepared,hs92,0207,raw,Poultry meat and offal,
+meat_to_prepared,hs92,0210,upgraded,Meat salted dried or smoked,Curing is a processing step
+meat_to_prepared,hs92,1601,upgraded,Sausages,
+meat_to_prepared,hs92,1602,upgraded,Other prepared or preserved meat,
+fish,hs92,0302,raw,Fish fresh or chilled (whole),HS does not separate farmed from wild fish; whole fish is the primary form
+fish,hs92,0303,raw,Fish frozen (whole),
+fish,hs92,0306,raw,Crustaceans (live fresh frozen),
+fish,hs92,0307,raw,Molluscs (live fresh frozen),
+fish,hs92,0304,upgraded,Fish fillets and other fish meat,Filleting is the processing step
+fish,hs92,0305,upgraded,Fish dried salted or smoked,
+fish,hs92,1604,upgraded,Prepared or preserved fish,
+fish,hs92,1605,upgraded,Prepared or preserved crustaceans and molluscs,
+shrimp,hs92,030613,raw,Shrimps and prawns frozen,Aquaculture case (most traded shrimp is farmed); frozen whole shrimp is the primary traded form
+shrimp,hs92,030623,raw,Shrimps and prawns not frozen,
+shrimp,hs92,160520,upgraded,Shrimps and prawns prepared or preserved,
+salmon,hs92,030212,raw,Salmon fresh or chilled (whole),Aquaculture case (most traded Atlantic salmon is farmed); HS92 fillets (0304) are not split by species
+salmon,hs92,030310,raw,Pacific salmon frozen (whole),
+salmon,hs92,030322,raw,Atlantic and Danube salmon frozen (whole),
+salmon,hs92,030541,upgraded,Smoked salmon,
+salmon,hs92,160411,upgraded,Prepared or preserved salmon,
+dairy,hs92,0401,raw,Milk and cream not concentrated,Liquid milk is the primary product
+dairy,hs92,0402,upgraded,Milk and cream concentrated or powdered,
+dairy,hs92,0403,upgraded,Yoghurt and buttermilk,
+dairy,hs92,0404,upgraded,Whey,
+dairy,hs92,0405,upgraded,Butter,
+dairy,hs92,0406,upgraded,Cheese,
+vegetables,hs92,0701,raw,Potatoes fresh,Fresh vegetables are primary
+vegetables,hs92,0702,raw,Tomatoes fresh,
+vegetables,hs92,0703,raw,Onions garlic leeks fresh,
+vegetables,hs92,0704,raw,Cabbages and cauliflowers fresh,
+vegetables,hs92,0705,raw,Lettuce and chicory fresh,
+vegetables,hs92,0706,raw,Carrots and other roots fresh,
+vegetables,hs92,0707,raw,Cucumbers fresh,
+vegetables,hs92,0708,raw,Leguminous vegetables fresh,
+vegetables,hs92,0709,raw,Other vegetables fresh,
+vegetables,hs92,0710,upgraded,Vegetables frozen,Freezing drying and preserving are processing steps
+vegetables,hs92,0711,upgraded,Vegetables provisionally preserved,
+vegetables,hs92,0712,upgraded,Vegetables dried,
+vegetables,hs92,2001,upgraded,Vegetables preserved in vinegar,
+vegetables,hs92,2002,upgraded,Tomatoes prepared or preserved,
+vegetables,hs92,2003,upgraded,Mushrooms prepared or preserved,
+vegetables,hs92,2004,upgraded,Other vegetables prepared frozen,
+vegetables,hs92,2005,upgraded,Other vegetables prepared not frozen,
+pulses,hs92,0713,raw,Dried leguminous vegetables (beans peas lentils),Dried pulses are the primary product
+pulses,hs92,110610,upgraded,Flour of dried pulses,Milling is a processing step
+pulses,hs92,200540,upgraded,Peas prepared or preserved,
+pulses,hs92,200551,upgraded,Beans shelled prepared or preserved,
+pulses,hs92,200559,upgraded,Other beans prepared or preserved,
+fruit,hs92,0803,raw,Bananas fresh or dried,Fresh fruit is primary (HS 0803-0810)
+fruit,hs92,0804,raw,Dates figs pineapples avocados mangoes,
+fruit,hs92,0805,raw,Citrus fruit,
+fruit,hs92,0806,raw,Grapes fresh or dried,
+fruit,hs92,0807,raw,Melons and papayas,
+fruit,hs92,0808,raw,Apples pears quinces,
+fruit,hs92,0809,raw,Stone fruit,
+fruit,hs92,0810,raw,Other fresh fruit,
+fruit,hs92,0811,upgraded,Frozen fruit and nuts,Freezing drying preserving and juicing are processing steps
+fruit,hs92,0812,upgraded,Fruit provisionally preserved,
+fruit,hs92,0813,upgraded,Dried fruit,
+fruit,hs92,2006,upgraded,Fruit preserved by sugar,
+fruit,hs92,2007,upgraded,Jams and fruit purees,
+fruit,hs92,200820,upgraded,Pineapples prepared or preserved,
+fruit,hs92,200830,upgraded,Citrus fruit prepared or preserved,
+fruit,hs92,200840,upgraded,Pears prepared or preserved,
+fruit,hs92,200850,upgraded,Apricots prepared or preserved,
+fruit,hs92,200860,upgraded,Cherries prepared or preserved,
+fruit,hs92,200870,upgraded,Peaches prepared or preserved,
+fruit,hs92,200880,upgraded,Strawberries prepared or preserved,
+fruit,hs92,200891,upgraded,Palm hearts prepared or preserved,
+fruit,hs92,200892,upgraded,Fruit mixtures prepared or preserved,
+fruit,hs92,200899,upgraded,Other fruit prepared or preserved,
+fruit,hs92,2009,upgraded,Fruit and vegetable juices,
+nuts,hs92,0801,raw,Coconuts brazil nuts cashew nuts,HS92 0801/0802 do not split in-shell from shelled so both count as raw here
+nuts,hs92,0802,raw,Other nuts,
+nuts,hs92,200811,upgraded,Groundnuts prepared or preserved,Roasting and preserving are processing steps
+nuts,hs92,200819,upgraded,Other nuts prepared or preserved,
+nuts_cashew_hs12,hs12,080131,raw,Cashew nuts in shell,Case study inside nuts (HS12 only 2012+): shelling is the processing step
+nuts_cashew_hs12,hs12,080132,upgraded,Cashew kernels (shelled),
+coffee,hs92,090111,raw,Coffee not roasted not decaffeinated,Green coffee is primary
+coffee,hs92,090112,raw,Coffee not roasted decaffeinated,
+coffee,hs92,090121,upgraded,Coffee roasted not decaffeinated,Roasting and extraction are processing steps
+coffee,hs92,090122,upgraded,Coffee roasted decaffeinated,
+coffee,hs92,210110,upgraded,Coffee extracts and preparations,
+tea,hs92,0902,raw,Tea,Made tea is the primary traded form
+tea,hs92,210120,upgraded,Tea extracts and preparations,
+cereals,hs92,1001,raw,Wheat and meslin,Grain is primary (1006 includes milled rice: see the rice chain)
+cereals,hs92,1002,raw,Rye,
+cereals,hs92,1003,raw,Barley,
+cereals,hs92,1004,raw,Oats,
+cereals,hs92,1005,raw,Maize,
+cereals,hs92,1006,raw,Rice,
+cereals,hs92,1007,raw,Grain sorghum,
+cereals,hs92,1008,raw,Other cereals,
+cereals,hs92,1101,upgraded,Wheat flour,Milling malting and baking are processing steps
+cereals,hs92,1102,upgraded,Other cereal flours,
+cereals,hs92,1103,upgraded,Cereal groats meal and pellets,
+cereals,hs92,1104,upgraded,Otherwise worked cereal grains,
+cereals,hs92,1107,upgraded,Malt,
+cereals,hs92,1901,upgraded,Malt extract and flour-based food preparations,
+cereals,hs92,1902,upgraded,Pasta,
+cereals,hs92,1904,upgraded,Prepared cereal foods (puffed or roasted),
+cereals,hs92,1905,upgraded,Bread pastry biscuits,
+rice,hs92,100610,raw,Rice in the husk (paddy),Paddy and husked rice are the inputs to milling
+rice,hs92,100620,raw,Husked (brown) rice,
+rice,hs92,100630,upgraded,Semi-milled or wholly milled rice,
+rice,hs92,100640,upgraded,Broken rice,
+oilseeds,hs92,1201,raw,Soya beans,Oilseeds are primary
+oilseeds,hs92,1202,raw,Groundnuts not roasted,
+oilseeds,hs92,1203,raw,Copra,
+oilseeds,hs92,1204,raw,Linseed,
+oilseeds,hs92,1205,raw,Rape or colza seeds,
+oilseeds,hs92,1206,raw,Sunflower seeds,
+oilseeds,hs92,1207,raw,Other oilseeds (sesame shea palm kernels etc.),
+oilseeds,hs92,1507,upgraded,Soya-bean oil,Crushing gives oil and meal; palm and olive oil are left out (their fruit is not in HS 12)
+oilseeds,hs92,1508,upgraded,Groundnut oil,
+oilseeds,hs92,1512,upgraded,Sunflower safflower and cottonseed oil,
+oilseeds,hs92,1513,upgraded,Coconut palm-kernel and babassu oil,
+oilseeds,hs92,1514,upgraded,Rape colza and mustard oil,
+oilseeds,hs92,1515,upgraded,Other fixed vegetable oils (linseed sesame etc.),
+oilseeds,hs92,2304,upgraded,Soya-bean oilcake,
+oilseeds,hs92,2305,upgraded,Groundnut oilcake,
+oilseeds,hs92,2306,upgraded,Other oilcake,
+sugar,hs92,1701,raw,Cane or beet sugar,Raw and refined sugar share 1701; 1703 molasses is a by-product so is left out
+sugar,hs92,1702,upgraded,Other sugars and syrups,
+sugar,hs92,1704,upgraded,Sugar confectionery,
+cocoa,hs92,1801,raw,Cocoa beans,Beans are primary
+cocoa,hs92,1803,upgraded,Cocoa paste,Grinding is the first processing step
+cocoa,hs92,1804,upgraded,Cocoa butter,
+cocoa,hs92,1805,upgraded,Cocoa powder,
+cocoa,hs92,1806,upgraded,Chocolate,
+tobacco,hs92,2401,raw,Unmanufactured tobacco,Leaf is primary
+tobacco,hs92,2402,upgraded,Cigars and cigarettes,
+tobacco,hs92,2403,upgraded,Other manufactured tobacco,
+hides_to_leather,hs92,4101,raw,Raw hides of bovine or equine animals,Raw hides and skins are primary
+hides_to_leather,hs92,4102,raw,Raw skins of sheep,
+hides_to_leather,hs92,4103,raw,Other raw hides and skins (goat etc.),
+hides_to_leather,hs92,4104,upgraded,Bovine leather,Tanning is the processing step
+hides_to_leather,hs92,4105,upgraded,Sheep leather,
+hides_to_leather,hs92,4106,upgraded,Goat leather,
+hides_to_leather,hs92,4107,upgraded,Leather of other animals,
+leather_to_goods,hs92,4104,raw,Bovine leather,Tanned leather is the input to leather goods
+leather_to_goods,hs92,4105,raw,Sheep leather,
+leather_to_goods,hs92,4106,raw,Goat leather,
+leather_to_goods,hs92,4107,raw,Leather of other animals,
+leather_to_goods,hs92,4201,upgraded,Saddlery and harness,
+leather_to_goods,hs92,4202,upgraded,Trunks handbags and cases,Includes bags of plastic or textile: HS92 does not split by material at 4 digits
+leather_to_goods,hs92,4203,upgraded,Leather apparel and accessories,
+leather_to_goods,hs92,6403,upgraded,Footwear with leather uppers,Other footwear (rubber plastic textile uppers) is left out
+cotton_to_textiles,hs92,5201,raw,Raw cotton not carded or combed,Lint cotton is primary
+cotton_to_textiles,hs92,5205,upgraded,Cotton yarn (85% or more cotton),Spinning and weaving are processing steps
+cotton_to_textiles,hs92,5206,upgraded,Cotton yarn (less than 85% cotton),
+cotton_to_textiles,hs92,5207,upgraded,Cotton yarn for retail sale,
+cotton_to_textiles,hs92,5208,upgraded,Woven cotton fabric (85% or more and up to 200 g/m2),
+cotton_to_textiles,hs92,5209,upgraded,Woven cotton fabric (85% or more and over 200 g/m2),
+cotton_to_textiles,hs92,5210,upgraded,Woven cotton fabric mixed with man-made fibres (up to 200 g/m2),
+cotton_to_textiles,hs92,5211,upgraded,Woven cotton fabric mixed with man-made fibres (over 200 g/m2),
+cotton_to_textiles,hs92,5212,upgraded,Other woven cotton fabric,
+textiles_to_apparel,hs92,5205,raw,Cotton yarn (85% or more cotton),Cotton yarn and fabric as the input to apparel; man-made fibre inputs are left out
+textiles_to_apparel,hs92,5206,raw,Cotton yarn (less than 85% cotton),
+textiles_to_apparel,hs92,5207,raw,Cotton yarn for retail sale,
+textiles_to_apparel,hs92,5208,raw,Woven cotton fabric (85% or more and up to 200 g/m2),
+textiles_to_apparel,hs92,5209,raw,Woven cotton fabric (85% or more and over 200 g/m2),
+textiles_to_apparel,hs92,5210,raw,Woven cotton fabric mixed with man-made fibres (up to 200 g/m2),
+textiles_to_apparel,hs92,5211,raw,Woven cotton fabric mixed with man-made fibres (over 200 g/m2),
+textiles_to_apparel,hs92,5212,raw,Other woven cotton fabric,
+textiles_to_apparel,hs92,61,upgraded,Apparel knitted or crocheted,Garment making is the processing step
+textiles_to_apparel,hs92,62,upgraded,Apparel not knitted,
+wood,hs92,4403,raw,Wood in the rough (logs),Logs are primary
+wood,hs92,4407,upgraded,Sawnwood (thicker than 6 mm),Same processed set as the pilot wood family
+wood,hs92,4408,upgraded,Veneer sheets,
+wood,hs92,4409,upgraded,Wood continuously shaped,
+wood,hs92,4410,upgraded,Particle board,
+wood,hs92,4411,upgraded,Fibreboard,
+wood,hs92,4412,upgraded,Plywood and veneered panels,
+wood,hs92,4418,upgraded,Builders joinery and carpentry,
+wood,hs92,940161,upgraded,Upholstered seats with wooden frames,
+wood,hs92,940169,upgraded,Other seats with wooden frames,
+wood,hs92,940330,upgraded,Wooden office furniture,
+wood,hs92,940340,upgraded,Wooden kitchen furniture,
+wood,hs92,940350,upgraded,Wooden bedroom furniture,
+wood,hs92,940360,upgraded,Other wooden furniture,Metal and plastic furniture in 9403 are left out
+pulp_to_paper,hs92,47,raw,Wood pulp and recovered paper,Pulp is the input to paper (itself processed from wood)
+pulp_to_paper,hs92,48,upgraded,Paper and paperboard and articles,
+iron,hs92,2601,raw,Iron ores and concentrates,Ore is primary
+iron,hs92,72,upgraded,Iron and steel,
+aluminium,hs92,2606,raw,Aluminium ores (bauxite),Ore is primary; alumina (281820) is the intermediate step and is left out
+aluminium,hs92,7601,upgraded,Unwrought aluminium,
+copper,hs92,2603,raw,Copper ores and concentrates,Ore is primary
+copper,hs92,7402,upgraded,Unrefined copper (blister),
+copper,hs92,7403,upgraded,Refined copper,
+petroleum,hs92,2709,raw,Crude petroleum,Crude is primary
+petroleum,hs92,2710,upgraded,Refined petroleum products,
+rubber,hs92,4001,raw,Natural rubber,Latex and sheet rubber are primary
+rubber,hs92,4011,upgraded,New pneumatic tyres,
+rubber,hs92,4015,upgraded,Rubber gloves and apparel,

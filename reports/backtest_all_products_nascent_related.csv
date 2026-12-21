@@ -1,0 +1,353 @@
+definition,horizon,section,combo,n_country_years,n_booms,boom_rate
+big,5,All products,both,532325,8628,0.0162
+big,5,All products,nascent only,320646,3771,0.0118
+big,5,All products,neither,5041720,1775,0.0004
+big,5,All products,related only,389834,786,0.002
+big,5,I Live animals and animal products,both,17029,317,0.0186
+big,5,I Live animals and animal products,nascent only,16514,172,0.0104
+big,5,I Live animals and animal products,neither,173313,38,0.0002
+big,5,I Live animals and animal products,related only,15071,23,0.0015
+big,5,II Vegetable products,both,35059,454,0.0129
+big,5,II Vegetable products,nascent only,27880,373,0.0134
+big,5,II Vegetable products,neither,310983,104,0.0003
+big,5,II Vegetable products,related only,27987,50,0.0018
+big,5,III Fats and oils,both,8592,151,0.0176
+big,5,III Fats and oils,nascent only,5964,95,0.0159
+big,5,III Fats and oils,neither,90030,42,0.0005
+big,5,III Fats and oils,related only,8116,7,0.0009
+big,5,IV Prepared foodstuffs beverages tobacco,both,28947,443,0.0153
+big,5,IV Prepared foodstuffs beverages tobacco,nascent only,21232,203,0.0096
+big,5,IV Prepared foodstuffs beverages tobacco,neither,214721,46,0.0002
+big,5,IV Prepared foodstuffs beverages tobacco,related only,17720,28,0.0016
+big,5,V Mineral products,both,20549,441,0.0215
+big,5,V Mineral products,nascent only,21257,521,0.0245
+big,5,V Mineral products,neither,278096,350,0.0013
+big,5,V Mineral products,related only,19184,80,0.0042
+big,5,VI Chemicals,both,68154,940,0.0138
+big,5,VI Chemicals,nascent only,35950,425,0.0118
+big,5,VI Chemicals,neither,730516,228,0.0003
+big,5,VI Chemicals,related only,58722,88,0.0015
+big,5,VII Plastics and rubber,both,20904,266,0.0127
+big,5,VII Plastics and rubber,nascent only,10329,91,0.0088
+big,5,VII Plastics and rubber,neither,172077,20,0.0001
+big,5,VII Plastics and rubber,related only,13452,7,0.0005
+big,5,VIII Hides leather and furskins,both,8370,76,0.0091
+big,5,VIII Hides leather and furskins,nascent only,9156,64,0.007
+big,5,VIII Hides leather and furskins,neither,83825,20,0.0002
+big,5,VIII Hides leather and furskins,related only,5172,16,0.0031
+big,5,IX Wood and articles of wood,both,13176,168,0.0128
+big,5,IX Wood and articles of wood,nascent only,8346,71,0.0085
+big,5,IX Wood and articles of wood,neither,106775,19,0.0002
+big,5,IX Wood and articles of wood,related only,7605,2,0.0003
+big,5,X Pulp and paper,both,19518,286,0.0147
+big,5,X Pulp and paper,nascent only,9617,77,0.008
+big,5,X Pulp and paper,neither,166647,89,0.0005
+big,5,X Pulp and paper,related only,11505,21,0.0018
+big,5,XI Textiles and apparel,both,66778,692,0.0104
+big,5,XI Textiles and apparel,nascent only,47051,304,0.0065
+big,5,XI Textiles and apparel,neither,600756,124,0.0002
+big,5,XI Textiles and apparel,related only,39549,53,0.0013
+big,5,XII Footwear and headgear,both,9682,43,0.0044
+big,5,XII Footwear and headgear,nascent only,5525,38,0.0069
+big,5,XII Footwear and headgear,neither,81016,13,0.0002
+big,5,XII Footwear and headgear,related only,6142,1,0.0002
+big,5,XIII Stone ceramics and glass,both,22955,333,0.0145
+big,5,XIII Stone ceramics and glass,nascent only,11071,116,0.0105
+big,5,XIII Stone ceramics and glass,neither,197733,26,0.0001
+big,5,XIII Stone ceramics and glass,related only,15655,22,0.0014
+big,5,XIV Precious stones and metals,both,5330,204,0.0383
+big,5,XIV Precious stones and metals,nascent only,5260,111,0.0211
+big,5,XIV Precious stones and metals,neither,75360,50,0.0007
+big,5,XIV Precious stones and metals,related only,5881,19,0.0032
+big,5,XV Base metals,both,65731,1121,0.0171
+big,5,XV Base metals,nascent only,38604,516,0.0134
+big,5,XV Base metals,neither,642187,318,0.0005
+big,5,XV Base metals,related only,43422,116,0.0027
+big,5,XVI Machinery and electrical,both,63499,1324,0.0209
+big,5,XVI Machinery and electrical,nascent only,20577,153,0.0074
+big,5,XVI Machinery and electrical,neither,542892,40,0.0001
+big,5,XVI Machinery and electrical,related only,45522,97,0.0021
+big,5,XVII Vehicles aircraft ships,both,14580,638,0.0438
+big,5,XVII Vehicles aircraft ships,nascent only,8081,306,0.0379
+big,5,XVII Vehicles aircraft ships,neither,157488,203,0.0013
+big,5,XVII Vehicles aircraft ships,related only,12481,92,0.0074
+big,5,XVIII Instruments clocks musical,both,22887,410,0.0179
+big,5,XVIII Instruments clocks musical,nascent only,7984,71,0.0089
+big,5,XVIII Instruments clocks musical,neither,234358,21,0.0001
+big,5,XVIII Instruments clocks musical,related only,21412,42,0.002
+big,5,XIX Arms and ammunition,both,2317,91,0.0393
+big,5,XIX Arms and ammunition,nascent only,1308,33,0.0252
+big,5,XIX Arms and ammunition,neither,29779,8,0.0003
+big,5,XIX Arms and ammunition,related only,2096,10,0.0048
+big,5,XX Miscellaneous manufactures,both,15940,172,0.0108
+big,5,XX Miscellaneous manufactures,nascent only,7032,15,0.0021
+big,5,XX Miscellaneous manufactures,neither,128809,7,0.0001
+big,5,XX Miscellaneous manufactures,related only,10710,5,0.0005
+big,5,XXI Works of art,both,2328,58,0.0249
+big,5,XXI Works of art,nascent only,1908,16,0.0084
+big,5,XXI Works of art,neither,24359,9,0.0004
+big,5,XXI Works of art,related only,2430,7,0.0029
+big,10,All products,both,419832,16671,0.0397
+big,10,All products,nascent only,257398,5636,0.0219
+big,10,All products,neither,3996339,3035,0.0008
+big,10,All products,related only,307926,1542,0.005
+big,10,I Live animals and animal products,both,13308,622,0.0467
+big,10,I Live animals and animal products,nascent only,13183,243,0.0184
+big,10,I Live animals and animal products,neither,137617,76,0.0006
+big,10,I Live animals and animal products,related only,11926,87,0.0073
+big,10,II Vegetable products,both,27261,928,0.034
+big,10,II Vegetable products,nascent only,22234,606,0.0273
+big,10,II Vegetable products,neither,247162,236,0.001
+big,10,II Vegetable products,related only,22148,105,0.0047
+big,10,III Fats and oils,both,6733,295,0.0438
+big,10,III Fats and oils,nascent only,4694,145,0.0309
+big,10,III Fats and oils,neither,71519,74,0.001
+big,10,III Fats and oils,related only,6435,20,0.0031
+big,10,IV Prepared foodstuffs beverages tobacco,both,22685,936,0.0413
+big,10,IV Prepared foodstuffs beverages tobacco,nascent only,16795,434,0.0258
+big,10,IV Prepared foodstuffs beverages tobacco,neither,170498,95,0.0006
+big,10,IV Prepared foodstuffs beverages tobacco,related only,14157,83,0.0059
+big,10,V Mineral products,both,16298,669,0.041
+big,10,V Mineral products,nascent only,16858,705,0.0418
+big,10,V Mineral products,neither,220790,593,0.0027
+big,10,V Mineral products,related only,14898,112,0.0075
+big,10,VI Chemicals,both,53995,1914,0.0354
+big,10,VI Chemicals,nascent only,28818,688,0.0239
+big,10,VI Chemicals,neither,578878,414,0.0007
+big,10,VI Chemicals,related only,46398,158,0.0034
+big,10,VII Plastics and rubber,both,16451,733,0.0446
+big,10,VII Plastics and rubber,nascent only,8222,159,0.0193
+big,10,VII Plastics and rubber,neither,136444,46,0.0003
+big,10,VII Plastics and rubber,related only,10801,28,0.0026
+big,10,VIII Hides leather and furskins,both,6750,161,0.0239
+big,10,VIII Hides leather and furskins,nascent only,7415,57,0.0077
+big,10,VIII Hides leather and furskins,neither,66246,51,0.0008
+big,10,VIII Hides leather and furskins,related only,4051,25,0.0062
+big,10,IX Wood and articles of wood,both,10472,379,0.0362
+big,10,IX Wood and articles of wood,nascent only,6683,141,0.0211
+big,10,IX Wood and articles of wood,neither,84661,33,0.0004
+big,10,IX Wood and articles of wood,related only,5937,11,0.0019
+big,10,X Pulp and paper,both,15390,600,0.039
+big,10,X Pulp and paper,nascent only,7682,139,0.0181
+big,10,X Pulp and paper,neither,132132,111,0.0008
+big,10,X Pulp and paper,related only,9167,47,0.0051
+big,10,XI Textiles and apparel,both,52993,1379,0.026
+big,10,XI Textiles and apparel,nascent only,38819,537,0.0138
+big,10,XI Textiles and apparel,neither,474566,216,0.0005
+big,10,XI Textiles and apparel,related only,30581,87,0.0028
+big,10,XII Footwear and headgear,both,7656,117,0.0153
+big,10,XII Footwear and headgear,nascent only,4485,47,0.0105
+big,10,XII Footwear and headgear,neither,64285,20,0.0003
+big,10,XII Footwear and headgear,related only,4628,4,0.0009
+big,10,XIII Stone ceramics and glass,both,18013,675,0.0375
+big,10,XIII Stone ceramics and glass,nascent only,9089,184,0.0202
+big,10,XIII Stone ceramics and glass,neither,156566,51,0.0003
+big,10,XIII Stone ceramics and glass,related only,12250,47,0.0038
+big,10,XIV Precious stones and metals,both,4223,242,0.0573
+big,10,XIV Precious stones and metals,nascent only,4255,127,0.0298
+big,10,XIV Precious stones and metals,neither,59671,56,0.0009
+big,10,XIV Precious stones and metals,related only,4616,37,0.008
+big,10,XV Base metals,both,51892,2102,0.0405
+big,10,XV Base metals,nascent only,30786,724,0.0235
+big,10,XV Base metals,neither,509445,539,0.0011
+big,10,XV Base metals,related only,34177,203,0.0059
+big,10,XVI Machinery and electrical,both,50103,2595,0.0518
+big,10,XVI Machinery and electrical,nascent only,16376,233,0.0142
+big,10,XVI Machinery and electrical,neither,430068,75,0.0002
+big,10,XVI Machinery and electrical,related only,36686,220,0.006
+big,10,XVII Vehicles aircraft ships,both,11552,918,0.0795
+big,10,XVII Vehicles aircraft ships,nascent only,6317,294,0.0465
+big,10,XVII Vehicles aircraft ships,neither,125063,278,0.0022
+big,10,XVII Vehicles aircraft ships,related only,9813,140,0.0143
+big,10,XVIII Instruments clocks musical,both,17772,801,0.0451
+big,10,XVIII Instruments clocks musical,nascent only,6337,88,0.0139
+big,10,XVIII Instruments clocks musical,neither,185833,32,0.0002
+big,10,XVIII Instruments clocks musical,related only,17329,76,0.0044
+big,10,XIX Arms and ammunition,both,1856,130,0.07
+big,10,XIX Arms and ammunition,nascent only,1051,43,0.0409
+big,10,XIX Arms and ammunition,neither,23662,9,0.0004
+big,10,XIX Arms and ammunition,related only,1596,18,0.0113
+big,10,XX Miscellaneous manufactures,both,12528,397,0.0317
+big,10,XX Miscellaneous manufactures,nascent only,5723,27,0.0047
+big,10,XX Miscellaneous manufactures,neither,101980,14,0.0001
+big,10,XX Miscellaneous manufactures,related only,8467,23,0.0027
+big,10,XXI Works of art,both,1901,78,0.041
+big,10,XXI Works of art,nascent only,1576,15,0.0095
+big,10,XXI Works of art,neither,19253,16,0.0008
+big,10,XXI Works of art,related only,1865,11,0.0059
+growth,5,All products,both,532325,10956,0.0206
+growth,5,All products,nascent only,320646,4371,0.0136
+growth,5,All products,neither,5041720,2007,0.0004
+growth,5,All products,related only,389834,1205,0.0031
+growth,5,I Live animals and animal products,both,17029,320,0.0188
+growth,5,I Live animals and animal products,nascent only,16514,212,0.0128
+growth,5,I Live animals and animal products,neither,173313,43,0.0002
+growth,5,I Live animals and animal products,related only,15071,15,0.001
+growth,5,II Vegetable products,both,35059,392,0.0112
+growth,5,II Vegetable products,nascent only,27880,259,0.0093
+growth,5,II Vegetable products,neither,310983,58,0.0002
+growth,5,II Vegetable products,related only,27987,50,0.0018
+growth,5,III Fats and oils,both,8592,100,0.0116
+growth,5,III Fats and oils,nascent only,5964,44,0.0074
+growth,5,III Fats and oils,neither,90030,20,0.0002
+growth,5,III Fats and oils,related only,8116,14,0.0017
+growth,5,IV Prepared foodstuffs beverages tobacco,both,28947,531,0.0183
+growth,5,IV Prepared foodstuffs beverages tobacco,nascent only,21232,257,0.0121
+growth,5,IV Prepared foodstuffs beverages tobacco,neither,214721,66,0.0003
+growth,5,IV Prepared foodstuffs beverages tobacco,related only,17720,49,0.0028
+growth,5,V Mineral products,both,20549,489,0.0238
+growth,5,V Mineral products,nascent only,21257,619,0.0291
+growth,5,V Mineral products,neither,278096,434,0.0016
+growth,5,V Mineral products,related only,19184,160,0.0083
+growth,5,VI Chemicals,both,68154,1007,0.0148
+growth,5,VI Chemicals,nascent only,35950,385,0.0107
+growth,5,VI Chemicals,neither,730516,165,0.0002
+growth,5,VI Chemicals,related only,58722,86,0.0015
+growth,5,VII Plastics and rubber,both,20904,579,0.0277
+growth,5,VII Plastics and rubber,nascent only,10329,240,0.0232
+growth,5,VII Plastics and rubber,neither,172077,86,0.0005
+growth,5,VII Plastics and rubber,related only,13452,19,0.0014
+growth,5,VIII Hides leather and furskins,both,8370,58,0.0069
+growth,5,VIII Hides leather and furskins,nascent only,9156,32,0.0035
+growth,5,VIII Hides leather and furskins,neither,83825,16,0.0002
+growth,5,VIII Hides leather and furskins,related only,5172,6,0.0012
+growth,5,IX Wood and articles of wood,both,13176,189,0.0143
+growth,5,IX Wood and articles of wood,nascent only,8346,103,0.0123
+growth,5,IX Wood and articles of wood,neither,106775,8,0.0001
+growth,5,IX Wood and articles of wood,related only,7605,2,0.0003
+growth,5,X Pulp and paper,both,19518,300,0.0154
+growth,5,X Pulp and paper,nascent only,9617,44,0.0046
+growth,5,X Pulp and paper,neither,166647,43,0.0003
+growth,5,X Pulp and paper,related only,11505,14,0.0012
+growth,5,XI Textiles and apparel,both,66778,578,0.0087
+growth,5,XI Textiles and apparel,nascent only,47051,346,0.0074
+growth,5,XI Textiles and apparel,neither,600756,84,0.0001
+growth,5,XI Textiles and apparel,related only,39549,24,0.0006
+growth,5,XII Footwear and headgear,both,9682,83,0.0086
+growth,5,XII Footwear and headgear,nascent only,5525,47,0.0085
+growth,5,XII Footwear and headgear,neither,81016,5,0.0001
+growth,5,XII Footwear and headgear,related only,6142,0,0.0
+growth,5,XIII Stone ceramics and glass,both,22955,162,0.0071
+growth,5,XIII Stone ceramics and glass,nascent only,11071,42,0.0038
+growth,5,XIII Stone ceramics and glass,neither,197733,5,0.0
+growth,5,XIII Stone ceramics and glass,related only,15655,10,0.0006
+growth,5,XIV Precious stones and metals,both,5330,294,0.0552
+growth,5,XIV Precious stones and metals,nascent only,5260,286,0.0544
+growth,5,XIV Precious stones and metals,neither,75360,183,0.0024
+growth,5,XIV Precious stones and metals,related only,5881,65,0.0111
+growth,5,XV Base metals,both,65731,1223,0.0186
+growth,5,XV Base metals,nascent only,38604,626,0.0162
+growth,5,XV Base metals,neither,642187,255,0.0004
+growth,5,XV Base metals,related only,43422,94,0.0022
+growth,5,XVI Machinery and electrical,both,63499,2828,0.0445
+growth,5,XVI Machinery and electrical,nascent only,20577,376,0.0183
+growth,5,XVI Machinery and electrical,neither,542892,175,0.0003
+growth,5,XVI Machinery and electrical,related only,45522,347,0.0076
+growth,5,XVII Vehicles aircraft ships,both,14580,905,0.0621
+growth,5,XVII Vehicles aircraft ships,nascent only,8081,309,0.0382
+growth,5,XVII Vehicles aircraft ships,neither,157488,324,0.0021
+growth,5,XVII Vehicles aircraft ships,related only,12481,203,0.0163
+growth,5,XVIII Instruments clocks musical,both,22887,587,0.0256
+growth,5,XVIII Instruments clocks musical,nascent only,7984,95,0.0119
+growth,5,XVIII Instruments clocks musical,neither,234358,12,0.0001
+growth,5,XVIII Instruments clocks musical,related only,21412,26,0.0012
+growth,5,XIX Arms and ammunition,both,2317,30,0.0129
+growth,5,XIX Arms and ammunition,nascent only,1308,5,0.0038
+growth,5,XIX Arms and ammunition,neither,29779,2,0.0001
+growth,5,XIX Arms and ammunition,related only,2096,6,0.0029
+growth,5,XX Miscellaneous manufactures,both,15940,256,0.0161
+growth,5,XX Miscellaneous manufactures,nascent only,7032,31,0.0044
+growth,5,XX Miscellaneous manufactures,neither,128809,19,0.0001
+growth,5,XX Miscellaneous manufactures,related only,10710,11,0.001
+growth,5,XXI Works of art,both,2328,45,0.0193
+growth,5,XXI Works of art,nascent only,1908,13,0.0068
+growth,5,XXI Works of art,neither,24359,4,0.0002
+growth,5,XXI Works of art,related only,2430,4,0.0016
+growth,10,All products,both,419832,19822,0.0472
+growth,10,All products,nascent only,257398,6308,0.0245
+growth,10,All products,neither,3996339,3730,0.0009
+growth,10,All products,related only,307926,2415,0.0078
+growth,10,I Live animals and animal products,both,13308,636,0.0478
+growth,10,I Live animals and animal products,nascent only,13183,329,0.025
+growth,10,I Live animals and animal products,neither,137617,101,0.0007
+growth,10,I Live animals and animal products,related only,11926,62,0.0052
+growth,10,II Vegetable products,both,27261,758,0.0278
+growth,10,II Vegetable products,nascent only,22234,397,0.0179
+growth,10,II Vegetable products,neither,247162,159,0.0006
+growth,10,II Vegetable products,related only,22148,99,0.0045
+growth,10,III Fats and oils,both,6733,184,0.0273
+growth,10,III Fats and oils,nascent only,4694,66,0.0141
+growth,10,III Fats and oils,neither,71519,29,0.0004
+growth,10,III Fats and oils,related only,6435,27,0.0042
+growth,10,IV Prepared foodstuffs beverages tobacco,both,22685,1210,0.0533
+growth,10,IV Prepared foodstuffs beverages tobacco,nascent only,16795,529,0.0315
+growth,10,IV Prepared foodstuffs beverages tobacco,neither,170498,144,0.0008
+growth,10,IV Prepared foodstuffs beverages tobacco,related only,14157,124,0.0088
+growth,10,V Mineral products,both,16298,630,0.0387
+growth,10,V Mineral products,nascent only,16858,739,0.0438
+growth,10,V Mineral products,neither,220790,713,0.0032
+growth,10,V Mineral products,related only,14898,214,0.0144
+growth,10,VI Chemicals,both,53995,1972,0.0365
+growth,10,VI Chemicals,nascent only,28818,609,0.0211
+growth,10,VI Chemicals,neither,578878,359,0.0006
+growth,10,VI Chemicals,related only,46398,197,0.0042
+growth,10,VII Plastics and rubber,both,16451,1307,0.0794
+growth,10,VII Plastics and rubber,nascent only,8222,426,0.0518
+growth,10,VII Plastics and rubber,neither,136444,200,0.0015
+growth,10,VII Plastics and rubber,related only,10801,72,0.0067
+growth,10,VIII Hides leather and furskins,both,6750,105,0.0156
+growth,10,VIII Hides leather and furskins,nascent only,7415,35,0.0047
+growth,10,VIII Hides leather and furskins,neither,66246,40,0.0006
+growth,10,VIII Hides leather and furskins,related only,4051,9,0.0022
+growth,10,IX Wood and articles of wood,both,10472,355,0.0339
+growth,10,IX Wood and articles of wood,nascent only,6683,177,0.0265
+growth,10,IX Wood and articles of wood,neither,84661,19,0.0002
+growth,10,IX Wood and articles of wood,related only,5937,11,0.0019
+growth,10,X Pulp and paper,both,15390,661,0.0429
+growth,10,X Pulp and paper,nascent only,7682,101,0.0131
+growth,10,X Pulp and paper,neither,132132,61,0.0005
+growth,10,X Pulp and paper,related only,9167,29,0.0032
+growth,10,XI Textiles and apparel,both,52993,1095,0.0207
+growth,10,XI Textiles and apparel,nascent only,38819,540,0.0139
+growth,10,XI Textiles and apparel,neither,474566,155,0.0003
+growth,10,XI Textiles and apparel,related only,30581,48,0.0016
+growth,10,XII Footwear and headgear,both,7656,167,0.0218
+growth,10,XII Footwear and headgear,nascent only,4485,83,0.0185
+growth,10,XII Footwear and headgear,neither,64285,35,0.0005
+growth,10,XII Footwear and headgear,related only,4628,4,0.0009
+growth,10,XIII Stone ceramics and glass,both,18013,353,0.0196
+growth,10,XIII Stone ceramics and glass,nascent only,9089,92,0.0101
+growth,10,XIII Stone ceramics and glass,neither,156566,10,0.0001
+growth,10,XIII Stone ceramics and glass,related only,12250,27,0.0022
+growth,10,XIV Precious stones and metals,both,4223,306,0.0725
+growth,10,XIV Precious stones and metals,nascent only,4255,302,0.071
+growth,10,XIV Precious stones and metals,neither,59671,286,0.0048
+growth,10,XIV Precious stones and metals,related only,4616,94,0.0204
+growth,10,XV Base metals,both,51892,2188,0.0422
+growth,10,XV Base metals,nascent only,30786,841,0.0273
+growth,10,XV Base metals,neither,509445,524,0.001
+growth,10,XV Base metals,related only,34177,173,0.0051
+growth,10,XVI Machinery and electrical,both,50103,4890,0.0976
+growth,10,XVI Machinery and electrical,nascent only,16376,524,0.032
+growth,10,XVI Machinery and electrical,neither,430068,366,0.0009
+growth,10,XVI Machinery and electrical,related only,36686,758,0.0207
+growth,10,XVII Vehicles aircraft ships,both,11552,1256,0.1087
+growth,10,XVII Vehicles aircraft ships,nascent only,6317,331,0.0524
+growth,10,XVII Vehicles aircraft ships,neither,125063,433,0.0035
+growth,10,XVII Vehicles aircraft ships,related only,9813,312,0.0318
+growth,10,XVIII Instruments clocks musical,both,17772,1135,0.0639
+growth,10,XVIII Instruments clocks musical,nascent only,6337,134,0.0211
+growth,10,XVIII Instruments clocks musical,neither,185833,49,0.0003
+growth,10,XVIII Instruments clocks musical,related only,17329,88,0.0051
+growth,10,XIX Arms and ammunition,both,1856,47,0.0253
+growth,10,XIX Arms and ammunition,nascent only,1051,9,0.0086
+growth,10,XIX Arms and ammunition,neither,23662,2,0.0001
+growth,10,XIX Arms and ammunition,related only,1596,10,0.0063
+growth,10,XX Miscellaneous manufactures,both,12528,517,0.0413
+growth,10,XX Miscellaneous manufactures,nascent only,5723,36,0.0063
+growth,10,XX Miscellaneous manufactures,neither,101980,37,0.0004
+growth,10,XX Miscellaneous manufactures,related only,8467,51,0.006
+growth,10,XXI Works of art,both,1901,50,0.0263
+growth,10,XXI Works of art,nascent only,1576,8,0.0051
+growth,10,XXI Works of art,neither,19253,8,0.0004
+growth,10,XXI Works of art,related only,1865,6,0.0032

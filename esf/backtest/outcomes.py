@@ -38,16 +38,18 @@ log = logging.getLogger(__name__)
 CLASSIFICATIONS = {"hs92": "atlas_hist_hs92_6", "hs12": "atlas_hist_hs12_6"}
 
 
-def load_families() -> pl.DataFrame:
-    fam = pl.read_csv(SEEDS_DIR / "backtest_families.csv", infer_schema=False)
-    if fam.select("classification", "hs_code").is_duplicated().any():
-        raise ValueError("duplicate HS code in backtest_families.csv")
+def load_families(seed: str = "backtest_families.csv") -> pl.DataFrame:
+    """A family seed (seeds/<seed>). An HS code may appear in several families (a chain step's
+    output is the next step's input), but only once within a family."""
+    fam = pl.read_csv(SEEDS_DIR / seed, infer_schema=False)
+    if fam.select("family", "classification", "hs_code").is_duplicated().any():
+        raise ValueError(f"duplicate HS code within a family in {seed}")
     bad = fam.filter(~pl.col("hs_code").str.len_chars().is_in([2, 4, 6]))
     if bad.height:
         raise ValueError(f"HS codes must have 2, 4 or 6 digits: {bad['hs_code'].to_list()}")
     unknown = set(fam["classification"]) - set(CLASSIFICATIONS)
     if unknown:
-        raise ValueError(f"unknown classification(s) {sorted(unknown)} in backtest_families.csv")
+        raise ValueError(f"unknown classification(s) {sorted(unknown)} in {seed}")
     mixed = fam.group_by("family").agg(pl.col("classification").n_unique().alias("n")) \
                .filter(pl.col("n") > 1)
     if mixed.height:
@@ -61,13 +63,14 @@ def family_exports(cpy6: pl.LazyFrame, families: pl.DataFrame) -> pl.DataFrame:
     cpy6 has columns country_iso3_code, product_code, year, export_value, all in the families'
     one classification.
 
-    A family code of 2 or 4 digits covers every 6-digit code under it. Each 6-digit code may
-    belong to one family code only (checked), so nothing is counted twice.
+    A family code of 2 or 4 digits covers every 6-digit code under it. Within a family, each
+    6-digit code may belong to one family code only (checked), so nothing is counted twice; it
+    may belong to several families.
     """
     codes = cpy6.select(pl.col("product_code").alias("hs6")).unique().collect()
     pairs = codes.join(families.select("family", "role", "hs_code"), how="cross").filter(
         pl.col("hs6").str.starts_with(pl.col("hs_code")))
-    dup = pairs.filter(pl.col("hs6").is_duplicated())
+    dup = pairs.filter(pl.struct("hs6", "family").is_duplicated())
     if dup.height:
         raise ValueError(f"6-digit codes in more than one family code: {dup.head(5).to_dicts()}")
     mapping = pairs.select("hs6", "family", "role")
@@ -127,17 +130,21 @@ def first_booms(out: pl.DataFrame, h: int, flag: str = "boom") -> pl.DataFrame:
                .sort("family", "role", "first_base_year", "iso3"))
 
 
-def run() -> dict[str, Path]:
-    cfg = settings()["backtest"]
-    p = paths()
-    families = load_families()
+def seed_exports(families: pl.DataFrame, parquet_dir: Path) -> pl.DataFrame:
+    """family_exports for a seed, each family from its own classification's 6-digit file."""
     parts = []
     for cls, sub in families.group_by("classification", maintain_order=True):
-        cpy6 = pl.scan_parquet(p.parquet / CLASSIFICATIONS[cls[0]] / "data.parquet").select(
+        cpy6 = pl.scan_parquet(parquet_dir / CLASSIFICATIONS[cls[0]] / "data.parquet").select(
             "country_iso3_code", pl.col(f"product_{cls[0]}_code").alias("product_code"),
             "year", "export_value")
         parts.append(family_exports(cpy6, sub))
-    series = pl.concat(parts)
+    return pl.concat(parts)
+
+
+def run() -> dict[str, Path]:
+    cfg = settings()["backtest"]
+    p = paths()
+    series = seed_exports(load_families(), p.parquet)
     out = outcomes(series, [int(h) for h in cfg["horizons"]], cfg["boom"])
     h = int(cfg["boom"]["horizon_years"])
     booms = pl.concat([first_booms(out, h, f).with_columns(definition=pl.lit(name))
