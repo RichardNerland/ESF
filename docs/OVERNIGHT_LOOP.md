@@ -109,3 +109,11 @@ after six rounds.
   2.6 (0.6-5.0). Earlier figures of 2 to 2.5 in this log are therefore flattering.
 - The model is now code (`esf/backtest/booms.py`), learns on the long history, and ranks today's
   exports on customs codes in two lists: established (0.1% to 1% of the world market) and early.
+
+### Held-back test, written before running it
+Model: `esf/backtest/booms.py` as committed, fitted for each year T only on countries not held back
+and on years up to T-11. Pool: held-back countries that pass the same screens. Main measure:
+lasting booms among the top 10 each year (at most 2 per country, 2 per product) against chance,
+with a 90% range from resampling countries. Four results, all reported: African held-back
+countries on old codes 1980-2013 and on customs codes 2000-2013; and all held-back poor countries
+on the same two. The ranking counts as better than chance only if the range excludes 1. One run.
