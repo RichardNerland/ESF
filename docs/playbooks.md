@@ -1,4 +1,4 @@
-# How export booms started: six playbooks
+# How export booms started: seven playbooks
 
 Built from 52 booms in Japan, Taiwan, South Korea, China, South-East Asia, South Asia, Latin
 America and Mauritius, each paired with a similar case that failed or stalled. Large plants and
@@ -7,7 +7,7 @@ multinational-led industries are included on purpose.
 The cases were chosen knowing how they ended, so a pattern here is an idea, not a proven rule.
 Where we could test a pattern on 1962-2024 trade data for all countries, the result is given.
 
-## What holds across all six
+## What holds across the first six
 
 - **The leader at the start often lost.** In 18 of 52 pairs the failure began level or ahead.
 - **A foreign customer or maker usually came first.** Skill arrived with the order.
@@ -82,6 +82,20 @@ Taiwan (computers, bicycles); South Korea (plywood, clothing); Malaysia (gloves)
 - **Catalyst:** a non-profit or agency runs the first farm or plant. Fundacion Chile bought Domsea in 1981,
   ran it and sold it.
 - **Outsider's role:** this one directly. It is the closest match to a mission-driven founder.
+
+## 7. Sell first, then make it next door
+*Ghana, Kenya, Tanzania, Zambia, Senegal (ceramic tiles); Ghana, Kenya, Zambia (diapers)*
+
+- **Context:** bulky or low-value goods that cost a lot to ship from Asia, a regional market with an
+  import tariff, and duty-free sales to neighbours.
+- **Catalyst:** a trading house that already sells the imported product through its own dealers starts
+  making it locally. Keda and Sunda did this for tiles; Softcare, from the same group, for diapers.
+- **How far it goes:** importers recorded Ghana's tiles rising from $30M in 2018 to $158M in 2023.
+- **What ends it:** the same firm opens a plant in its best export market, or a neighbour adds duties.
+  Keda opened in Cote d'Ivoire, Ghana's largest tile market, in September 2025. South Africa put
+  provisional duties on tiles from Zambia, Zimbabwe and Mozambique in July 2026.
+- **Outsider's role:** small. The firms move quickly without help. The pattern to copy is the order of
+  steps: build the sales network before the factory.
 
 **A special case:** Indonesia banned raw exports to force plywood and stainless steel processing. It worked
 from a dominant share of tropical logs and the largest nickel reserves. It is not a general recipe.
