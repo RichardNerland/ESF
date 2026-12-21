@@ -84,3 +84,15 @@ after six rounds.
   in Africa. Product and position signals do best: 56 booms in 850 picks against 23 by chance, 29
   distinct. This is the v2 ranking. All seven of v1's strongest contenders came out weaker when
   attacked, so round 2 mixes hidden low-ranked decoys with v2's top 12 to test the reviewers.
+
+### Round 2 (in progress)
+- **19 more case histories, from nine South-East Asian countries: 52 booms in all, each with a
+  matched failure.** In 18 of the 52 the failure started level or ahead.
+- **Tested and rejected: "a duty on the leading exporter opens the door".** All US and EU antidumping
+  cases, 1996-2013, on products where the targets held 10% or more of world exports. Small poor
+  exporters tripled their share and added $25M in 6.3% of cases after a duty, 6.5% after a case that
+  was dropped, and 4.6% in sibling products never investigated. The case marks an industry on the
+  move; the duty adds nothing measurable. In Africa: 1.7%, 3.0% and 1.1%, on 20, 19 and 303 hits.
+- **1959-61 tables transcribed**: Korea 1959-60 and 13 African territories in 1961, checked against
+  printed totals. Item lists are partial, and Uganda and Kenya do not line up with the 1962 data,
+  so they are context, not part of the ranking test.
