@@ -32,3 +32,16 @@ after six rounds.
 - **Small take-offs are barely predictable in Africa** (1.2 times chance).
 - **The industries v1 excluded boom most.** Electronics and cars had big booms in 14 to 15% of
   cases across poor countries, clothing in 7%.
+
+### Round 1 (in progress)
+- **The edge is about two times chance, and survives resampling whole countries.** The full signal
+  set scores 2.2 (90% range 1.4-2.8); product and position signals alone 2.5 (1.8-3.3). With at
+  most two products per country, exports of $5M or more and at least a quarter of imports, it is 2.0
+  (1.1-2.7). Many variants were compared, so only the held-back countries give a fair score.
+- **It cannot be read as a probability.** For Africa, cases scored above 20% boomed 5% of the time,
+  against 2.6% for the average case. Use it to sort, not to forecast.
+- **Hits are concentrated** in Egypt, South Africa and Tunisia. Capping products per country spreads
+  them over 15 countries and costs some accuracy.
+- **Tested and rejected:** "already far below its own past peak" does not predict failure.
+- **Tested, small gain:** past booms in the same product group, and recent booms by other poor
+  countries in the same product.
