@@ -70,3 +70,17 @@ after six rounds.
   world market, its share had at least halved within ten years in 43% of African pairs.
   Limits: a gap is not proof the project caused it; most plans expand existing industries, only
   4 projects start new ones; plan summaries almost never name a buyer, so that cannot be tested.
+- **Case histories, 17 from Japan, Taiwan, South Korea and China, each with a matched failure.**
+  A foreign customer or maker moved early in 12. The failure started ahead in 5. Cheap wages, raw
+  materials and an export zone alone did not decide it. Inputs at world prices
+  and export customers (not a reserved home market) recur in the reported reasons.
+- **Tested, holds outside Africa only: a richer neighbour giving up the product.** Over all poor
+  countries big booms rise from 6.4% to 10.8% as richer neighbours give up more of the market.
+  In Africa few neighbours held enough to give up (636 cases of 3 points or more) and those boomed
+  no more often. It adds nothing to the combined ranking.
+- **Booms must now last.** A boom is judged on the median of years 9 to 11 against the median of
+  the three starting years. 83% of African booms measured on single years passed.
+- **Country traits dropped.** Income, size, growth and diversity alone did half as well as chance
+  in Africa. Product and position signals do best: 56 booms in 850 picks against 23 by chance, 29
+  distinct. This is the v2 ranking. All seven of v1's strongest contenders came out weaker when
+  attacked, so round 2 mixes hidden low-ranked decoys with v2's top 12 to test the reviewers.
