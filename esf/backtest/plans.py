@@ -1,17 +1,17 @@
 """Check live plans against the backtest (PRD section 9.5, applied forward).
 
 A plan names a country, the HS92 codes of the product it wants to export (target) and of the raw
-material (raw), and the product family whose history it should be judged against. For the latest
-year of trade data, the plan gets the same four a-priori screens the backtest calibrated, computed
-on its own 6-digit codes rather than the whole family:
+material (raw), and the chain (`family`, a name from seeds/backtest_chains.csv) whose history it
+should be judged against. For the latest year of trade data, the plan gets the same four a-priori
+screens the backtest calibrated, computed on its own 6-digit codes rather than the whole chain:
 
 - feedstock: the country holds >= feedstock_share_min of world exports of the raw codes;
 - nascent:   it holds a share of the target codes in [nascent_min, share_min);
 - peers:     other countries in its region hold >= peer_share_min of the target codes;
 - related:   its Atlas relatedness to the target's 4-digit codes is in the top quarter.
 
-Each screen is shown with the family's historical lift (growth definition, +10 years), and the
-plan with the family's boom rate for the number of screens it passes. The family's attempts log
+Each screen is shown with the chain's historical lift (growth definition, +10 years), and the
+plan with the chain's boom rate for its exact combination of screens. The chain's attempts log
 for the country (failures, claimed vs confirmed stages, conflicting outcomes) is attached.
 
 Plans are private: they are read from data/plans.yaml (gitignored), never from the repo. A plan
@@ -26,6 +26,7 @@ from pathlib import Path
 import polars as pl
 import yaml
 
+from esf.backtest.all_products import CHAIN_LABELS
 from esf.backtest.attempts import FAILED
 from esf.backtest.screens import SCREENS, combo_key
 
@@ -39,6 +40,9 @@ def load_plans(path: Path) -> dict:
         missing = [k for k in REQUIRED if not p.get(k)]
         if missing:
             raise ValueError(f"plan {p.get('id')!r} lacks {missing}")
+        if p["family"] not in CHAIN_LABELS:
+            raise ValueError(f"plan {p['id']}: family {p['family']!r} is not a chain in "
+                             "seeds/backtest_chains.csv")
         if p["kind"] not in ("trade", "non_trade"):
             raise ValueError(f"plan {p['id']}: kind must be trade or non_trade")
         if p["kind"] == "trade" and not (p.get("target_hs92") and p.get("raw_hs92")):
@@ -104,16 +108,14 @@ def plan_screens(plan: dict, cpy6: pl.DataFrame, h4: pl.DataFrame, region_of: di
 
 def family_evidence(family: str, calibration: pl.DataFrame, definition: str = "growth",
                     horizon: int = 10) -> dict:
-    """The family's historical lift per screen and boom rate by number of screens passed."""
+    """The chain's historical lift per screen and boom rate by number of screens passed."""
     cal = calibration.filter((pl.col("family") == family) & (pl.col("definition") == definition)
                              & (pl.col("horizon") == horizon))
-    role = "upgraded" if (cal["role"] == "upgraded").any() else cal["role"].first()
-    cal = cal.filter(pl.col("role") == role)
     pick = lambda screen, value: cal.filter((pl.col("screen") == screen)
                                             & (pl.col("value") == value)).to_dicts()
     lifts = {s: (pick(s, "True") or [{}])[0] for s in SCREENS}
     by_n = {int(r["value"]): r for r in cal.filter(pl.col("screen") == "n_screens").to_dicts()}
-    return {"role": role, "definition": definition, "horizon": horizon,
+    return {"definition": definition, "horizon": horizon,
             "lift": {s: r.get("lift") for s, r in lifts.items()},
             "rate_if_passed": {s: r.get("boom_rate") for s, r in lifts.items()},
             "n_if_passed": {s: r.get("n_country_years") for s, r in lifts.items()},
@@ -123,7 +125,7 @@ def family_evidence(family: str, calibration: pl.DataFrame, definition: str = "g
 
 
 def plan_attempts(plan: dict, attempts: pl.DataFrame) -> dict:
-    """The attempts log for the plan's country and family."""
+    """The attempts log for the plan's country and chain."""
     a = attempts.filter((pl.col("country_iso3") == plan["country"])
                         & (pl.col("family") == plan["family"]))
     rows = (a.sort("start_year", nulls_last=True)
@@ -134,12 +136,12 @@ def plan_attempts(plan: dict, attempts: pl.DataFrame) -> dict:
             "n_conflict": int(a["outcome_conflict"].sum()), "rows": rows}
 
 
-def combo_evidence(family: str, role: str, flags: dict[str, bool], combos: pl.DataFrame,
+def combo_evidence(family: str, flags: dict[str, bool], combos: pl.DataFrame,
                    definition: str = "growth") -> dict:
-    """Historical boom rate for the plan's exact combination of screens, in its family."""
+    """Historical boom rate for the plan's exact combination of screens, in its chain."""
     key = combo_key(flags)
-    r = combos.filter((pl.col("family") == family) & (pl.col("role") == role)
-                      & (pl.col("definition") == definition) & (pl.col("combo") == key))
+    r = combos.filter((pl.col("family") == family) & (pl.col("combo") == key)
+                      & (pl.col("definition") == definition))
     if r.height == 0:
         return {"combo": key, "n_country_years": 0, "n_booms": 0, "boom_rate": None}
     return {"combo": key, **r.select("n_country_years", "n_booms", "boom_rate").row(0, named=True)}
@@ -151,9 +153,10 @@ def evaluate(plans_doc: dict, cpy6: pl.DataFrame, h4: pl.DataFrame, region_of: d
     out = []
     for p in plans_doc["plans"]:
         ev = family_evidence(p["family"], calibration)
-        res = {"plan": p, "attempts": plan_attempts(p, attempts), "evidence": ev}
+        res = {"plan": p, "attempts": plan_attempts(p, attempts), "evidence": ev,
+               "evidence_big": family_evidence(p["family"], calibration, "big")}
         if p["kind"] == "trade":
             res["screens"] = plan_screens(p, cpy6, h4, region_of, cfg)
-            res["combo"] = combo_evidence(p["family"], ev["role"], res["screens"]["flags"], combos)
+            res["combo"] = combo_evidence(p["family"], res["screens"]["flags"], combos)
         out.append(res)
     return out

@@ -168,10 +168,10 @@ atlas_history:
     atlas_hist_country: {dataset: classifications, file: location_country.csv}
 
 backtest:
-  # PRD section 9. Outcomes from atlas_hist_hs92_6 (esf/backtest/outcomes.py).
+  # PRD section 9. Outcomes from atlas_hist_hs92_6 (esf/backtest/all_products.py).
   horizons: [5, 10]
   boom:
-    horizon_years: 10        # the horizon reported in reports/backtest_booms_pilot.csv
+    horizon_years: 10        # the horizon reported in reports/backtest_chains_booms.csv
     share_min: 0.01          # at t+h the country holds at least 1% of world exports
     share_multiple: 3.0      # ... and at least 3x its share at t
     share_floor: 0.001       # share at t is floored at 0.1% so tiny bases don't all boom

@@ -188,3 +188,8 @@ def test_claimed_stage_and_outcome_conflict():
 def test_unknown_source_type_has_no_evidence_class():
     with pytest.raises(ValueError, match="evidence class"):
         A.evidence_of("search_blog")
+
+
+def test_family_rules_name_real_chains():
+    rules = pl.read_csv(A.SEEDS_DIR / "dfi_family_rules.csv")
+    assert set(rules["family"]) == set(A.load_families()["family"])

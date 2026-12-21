@@ -59,14 +59,6 @@ def test_boom_needs_share_level_growth_and_value():
     assert set(first["iso3"]) == {"VNM", "GHA"}
 
 
-def test_seed_families_are_valid():
-    fam = outcomes.load_families()
-    assert {"nuts", "fruit", "wood", "cashew"} <= set(fam["family"])
-    cashew = fam.filter(pl.col("family") == "cashew")
-    assert set(cashew["classification"]) == {"hs12"}
-    assert dict(zip(cashew["hs_code"], cashew["role"])) == {"080131": "raw", "080132": "upgraded"}
-
-
 def test_growth_boom_counts_real_growth_below_one_percent():
     # Gabon-like: sawnwood $182M -> $794M, share 0.17% -> 0.39%: not big, but growth
     s = _series([
@@ -87,7 +79,7 @@ def test_growth_boom_counts_real_growth_below_one_percent():
 
 
 def test_family_may_not_mix_classifications(tmp_path, monkeypatch):
-    seed = tmp_path / "backtest_families.csv"
+    seed = tmp_path / "backtest_chains.csv"
     seed.write_text("family,classification,hs_code,role,name,note\n"
                     "a,hs92,080130,raw,x,\na,hs12,080132,upgraded,y,\n")
     monkeypatch.setattr(outcomes, "SEEDS_DIR", tmp_path)

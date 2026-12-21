@@ -1,7 +1,7 @@
-"""The ESF evidence site (PRD section 9.7): backtest findings, the attempts log, the scoping
-checklist, and checks of the team's current plans, in one static page.
+"""The ESF evidence site (PRD section 9.7): backtest findings across all products and chains, the
+attempts log, the scoping checklist, and checks of the team's current plans, in one static page.
 
-Python assembles everything into data/site/data.json (summary tables, family series, plans) and
+Python assembles everything into data/site/data.json (summary tables, chain series, plans) and
 data/site/attempts.json (the attempts log); data/site/index.html is the page template
 (esf/backtest/site_template.html) that renders them. No build step and no dependencies.
 
@@ -23,15 +23,15 @@ from pathlib import Path
 import polars as pl
 
 from esf.backtest import plans as P
+from esf.backtest.all_products import CHAIN_LABELS
 from esf.backtest.attempts import FAILED
-from esf.backtest.outcomes import load_families
 from esf.backtest.screens import SCREENS
 from esf.config import REPO_ROOT, paths, settings
 
 log = logging.getLogger(__name__)
 
 TEMPLATE = Path(__file__).with_name("site_template.html")
-FAMILIES = ["fruit", "nuts", "wood", "cashew"]
+RAW_LIFT_MATTERS = 1.5    # ask for supply evidence where a raw base raised the odds this much
 SCREEN_LABELS = {"feedstock": "Raw-material exporter", "nascent": "Already exports a little",
                  "peers": "Regional peers export it", "related": "Highly related (Atlas)"}
 
@@ -77,7 +77,7 @@ def md_to_html(md: str) -> str:
 
 def plan_questions(res: dict, cfg: dict) -> list[dict]:
     """What the backtest says to check next for one plan: [{text, ref}] (ref = checklist
-    section). Generic rules on the plan's screens, family and attempts."""
+    section). General rules on the plan's screens, its chain's history and its attempts."""
     p, a, q = res["plan"], res["attempts"], []
     if p["kind"] == "non_trade":
         q.append({"text": "Not a traded good, so the trade screens do not apply. Test buyer "
@@ -99,17 +99,22 @@ def plan_questions(res: dict, cfg: dict) -> list[dict]:
             q.append({"text": f"Exports in these codes went from ${recent[0] / 1e6:.1f}M to "
                               f"${recent[-1] / 1e6:.1f}M over the last five years. Check how "
                               "much of that is your product.", "ref": 1})
-        if not s["flags"]["feedstock"] and p["family"] in ("fruit", "nuts", "cashew"):
-            q.append({"text": "No raw-material base shows in trade data. Show the supply exists "
-                              "at the volume needed (harvests, named suppliers).", "ref": 2})
-        if p["family"] == "wood":
-            q.append({"text": "In wood, a log base predicts only modest growth. Size the case to "
-                              "growth of a few hundred million dollars, not a world-share jump.",
-                      "ref": 2})
+        raw, big = res["evidence"], res["evidence_big"]
+        lift = raw["lift"]["feedstock"]
+        if not s["flags"]["feedstock"] and lift is not None and lift >= RAW_LIFT_MATTERS:
+            q.append({"text": "No raw-material base shows in trade data. In this chain, "
+                              f"countries with one boomed at {lift:.1f} times the base rate. "
+                              "Show the supply exists at the volume needed (harvests, named "
+                              "suppliers).", "ref": 2})
+        if big["n_if_passed"]["feedstock"] and big["rate_if_passed"]["feedstock"] == 0:
+            q.append({"text": f"None of the {big['n_if_passed']['feedstock']} past country-years "
+                              "with a raw-material base in this chain reached 1% of world trade "
+                              "and tripled its share within 10 years. Size the case to growth, "
+                              "not a world-share jump.", "ref": 7})
         if p.get("code_note"):
             q.append({"text": p["code_note"], "ref": 1})
     if a["n_failed"]:
-        q.append({"text": f"{a['n_failed']} documented failure(s) in this country and family. "
+        q.append({"text": f"{a['n_failed']} documented failure(s) in this country and chain. "
                           "The pitch should say why this attempt is different.", "ref": 6})
     if a["n_claimed"]:
         q.append({"text": f"{a['n_claimed']} of {a['n']} logged attempts here rest on claims "
@@ -120,59 +125,57 @@ def plan_questions(res: dict, cfg: dict) -> list[dict]:
     return q
 
 
-def lift_matrix(cal: pl.DataFrame, definition: str, horizon: int = 10) -> list[dict]:
-    rows = []
-    for fam in FAMILIES:
-        c = cal.filter((pl.col("family") == fam) & (pl.col("definition") == definition)
-                       & (pl.col("horizon") == horizon))
-        if c.height == 0:
-            continue
-        role = "upgraded" if (c["role"] == "upgraded").any() else c["role"].first()
-        c = c.filter((pl.col("role") == role) & (pl.col("value") == "True"))
-        for r in c.filter(pl.col("screen").is_in(SCREENS)).iter_rows(named=True):
-            rows.append({"family": fam, "screen": r["screen"], "lift": r["lift"],
-                         "rate": r["boom_rate"], "base": r["base_rate"],
-                         "n": r["n_country_years"], "booms": r["n_booms"]})
-    return rows
+def chain_blocks(t: dict) -> list[dict]:
+    """One block per chain, in CHAIN_LABELS (HS) order: who boomed in the processed product
+    (either definition, hubs excluded), the five highest world-share series among them, the
+    lift of each screen, and the reverse test."""
+    up = lambda df: df.filter((pl.col("role") == "upgraded") & ~pl.col("iso3").is_in(t["hubs"]))
+    booms = up(t["outcomes"]).group_by("family", "iso3").agg(
+        pl.col("boom_t10").fill_null(False).any().alias("big"),
+        pl.col("grow_t10").fill_null(False).any().alias("growth"),
+    ).filter(pl.col("big") | pl.col("growth"))
+    exports = up(t["exports"])
+    ranked = booms.join(exports.group_by("family", "iso3").agg(pl.col("world_share").max()
+                                                               .alias("peak")),
+                        on=["family", "iso3"]).sort("peak", "iso3", descending=[True, False])
+    years = sorted(exports["year"].unique().to_list())
+    share = {(f, i, y): v for f, i, y, v in exports.join(booms, on=["family", "iso3"])
+             .select("family", "iso3", "year", "world_share").iter_rows()}
+    cal = t["calibration"].filter((pl.col("horizon") == 10) & (pl.col("value") == "True"))
+    lifts: dict[tuple, list] = {}
+    for r in cal.iter_rows(named=True):
+        lifts.setdefault((r["family"], r["definition"]), []).append(
+            {"screen": r["screen"], "lift": r["lift"], "rate": r["boom_rate"],
+             "base": r["base_rate"], "n": r["n_country_years"], "booms": r["n_booms"]})
+    name = lambda iso3: t["names"].get(iso3, iso3)
+    out = []
+    for fam, label in CHAIN_LABELS.items():
+        rows = ranked.filter(pl.col("family") == fam).to_dicts()
+        out.append({
+            "family": fam, "label": label, "years": years,
+            "series": [{"iso3": r["iso3"], "name": name(r["iso3"]),
+                        "values": [share.get((fam, r["iso3"], y), 0.0) for y in years]}
+                       for r in rows[:5]],
+            "booms": [{"iso3": r["iso3"], "name": name(r["iso3"]), "big": r["big"],
+                       "growth": r["growth"]} for r in rows],
+            "lifts": {d: sorted(lifts[(fam, d)], key=lambda r: SCREENS.index(r["screen"]))
+                      for d in ("growth", "big")},
+            "reverse": t["reverse"].filter((pl.col("family") == fam) & pl.col("value")
+                                           & (pl.col("horizon") == 10)).to_dicts()})
+    return out
 
 
-def nascent_related(screens: pl.DataFrame, outcomes: pl.DataFrame, cfg: dict,
-                    hubs: list[str]) -> list[dict]:
-    """Growth-boom rate by (nascent, related) among country-years not yet big."""
-    d = (screens.join(outcomes.select("iso3", "family", "role",
-                                      pl.col("base_year").alias("year"), "grow_t10"),
-                      on=["iso3", "family", "role", "year"])
-                .filter(pl.col("grow_t10").is_not_null() & (pl.col("target_share") < cfg["share_min"])
-                        & ~pl.col("iso3").is_in(hubs) & (pl.col("role") == "upgraded")))
-    return (d.group_by("family", "nascent", "related")
-             .agg(pl.len().alias("n"), pl.col("grow_t10").sum().cast(pl.Int64).alias("booms"),
-                  pl.col("grow_t10").mean().alias("rate"))
-             .sort("family", "nascent", "related").to_dicts())
-
-
-def family_block(fam: str, t: dict) -> dict:
-    """Who boomed in a family (either definition, hubs excluded) and their share series."""
-    booms = (t["outcomes"].filter((pl.col("family") == fam) & (pl.col("role") != "raw")
-                                  & ~pl.col("iso3").is_in(t["hubs"]))
-             .group_by("iso3").agg(pl.col("boom_t10").fill_null(False).any().alias("big"),
-                                   pl.col("grow_t10").fill_null(False).any().alias("growth"))
-             .filter(pl.col("big") | pl.col("growth")))
-    fx = t["family_exports"].filter((pl.col("family") == fam) & (pl.col("role") != "raw"))
-    shares = fx.group_by("iso3", "year").agg(pl.col("world_share").sum(),
-                                             pl.col("export_value").sum())
-    peak = shares.group_by("iso3").agg(pl.col("world_share").max().alias("peak"))
-    ranked = booms.join(peak, on="iso3").sort("peak", descending=True)
-    years = sorted(shares["year"].unique().to_list())
-    series = []
-    for iso3 in ranked["iso3"].head(5).to_list():
-        s = dict(shares.filter(pl.col("iso3") == iso3).select("year", "world_share").iter_rows())
-        series.append({"iso3": iso3, "name": t["names"].get(iso3, iso3),
-                       "values": [s.get(y, 0.0) for y in years]})
-    return {"family": fam, "first_year": years[0] if years else None, "years": years,
-            "series": series, "classification": t["classification"][fam],
-            "booms": [{"iso3": r["iso3"], "name": t["names"].get(r["iso3"], r["iso3"]),
-                       "big": r["big"], "growth": r["growth"]}
-                      for r in ranked.iter_rows(named=True)]}
+def attempt_coverage(attempts: pl.DataFrame) -> list[dict]:
+    """Attempts per chain (HS order) by the kind of source that found them: how much of the log
+    rests on each, and where the failures come from."""
+    has = lambda kind: pl.col("source_types").str.contains(kind).sum().cast(pl.Int64)
+    n = {r["family"]: r for r in attempts.group_by("family").agg(
+        pl.len().alias("n"), has("dfi_commitment").alias("commitments"),
+        has("report_operator").alias("reports"), has("search_").alias("searches"),
+        pl.col("ended").is_in(FAILED).sum().cast(pl.Int64).alias("failed")).to_dicts()}
+    none = {"n": 0, "commitments": 0, "reports": 0, "searches": 0, "failed": 0}
+    return [{**none, **n.get(f, {}), "family": f, "label": label}
+            for f, label in CHAIN_LABELS.items()]
 
 
 def all_products(reports: Path, horizon: int = 10) -> dict:
@@ -190,28 +193,37 @@ def all_products(reports: Path, horizon: int = 10) -> dict:
     for r in n_all.sort("section").iter_rows(named=True):
         lifts = {x["screen"]: x["lift"] for x in sec.filter(pl.col("section") == r["section"])
                  .iter_rows(named=True)}
-        sections.append({**r, "lift": lifts})
+        rates = {x["screen"]: x["boom_rate"] for x in sec.filter(pl.col("section") == r["section"])
+                 .iter_rows(named=True)}
+        sections.append({**r, "lift": lifts, "rate": rates})
     bands = at(rd("backtest_all_products_share_bands.csv"))
     chains = at(rd("backtest_chains_calibration.csv"), "big").filter(
         (pl.col("screen") == "feedstock") & (pl.col("value") == "True"))
     grow = at(rd("backtest_chains_calibration.csv")).filter(
         (pl.col("screen") == "feedstock") & (pl.col("value") == "True"))
     rev = at(rd("backtest_chains_reverse.csv")).filter(pl.col("value"))
+    nas = dict(at(rd("backtest_chains_calibration.csv")).filter(
+        (pl.col("screen") == "nascent") & (pl.col("value") == "True"))
+        .select("family", "lift").iter_rows())
     g = {r["family"]: r for r in grow.iter_rows(named=True)}
     v = {r["family"]: r for r in rev.iter_rows(named=True)}
     return {
         "sections": sections,
         "nascent_related": at(rd("backtest_all_products_nascent_related.csv")).to_dicts(),
         "bands": bands.to_dicts(),
-        "chains": [{"family": r["family"], "big_lift": r["lift"], "big_n": r["n_country_years"],
+        "chains": [{"family": r["family"], "label": CHAIN_LABELS[r["family"]],
+                    "big_lift": r["lift"], "big_n": r["n_country_years"],
                     "big_booms": r["n_booms"],
                     "growth_lift": g.get(r["family"], {}).get("lift"),
+                    "nascent_growth_lift": nas.get(r["family"]),
                     "reverse_lift": v.get(r["family"], {}).get("lift")}
-                   for r in chains.sort("family").iter_rows(named=True)]}
+                   for r in chains.sort(pl.col("family").cast(pl.Enum(list(CHAIN_LABELS))))
+                   .iter_rows(named=True)]}
 
 
 def attempts_rows(attempts: pl.DataFrame, names: dict[str, str]) -> list[dict]:
-    return [{"family": r["family"], "country": names.get(r["country_iso3"], r["country_iso3"]),
+    return [{"family": r["family"], "chain": CHAIN_LABELS[r["family"]],
+             "country": names.get(r["country_iso3"], r["country_iso3"]),
              "iso3": r["country_iso3"], "company": r["company"], "start": r["start_year"],
              "stage": r["stage_reached"], "confirmed": r["stage_confirmed"],
              "basis": r["stage_basis"], "ended": r["ended"], "ended_year": r["ended_year"],
@@ -241,29 +253,22 @@ def run() -> Path:
     geo = read("dim_geography")
     names = dict(geo.select("iso3", "short_name").iter_rows())
     region_of = dict(geo.select("iso3", "region_name").iter_rows())
-    seed = load_families().unique("family")
-    t = {"outcomes": read("backtest_outcomes"), "family_exports": read("backtest_family_exports"),
-         "names": names, "hubs": hubs,
-         "classification": dict(seed.select("family", "classification").iter_rows())}
-    cal, screens = read("backtest_calibration"), read("backtest_screens")
-    attempts, surv = read("backtest_attempts"), read("backtest_survivorship")
-    reverse = pl.read_csv(REPO_ROOT / "reports" / "backtest_reverse_pilot.csv")
     chain_cal = read("backtest_chain_calibration")
+    t = {"outcomes": read("backtest_chain_outcomes"), "exports": read("backtest_chain_exports"),
+         "calibration": chain_cal.filter(pl.col("screen").is_in(SCREENS)),
+         "reverse": pl.read_csv(REPO_ROOT / "reports" / "backtest_chains_reverse.csv"),
+         "names": names, "hubs": hubs}
+    attempts, surv = read("backtest_attempts"), read("backtest_survivorship")
 
     data = {
         "screens": SCREENS, "screen_labels": SCREEN_LABELS, "cfg": cfg,
-        "lifts": {"growth": lift_matrix(cal, "growth"), "big": lift_matrix(cal, "big")},
-        "nascent_related": nascent_related(screens, t["outcomes"], cfg, hubs),
-        "reverse": reverse.filter(pl.col("value")).to_dicts(),
-        "families": [family_block(f, t) for f in FAMILIES],
+        "chains": chain_blocks(t),
         "attempt_summary": {
             "n": attempts.height, "n_failed": int(attempts["ended"].is_in(FAILED).sum()),
             "n_claimed": int((attempts["stage_basis"] == "claimed").sum()),
             "n_conflict": int(attempts["outcome_conflict"].sum()),
             "n_multi": int((attempts["n_sources"] > 1).sum()),
-            "by_family": attempts.group_by("family").agg(
-                pl.len().alias("n"), pl.col("ended").is_in(FAILED).sum().alias("failed"))
-                .sort("family").to_dicts()},
+            "by_chain": attempt_coverage(attempts)},
         "survivorship": surv.filter(pl.col("estimable")).select(
             "family", "region", "decade", "n_a", "n_b", "m", "observed", "n_hat", "n_hat_se"
         ).to_dicts(),
@@ -284,12 +289,11 @@ def run() -> Path:
         h4 = (pl.scan_parquet(pq / "atlas_hist_hs92_4" / "data.parquet")
                 .filter(pl.col("product_hs92_code").is_in(sorted({c[:4] for c in codes})))
                 .select("country_iso3_code", "product_hs92_code", "year", "distance").collect())
-        # Screen lifts for plans come from the all-product chains, whose raw sets are broader
-        # than the pilot's (e.g. all fresh fruit, not only tropical).
-        results = P.evaluate(doc, cpy6, h4, region_of, cfg, chain_cal, read("backtest_screen_combos"),
-                             attempts)
+        results = P.evaluate(doc, cpy6, h4, region_of, cfg, chain_cal,
+                             read("backtest_chain_combos"), attempts)
         for r in results:
             r["questions"] = plan_questions(r, cfg)
+            r["chain_label"] = CHAIN_LABELS[r["plan"]["family"]]
             r["country_name"] = names.get(r["plan"]["country"], r["plan"]["country"])
         data.update(plans=results, lessons=doc.get("lessons", []), as_of=doc.get("as_of"))
     else:
