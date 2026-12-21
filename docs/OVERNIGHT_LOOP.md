@@ -62,3 +62,11 @@ after six rounds.
   approval), IFC investments from 1994, AidData project ratings, country-level exporter survival.
   No free product-level export file for 1950-61 was found; scans for Korea 1959-60 and Africa 1961
   are being transcribed.
+- **World Bank export projects: 131 plans judged from their approval summary, outcome hidden.**
+  Selected from 473 candidates approved 1962-2014; 65 countries, 258 country-product pairs. Ten
+  years on, 15.9% of pairs had taken off, against 10.1% for the same product in borrower countries
+  with a similar starting share. The gap could be nothing (90% range -0.2 to 12.6 points). In
+  Africa it was 11.4% against 8.7%, within noise. Where the country already had over 0.01% of the
+  world market, its share had at least halved within ten years in 43% of African pairs.
+  Limits: a gap is not proof the project caused it; most plans expand existing industries, only
+  4 projects start new ones; plan summaries almost never name a buyer, so that cannot be tested.
