@@ -86,6 +86,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .lesson{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;padding:22px 0;border-top:2px solid var(--ink)}
 @media(max-width:820px){.lesson{grid-template-columns:minmax(0,1fr)}}
 .lesson q{font-family:"Inter Tight";font-size:21px;line-height:1.25;quotes:none;display:block}
+.pilot{background:var(--s4);color:#000;font-size:14px;padding:10px max(5vw,16px)}
 .status{display:inline-block;font-weight:700;font-size:13px;padding:2px 8px;background:var(--ink);color:var(--bg);margin-bottom:8px}
 .status.mixed{background:var(--s4);color:#000}.status.against{background:var(--red);color:#fff}
 @media(max-width:600px){.strip{grid-template-columns:minmax(0,1fr)!important}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
@@ -97,12 +98,13 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 <nav><div class="wrap"><b>ESF evidence</b>
 <a href="#overview">Overview</a><a href="#plans">Our plans</a><a href="#lessons">Lessons</a><a href="#checklist">Checklist</a><a href="#families">Families</a><a href="#attempts">Attempts log</a><a href="#method">Method</a>
 </div></nav>
+<div class="pilot"><div class="wrap"><b>Pilot.</b> These results come from three hand-picked product groups (fruit, nuts, wood), with cashew as a case study inside nuts. A test across all products and a review against published research are under way. Treat the numbers as provisional.</div></div>
 
 <section class="view" id="v-overview">
  <div class="band panel"><div class="wrap hero">
   <div>
-   <h1>Already exporting a little is the most consistent signal we have</h1>
-   <p class="sub" style="margin-top:14px">We tested four a-priori screens against every country's exports since 1995. A small existing export of the product raised the chance of growing a real export industry within 10 years in every family, by a similar margin each time.</p>
+   <h1>In the pilot, already exporting a little was the most consistent signal</h1>
+   <p class="sub" style="margin-top:14px">We tested four a-priori screens against every country's exports since 1995, in three product groups chosen to match our current work. In each, a small existing export of the product raised the chance of growing a real export industry within 10 years by a similar margin. Whether that holds for other products is being tested now.</p>
    <div class="readout" id="ov-readout">…</div>
    <p class="sub" id="ov-readout-sub">Loading the evidence…</p>
   </div>
@@ -178,7 +180,7 @@ const x=(v,d=1)=>v==null?'—':v.toFixed(d)+'×';
 const musd=v=>v==null?'—':'$'+(v/1e6).toFixed(v>=1e8?0:1)+'M';
 const FAILED=['discontinued','cancelled','closed','never_built'];
 const COLORS=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
-const FAM={fruit:'Fruit',nuts:'Nuts',wood:'Wood',cashew:'Cashew kernels'};
+const FAM={fruit:'Fruit',nuts:'Nuts',wood:'Wood',cashew:'Cashew (case study in nuts)'};const MAIN=r=>r.family!='cashew';
 let D=null,A=[],famSel='fruit';
 const tip=$('#tip');
 const showTip=(e,html)=>{tip.innerHTML=html;tip.style.display='block';const w=tip.offsetWidth;let l=e.clientX+14;if(l+w>innerWidth-8)l=e.clientX-w-14;tip.style.left=l+scrollX+'px';tip.style.top=e.clientY+scrollY+14+'px'};
@@ -209,7 +211,7 @@ function lineChart(el,years,series,fmt){
 }
 
 function overview(){
-  const g=D.lifts.growth,nas=g.filter(r=>r.screen=='nascent');
+  const g=D.lifts.growth.filter(MAIN),nas=g.filter(r=>r.screen=='nascent');
   const lo=Math.min(...nas.map(r=>r.lift)),hi=Math.max(...nas.map(r=>r.lift));
   $('#ov-readout').textContent=`${lo.toFixed(1)}–${hi.toFixed(1)}×`;
   $('#ov-readout-sub').textContent=`more likely to grow the product into a real export industry within 10 years, for countries already exporting 0.05–1% of world trade in it (${nas.map(r=>FAM[r.family].toLowerCase()).join(', ')}).`;
@@ -254,8 +256,8 @@ function lessons(){
   const cell=(f,n,r)=>nr.find(q=>q.family==f&&q.nascent==n&&q.related==r)||{};
   L.relatedness={status:'Mostly supported',body:`<p>Taken alone, relatedness looks useful (${g.filter(r=>r.screen=='related'&&r.family!='cashew').map(r=>x(r.lift)).join(', ')} for fruit, nuts and wood). But almost all of that comes from countries that already export a little: without a small existing export, highly related countries grew no new fruit or nut industry at all. Among countries already exporting a little, relatedness helps in nuts and wood but not in fruit, and not for cashew kernels. Use it to generate candidates, not to rank them.</p>`+liftBars(['fruit','nuts','wood'].flatMap(f=>[{label:FAM[f]+', related only',...rate(cell(f,false,true),f)},{label:FAM[f]+', exports a little',...rate(cell(f,true,false),f)},{label:FAM[f]+', both',...rate(cell(f,true,true),f)}]))};
   function rate(c,f){const b=g.find(r=>r.family==f)?.base;return {n:c.n||0,booms:c.booms||0,rate:c.rate,base:b,lift:b?(c.rate||0)/b:null}}
-  const nas=g.filter(r=>r.screen=='nascent').map(r=>({...r,label:FAM[r.family]}));
-  L.nascent={status:'Supported',body:`<p>The strongest result in the backtest. It is also cheap to check: one trade series.</p>${liftBars(nas)}<p class="note">But most such country-years still do not boom: the rate is ${nas.map(r=>pct(r.rate)).join(', ')} by family.</p>`};
+  const nas=g.filter(r=>r.screen=='nascent'&&MAIN(r)).map(r=>({...r,label:FAM[r.family]}));
+  L.nascent={status:'Supported',body:`<p>The strongest result in the pilot. It is also cheap to check: one trade series.</p>${liftBars(nas)}<p class="note">But most such country-years still do not boom: the rate is ${nas.map(r=>pct(r.rate)).join(', ')} by family.</p>`};
   L.hidden_constraints={status:'Supported',body:`<p>The failures in the attempts log mostly turn on things no trade series shows: who ran the plant (state-built capacity in Tanzanian cashew and Malaysian and Congolese wood failed while appraisals expected profit), a shift in the buyer's standard (Ghana's pineapple exporters fell from 54 to 11 when buyers moved to MD2), and support that ended (Mozambique's cashew plants closed when a USAID programme did). In each case the constraint shows up in sources written after the event, or from inside the industry.</p>`};
   const s=D.attempt_summary;
   L.claims={status:'Supported',body:`<p>${pct(s.n_claimed/s.n,0)} of the ${s.n} attempts in the log reach their furthest stage only on claims (news, case studies, firm statements); for ${s.n_conflict}, sources published after a closure report still describe the plant as running. The checklist now asks for independent confirmation of every key firm.</p>`};
