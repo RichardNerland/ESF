@@ -7,4 +7,6 @@
 - All HTTP goes through `esf/http.py` (pacing, daily budgets, cache). Limits live in
   `config/pipeline.yaml` → `api_limits`.
 - Keys live only in the gitignored `.env` (see `.env.example`). The repo is public.
+- Agent-made data (attempt searches, report extractions, plans) never goes in this repo: publish it
+  to the private data repo as `docs/HANDOFF.md` says, so other machines can pull it.
 - Checks: `make test` and `make lint`.
