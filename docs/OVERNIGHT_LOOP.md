@@ -117,3 +117,27 @@ lasting booms among the top 10 each year (at most 2 per country, 2 per product) 
 with a 90% range from resampling countries. Four results, all reported: African held-back
 countries on old codes 1980-2013 and on customs codes 2000-2013; and all held-back poor countries
 on the same two. The ranking counts as better than chance only if the range excludes 1. One run.
+
+**Result (one run, 2026-12-20).**
+
+| Held-back countries | Data | Lasting booms | By chance | Times chance (90% range) |
+|---|---|---|---|---|
+| Africa | old codes 1980-2013 | 14 of 340 | 7.0 | 2.0 (0.2-4.3) |
+| Africa | customs codes 2000-2013 | 2 of 140 | 1.6 | 1.3 (0.0-3.7) |
+| All poor countries | old codes 1980-2013 | 62 of 340 | 12.3 | 5.0 (2.1-8.4) |
+| All poor countries | customs codes 2000-2013 | 26 of 140 | 4.6 | 5.6 (2.1-9.2) |
+
+By the rule set beforehand, the ranking beats chance for poor countries as a whole and **does not for
+Africa**. Part of the wider result is picking countries (Turkey, Vietnam, the Philippines), not
+products. In Africa the ranking is a research queue, not a forecast. The test is now spent: no
+later change to the model can be scored on these countries.
+
+### Round 2 closed
+- 16 blind reviews, 12 top picks and 4 low-ranked decoys. Average score out of 50: 27.2 and 23.8.
+  None was strong. Most of the gap is size (could it add $100M: 4.2 and 2.0). Four decoys are too
+  few to conclude much; one scored as well as the second tier of top picks.
+- **New checks from the reviews:** is growth in tonnes or only in price; how large is the market for
+  the actual 6-digit goods; do importers' records agree; is one market most of the sales.
+
+### Round 3 (in progress)
+12 unreviewed names from the customs-code ranking and 4 drawn at random from the same pool, reviewed blind.
