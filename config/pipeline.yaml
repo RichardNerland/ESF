@@ -26,6 +26,8 @@ api_limits:
     min_interval_s: 2.0
   aidstream.s3.us-west-2.amazonaws.com:
     min_interval_s: 1.0
+  dataverse.nl:
+    min_interval_s: 2.0
   dataverse.harvard.edu:
     min_interval_s: 1.0    # bulk files; be polite
   unstats.un.org:
@@ -166,6 +168,10 @@ atlas_history:
     atlas_hist_product_hs12: {dataset: classifications, file: product_hs12.csv}
     atlas_hist_product_sitc: {dataset: classifications, file: product_sitc.csv}
     atlas_hist_country: {dataset: classifications, file: location_country.csv}
+
+long_run:                  # esf/etl/long_run.py: incomes from 1950, US prices from 1960
+  maddison_url: https://dataverse.nl/api/access/datafile/421302   # doi:10.34894/INZBF2, CC BY 4.0
+  deflator_url: https://api.worldbank.org/v2/country/USA/indicator/NY.GDP.DEFL.ZS
 
 backtest:
   # PRD section 9. Outcomes from atlas_hist_hs92_6 (esf/backtest/all_products.py).
