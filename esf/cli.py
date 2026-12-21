@@ -112,6 +112,11 @@ def step_backtest_screens(args) -> None:
     screens.run()
 
 
+def step_prospects(args) -> None:
+    from esf.backtest import prospects
+    prospects.run()
+
+
 def step_backtest_all(args) -> None:
     from esf.backtest import all_products
     all_products.run()
@@ -155,6 +160,7 @@ STEPS = {
     "backtest-outcomes": step_backtest_outcomes,
     "backtest-screens": step_backtest_screens,
     "backtest-all": step_backtest_all,
+    "prospects": step_prospects,
     "backtest-site": step_backtest_site,
     "rank": step_rank,
     "warehouse": step_warehouse,

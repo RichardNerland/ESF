@@ -23,6 +23,7 @@ from pathlib import Path
 import polars as pl
 
 from esf.backtest import plans as P
+from esf.backtest import prospects
 from esf.backtest.attempts import FAILED
 from esf.backtest.outcomes import load_families
 from esf.backtest.screens import SCREENS
@@ -210,6 +211,15 @@ def all_products(reports: Path, horizon: int = 10) -> dict:
                    for r in chains.sort("family").iter_rows(named=True)]}
 
 
+def prospects_block(reports: Path, reviews: Path, cfg: dict) -> dict:
+    """The long list and past record from the reports, and the reviewed list if there is one."""
+    longlist = pl.read_csv(reports / "prospects_longlist.csv", schema_overrides={"hs4": pl.Utf8})
+    if not reviews.exists():
+        log.warning("site: no %s, so no prospects view", reviews)
+    return {"history": pl.read_csv(reports / "prospects_history.csv").to_dicts(),
+            "rows": prospects.best(longlist, reviews, cfg) if reviews.exists() else []}
+
+
 def attempts_rows(attempts: pl.DataFrame, names: dict[str, str]) -> list[dict]:
     return [{"family": r["family"], "country": names.get(r["country_iso3"], r["country_iso3"]),
              "iso3": r["country_iso3"], "company": r["company"], "start": r["start_year"],
@@ -270,6 +280,8 @@ def run() -> Path:
         "checklist_html": md_to_html((REPO_ROOT / "docs" / "scoping_checklist.md").read_text()),
         "literature_html": md_to_html((REPO_ROOT / "docs" / "literature_review.md").read_text()),
         "all_products": all_products(REPO_ROOT / "reports"),
+        "prospects": prospects_block(REPO_ROOT / "reports", data_dir / "prospects.yaml",
+                                     bt["prospects"]),
         "plans": [], "lessons": [], "as_of": None,
     }
     plans_path = data_dir / "plans.yaml"

@@ -187,3 +187,21 @@ backtest:
     related_pct_min: 0.75      # in the top quarter of countries by Atlas relatedness to the target
   # entrepots whose exports are largely re-exports: left out of calibration
   re_export_hubs: [BEL, NLD, LUX, HKG, SGP, ARE, PAN]
+  prospects:                 # esf/backtest/prospects.py: the long list and its past record
+    min_value_usd: 1000000       # exported in each of the last four years
+    min_world_usd: 1000000000    # world market
+    min_headroom_usd: 25000000   # extra exports a year at the target share
+    share_max: 0.01              # not already an established exporter; also caps the target share
+    share_floor: 0.0001
+    target_multiple: 3.0         # GUESS: target = 3x today's share ...
+    target_min: 0.001            # GUESS: ... or 0.1% of world exports if that is more
+    max_recent_growth: 2.0       # already taking off if the share has more than doubled in 5 years
+    export_import_min: 0.25      # GUESS: exports below this share of imports are likely re-exports
+    export_import_min_machinery: 1.0   # GUESS: stricter where used and hired equipment moves
+    per_country: 4
+    per_heading: 3
+    longlist: 80
+    best_n: 25                   # after desk review (data/prospects.yaml)
+    best_per_country: 3
+    best_per_heading: 2
+    history_years: [2009, 2010, 2011, 2012, 2013, 2014]
