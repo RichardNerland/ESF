@@ -163,3 +163,17 @@ later change to the model can be scored on these countries.
 ### Round 4 (in progress)
 The question changes: for eight confirmed African successes, how did each start, and which other
 African country could repeat it?
+- Eight confirmed African successes were traced and tested for a copy elsewhere. Five copies are
+  possible and none is strong. Two of the eight successes changed on inspection: one was a coding
+  change in the exporter's own figures, one fell 85% after the data ended.
+- **Growth is now checked in importers' records at both ends.** Using 2018 and 2023 records from
+  160 importers, 50 of the 57 surges confirmed in 2023 also show at least three times the value and
+  twice the weight. Importers' records alone show 353 such surges from Africa to $10M or more.
+- **Recent data is a required check.** EU import figures run to October 2026, two years past our
+  main file. Among 25 lines checked, Moroccan vans and wheels are down 85% on January-October 2025,
+  Ethiopian women's clothing 67%, Ivorian chocolate 31% and Malagasy knitwear 23% by value.
+- Booms that rest on avoiding a duty aimed at another country can end when the duty follows them.
+
+### Round 5 (in progress)
+Four more confirmed surges: ceramic tiles, diapers, bottle-grade PET resin and frozen potato products.
+Tiles stand out because importers record growth from seven African countries at once.
