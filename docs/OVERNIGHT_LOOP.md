@@ -151,3 +151,15 @@ later change to the model can be scored on these countries.
   across countries, such as ceramic tiles. Not yet checked against importers' records.
 - **Phantom exports.** Two reviewed prospects were growth on paper only: importers record almost
   nothing. A comparison with importers' records has to come before any review.
+
+### Round 3 closed
+- 12 names from the customs-code ranking averaged 22.3 of 50 in blind review; 4 drawn at random
+  averaged 21.5. **The model does not pick better African prospects than chance, by review either.**
+  The best four picks scored 29 to 31, above every random draw, so the list still holds good leads.
+- Checked against importers' records, 57 of 128 African surges to 2023 are confirmed at the same
+  6-digit code, 46 more only at the 4-digit heading, and 25 not at all. Neighbours that do not
+  report trade explain some of the gaps. From here, no prospect is reviewed without this check.
+
+### Round 4 (in progress)
+The question changes: for eight confirmed African successes, how did each start, and which other
+African country could repeat it?
