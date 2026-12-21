@@ -101,3 +101,11 @@ after six rounds.
   it is 1.9; for those also not growing, 1.4 (23 booms against 17 by chance, 13 distinct). A list of
   likely booms tends to be a list of booms already under way, so the ranking must be split: early
   industries are ranked apart, and additionality is judged by review, not by the model.
+- **On modern customs codes the edge is not established.** Converting recent trade to the old codes
+  splits some goods at fixed rates: Slovakia shows 14% of its cars and trucks as trucks in 2024 in
+  the converted data and 1% in customs codes. Learning on 1962+ and testing African picks on customs codes for
+  2000-2013 gives 1.5 times chance (90% range 0.4-2.7, 9 booms in 350 picks). Under 0.1% of the
+  world market it is 2.2 (0.4-4.4); if also not growing, 0.9. On the old codes the same years gave
+  2.6 (0.6-5.0). Earlier figures of 2 to 2.5 in this log are therefore flattering.
+- The model is now code (`esf/backtest/booms.py`), learns on the long history, and ranks today's
+  exports on customs codes in two lists: established (0.1% to 1% of the world market) and early.
