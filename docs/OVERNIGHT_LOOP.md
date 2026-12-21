@@ -50,3 +50,15 @@ after six rounds.
   4.1% of the time, against 1.9% for those never above 0.1%. Not yet checked for reporting noise.
 - **Not testable yet:** dependence on a single buyer, and exporter figures far above importers'.
   Both need trade by partner over many years, which we do not hold.
+- **Case histories, first 16 (South Asia, Latin America, Mauritius), each with a matched failure.**
+  In six pairs the failure was ahead when the boom began, so starting share says little. About half
+  began when an established exporter was squeezed. A named first mover usually brought the buyer.
+  Tax breaks did not separate winners from losers in the one pair where terms could be compared.
+- **Tested, adopted: established exporters losing ground.** Where big exporters gave up under 5
+  points of the world market in five years, 4.6% of cases had a big boom; at 20 points or more, 9.4%.
+  In Africa the link is weaker and uneven (1.9% to 3.1%). With an own share that recently doubled,
+  Africa reaches 3.6% against 2.4% for the rest. The gain to the combined ranking is small.
+- **New sources.** World Bank project list with outcome ratings (22,560 projects, recorded at
+  approval), IFC investments from 1994, AidData project ratings, country-level exporter survival.
+  No free product-level export file for 1950-61 was found; scans for Korea 1959-60 and Africa 1961
+  are being transcribed.
