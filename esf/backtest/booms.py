@@ -15,10 +15,16 @@ signal or rule. `held_back` marks them.
 from __future__ import annotations
 
 import hashlib
+import logging
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 import polars as pl
+
+from esf.config import REPO_ROOT, paths, settings
+
+log = logging.getLogger(__name__)
 
 SHARE_FLOOR = 1e-4
 CASE = ["iso3", "code", "year"]
@@ -182,3 +188,106 @@ def pick(d: pl.DataFrame, score: np.ndarray, n: int, per_country: int, per_code:
             if len(keep) == n:
                 break
     return d[keep]
+
+
+def load(system: str) -> pl.DataFrame:
+    """Signals for every poor-country export big enough to judge, in `sitc` or `hs` codes."""
+    cfg, pq = settings()["backtest"]["booms"], paths().parquet
+    src = cfg["systems"][system]
+    geo = pl.read_parquet(pq / "dim_geography" / "*.parquet")
+    real = pl.read_parquet(pq / "maddison" / "data.parquet")
+    last = real.filter(pl.col("year") == real["year"].max())
+    real = pl.concat([real, *(last.with_columns(year=pl.lit(last["year"][0] + k, pl.Int64))
+                              for k in (1, 2))])  # hold incomes at their last known level
+    incomes = real.join(real.filter(pl.col("iso3") == "USA").select("year", us="gdp_pc_real"),
+                        on="year").select("iso3", "year", y=pl.col("gdp_pc_real") / pl.col("us"))
+    skip = pl.any_horizontal(pl.col("code").str.starts_with(p) for p in src["exclude"])
+    trade = (pl.scan_parquet(pq / src["table"] / "data.parquet")
+               .select(iso3="country_iso3_code", code=src["code"],
+                       year=pl.col("year").cast(pl.Int64),
+                       v=pl.col("export_value").cast(pl.Float64).fill_null(0),
+                       m=pl.col("import_value").cast(pl.Float64).fill_null(0), distance="distance")
+               .filter((pl.col("code").str.len_chars() == 4) & ~skip).collect()
+               .join(pl.read_parquet(pq / "us_deflator" / "data.parquet"), on="year")
+               .with_columns(pl.col("v", "m") / pl.col("price")).drop("price"))
+    reported = trade.filter(pl.col("v") > 0).group_by("iso3").agg(last_year=pl.col("year").max())
+    machinery = pl.col("g").is_in(src["machinery"])
+    return (signals(trade, incomes, dict(geo.select("iso3", "region_name").iter_rows()))
+            .join(reported, on="iso3")
+            .filter((pl.col("y") < cfg["income_max"]) & (pl.col("lowest4") >= cfg["min_usd"])
+                    & (pl.col("s") < cfg["share_max"]) & (pl.col("world") >= cfg["min_world_usd"])
+                    & ~pl.col("iso3").is_in(cfg["hubs"])
+                    & (pl.col("year") >= pl.col("year").min() + 5))
+            .with_columns(
+                africa=pl.col("iso3").is_in(geo.filter("is_africa_in_scope")["iso3"].to_list()),
+                held=pl.col("iso3").map_elements(held_back, return_dtype=pl.Boolean),
+                # made there, not re-exported, and not already taking off
+                screened=(pl.col("v") >= pl.col("m") * pl.when(machinery).then(1.0).otherwise(0.25))
+                & (pl.col("s") <= 2 * pl.max_horizontal("s_m5", pl.lit(SHARE_FLOOR))),
+                boom=pl.when(pl.col("last_year") >= pl.col("year") + 10).then("boom")))
+
+
+def score_past(train: pl.DataFrame, everyone: pl.DataFrame, judged: pl.Expr, years: range, n: int,
+               draws: int = 4000) -> dict:
+    """Top-`n` lists of `judged` rows for past years against chance.
+
+    Signals are standardised over `everyone`, as when ranking today. The range resamples whole
+    countries."""
+    booms: list[tuple[str, str]] = []
+    by_country: dict[str, np.ndarray] = {}
+    picks = 0
+    for year in years:
+        model = fit(train.filter(pl.col("boom").is_not_null() & (pl.col("year") <= year - 11)))
+        now = everyone.filter((pl.col("year") == year) & pl.col("boom").is_not_null())
+        pool = now.with_columns(z=pl.Series(model.score(now))).filter(
+            pl.col("screened") & judged)
+        if pool.height < n:
+            continue
+        top, chance = pick(pool, pool["z"].to_numpy(), n, 2, 2), pool["boom"].mean()
+        picks += top.height
+        booms += top.filter("boom").select("iso3", "code").rows()
+        for iso3, boom in top.select("iso3", "boom").iter_rows():
+            by_country[iso3] = by_country.get(iso3, np.zeros(2)) + (boom, chance)
+    got = np.array(list(by_country.values()))
+    rng = np.random.default_rng(0)
+    sums = got[rng.integers(0, len(got), (draws, len(got)))].sum(axis=1)
+    low, high = np.percentile(sums[:, 0] / sums[:, 1], [5, 95])
+    return {"picks": picks, "booms": len(booms), "distinct_booms": len(set(booms)),
+            "by_chance": got[:, 1].sum(), "times_chance": len(booms) / got[:, 1].sum(),
+            "low90": low, "high90": high}
+
+
+def run() -> dict[str, Path]:
+    """Score the held-back countries, then rank today's African exports on customs codes."""
+    cfg, reports = settings()["backtest"]["booms"], REPO_ROOT / "reports"
+    sitc, hs = load("sitc"), load("hs")
+    train = sitc.filter(~pl.col("held"))
+    rows = []
+    for name, d, first in (("sitc", sitc, 1980), ("hs", hs, 2000)):
+        for scope, keep in (("africa", pl.col("africa")), ("all_poor", pl.lit(True))):
+            rows.append({"codes": name, "countries": scope, "years": f"{first}-2013"}
+                        | score_past(train, d, pl.col("held") & keep, range(first, 2014),
+                                     cfg["test_n"]))
+    names = (pl.read_parquet(paths().parquet / "atlas_hist_product_hs92" / "data.parquet")
+               .filter(pl.col("product_level") == 4)
+               .select(code="product_hs92_code", product="product_name_short").unique("code"))
+    now = hs.filter(pl.col("year") == pl.col("year").max())
+    model = fit(train.filter(pl.col("boom").is_not_null()))
+    now = now.with_columns(z=pl.Series(model.score(now))).filter(pl.col("africa")).with_columns(
+        percentile=100 * pl.col("z").rank() / pl.len()).filter("screened")
+    split = pl.col("s") >= cfg["established_share"]
+    lists = [pick(pool, pool["z"].to_numpy(), cfg["list_n"], 2, 2).with_columns(
+                 list=pl.lit(label), rank=pl.int_range(1, cfg["list_n"] + 1))
+             for label, pool in (("established", now.filter(split)),
+                                 ("early", now.filter(~split & (pl.col("v") >= 2e6))))]
+    out = {"heldback": reports / "booms_heldback_test.csv", "ranking": reports / "booms_ranking.csv"}
+    pl.DataFrame(rows).write_csv(out["heldback"], float_precision=2)
+    pl.concat(lists).join(names, on="code", how="left", maintain_order="left").select(
+        "list", "rank", "iso3", hs4="code", product="product", percentile="percentile",
+        exports_usd=pl.col("v").round(0), world_usd=pl.col("world").round(0), share="s",
+        share_5y_ago="s_m5").write_csv(out["ranking"], float_precision=6)
+    for r in rows:
+        log.info("held back, %s, %s: %d booms in %d picks, %.1f by chance, %.1fx (%.1f-%.1f)",
+                 r["countries"], r["codes"], r["booms"], r["picks"], r["by_chance"],
+                 r["times_chance"], r["low90"], r["high90"])
+    return out

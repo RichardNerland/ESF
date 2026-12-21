@@ -60,3 +60,21 @@ def test_pick_caps_countries_and_products():
     d = pl.DataFrame({"iso3": ["A", "A", "A", "B", "C"], "code": ["1", "2", "3", "1", "1"]})
     got = booms.pick(d, np.array([5., 4., 3., 2., 1.]), 5, per_country=2, per_code=2)
     assert got.rows() == [("A", "1"), ("A", "2"), ("B", "1")]
+
+
+def test_past_scores_standardise_over_everyone_not_only_the_judged():
+    rng = np.random.default_rng(1)
+    n, year = 600, 2000
+    x = rng.normal(size=(n, len(booms.SIGNALS)))
+    d = pl.DataFrame(x, schema=booms.SIGNALS).with_columns(
+        iso3=pl.Series([f"C{i % 40:02d}" for i in range(n)]),
+        code=pl.Series([f"{i:04d}" for i in range(n)]), screened=pl.lit(True),
+        boom=pl.Series(rng.random(n) < 1 / (1 + np.exp(-3 * x[:, 0]))))
+    past, now = d.with_columns(year=pl.lit(1980)), d.with_columns(year=pl.lit(year))
+    judged = pl.col("iso3") < "C20"
+    got = booms.score_past(past, now, judged, range(year, year + 1), 10, draws=200)
+
+    pool = now.with_columns(z=pl.Series(booms.fit(past).score(now))).filter(judged)
+    want = booms.pick(pool, pool["z"].to_numpy(), 10, 2, 2)["boom"].sum()
+    assert got["booms"] == want and got["picks"] == 10
+    assert got["times_chance"] > 1

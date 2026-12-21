@@ -193,6 +193,29 @@ backtest:
     related_pct_min: 0.75      # in the top quarter of countries by Atlas relatedness to the target
   # entrepots whose exports are largely re-exports: left out of calibration
   re_export_hubs: [BEL, NLD, LUX, HKG, SGP, ARE, PAN]
+  booms:                     # esf/backtest/booms.py: signals learned on 1962+ history
+    income_max: 0.3              # real income per person, share of the US
+    min_usd: 1000000             # in each of the last four years, constant dollars
+    share_max: 0.01
+    min_world_usd: 1000000000
+    established_share: 0.001     # splits the ranking into established and early industries
+    list_n: 25
+    test_n: 10
+    hubs: [BEL, NLD, LUX, HKG, SGP, ARE, PAN]
+    systems:
+      sitc:
+        table: atlas_hist_sitc_4
+        code: product_sitc_code
+        machinery: ["71", "72", "73", "74", "75", "76", "77", "78", "87", "88"]
+        # mining, fuels, metals, raw logs, gems, tobacco, arms, coins, ships and aircraft, unspecified
+        exclude: ["12", "2470", "2471", "2472", "2479", "27", "28", "32", "33", "34", "35", "667",
+                  "67", "68", "79", "91", "93", "94", "95", "96", "97", "XX"]
+      hs:
+        table: atlas_hist_hs92_4
+        code: product_hs92_code
+        machinery: ["84", "85", "87", "90"]
+        exclude: ["24", "25", "26", "27", "4403", "71", "72", "74", "75", "76", "78", "79", "80",
+                  "81", "86", "88", "89", "93", "97", "98", "99", "XX"]
   prospects:                 # esf/backtest/prospects.py: the long list and its past record
     min_value_usd: 1000000       # exported in each of the last four years
     min_world_usd: 1000000000    # world market
