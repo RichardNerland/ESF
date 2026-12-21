@@ -180,6 +180,19 @@ Tiles stand out because importers record growth from seven African countries at 
 - Results: tiles, diapers and PET resin have no good copy; frozen potato products have one possible
   copy, with low confidence. The tile and diaper booms added a seventh playbook.
 
-### Round 6 (last, in progress)
+### Round 6 (last)
 The eight best prospects each get a second, independent review: six key facts rechecked at the
 source, and the one question that would end the idea answered from the desk where possible.
+- **Eight finalists averaged 30 of 50 before this second review and 23 after it.** Two are still
+  possible, five are weak and one is dead. None is strong.
+- Of 48 key facts rechecked at the source, 25 were supported, 19 partly, 3 contradicted and 1 could
+  not be opened. First reviews lean optimistic, so every new prospect needs a second one.
+
+## Where the loop ended
+- It ran the maximum six rounds. Round 6 still changed the top of the list, so it stopped on the
+  round limit, not because there was nothing left to learn.
+- For Africa, no ranking from trade data beat chance on held-back countries or in blind review.
+  Trade data can say what to look at. Costs, buyers and inputs decide.
+- Order of checks for a new prospect: importers' records at both ends; the last twelve months;
+  volume as well as value; one buyer or many; whether it is happening without us; then the one
+  question that would end it.
