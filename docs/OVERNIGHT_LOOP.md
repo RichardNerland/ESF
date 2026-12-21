@@ -219,3 +219,34 @@ seven sources, reviewed blind to the source.
 - Fifteen cases are reviewed twice by different reviewers, to measure how far scores can be trusted.
 - Every reviewer names one main reason for failure from a fixed list, so reasons can be counted.
 - The best dozen get a second review built to kill them. No ranking is published from first reviews alone.
+
+### Round 7: first reviews in (164 reviews of 149 cases)
+- **Verdicts:** 16 cases rated possible by at least one reviewer, none strong.
+- **Scores can be repeated.** Fifteen cases scored by two independent reviewers differed by 1.3 points of 50
+  on average (correlation 0.96). That shows agreement, not that the scores forecast success.
+
+| Source | Cases | Mean of 50 | Against random (90% range) | Same, at equal size | Possible |
+|---|---|---|---|---|---|
+| First list | 22 | 22.6 | +8.1 (5.7 to 10.5) | +4.1 (1.4 to 6.8) | 9 |
+| Confirmed surge | 21 | 19.9 | +5.4 (3.0 to 7.8) | +2.3 (-0.2 to 4.7) | 3 |
+| Named investor | 22 | 17.2 | +2.7 (-0.1 to 5.3) | +3.9 (1.6 to 6.2) | 2 |
+| Copy a neighbour | 21 | 16.4 | +1.9 (-0.2 to 4.0) | +1.1 (-0.9 to 3.1) | 0 |
+| Raw to processed | 21 | 16.3 | +1.8 (-0.3 to 4.0) | +3.4 (1.6 to 5.2) | 1 |
+| Leader retreating | 21 | 15.4 | +0.9 (-1.2 to 3.0) | +0.4 (-1.4 to 2.2) | 0 |
+| Random | 21 | 14.5 | | | 1 |
+
+- The "equal size" column was added after seeing results. It allows for the size of today's exports in buyers'
+  records, since first-list names were already larger (median $75M against $1.5M). First-list names had also
+  passed a desk review before, so they are not a fair test of a trade-data screen.
+- **Copying a neighbour and filling China's space did not beat random.** Both are common arguments for a new industry.
+- **Main reasons for failure**, one per review: already happening without us 31, market too small 29, nothing there 28,
+  costs more than rivals 22, input missing 14, trade on paper only or re-exports 14, all others 26.
+- **The better an industry looks, the more often it is already under way.** Half the named-investor cases
+  failed for that reason.
+
+### Correction: renumbered customs codes
+Buyers' records use recent customs codes and our long history uses the 1992 codes. About 12% of buyers' 2023 trade
+sits under a code that changed, so some real trade looked like nothing. Converted with the UN tables, **80 of
+128 African surges are confirmed at the 6-digit code, not 57**; 70 of the 80 also show real growth from 2018 (before: 50 of
+57). Buyers' records alone show 409 surges, not 353. The screen in rounds 3 and 4 was too harsh.
+Other traps found: some EU national records carry wrong origins that Eurostat does not show, and one odd record can look like a boom.
