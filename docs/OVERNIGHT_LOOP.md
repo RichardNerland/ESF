@@ -141,3 +141,13 @@ later change to the model can be scored on these countries.
 
 ### Round 3 (in progress)
 12 unreviewed names from the customs-code ranking and 4 drawn at random from the same pool, reviewed blind.
+- **Tested, weak support: success in one African country spreads to others.** Where at least one
+  other African country had recently multiplied its exports of a product fivefold to $10M or more,
+  the odds of a take-off were 1.35 times higher on customs codes (90% range 1.06-1.73) and 1.12
+  times on old codes (0.97-1.32), comparing products of similar size, starting share and period.
+  Countries not held back only. A take-off here is a doubled share and $25M a year more.
+- **109 African export lines at 6-digit level grew at least fivefold** from their best year in
+  2016-18 to $10M or more in 2024. The heading-level ranking misses many of them. Some repeat
+  across countries, such as ceramic tiles. Not yet checked against importers' records.
+- **Phantom exports.** Two reviewed prospects were growth on paper only: importers record almost
+  nothing. A comparison with importers' records has to come before any review.
