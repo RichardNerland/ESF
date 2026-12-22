@@ -1,0 +1,158 @@
+commodity_text,fao_item_code,fao_item,price_form,hs6,product_id,notes
+arabica coffee,656,Coffee; green,unclear,090111,FAO:656,form not stated (cherry or green)
+arabica coffee (dry parchment),656,Coffee; green,other_form,090111,FAO:656,"cherry/parchment/dried cherry, not green coffee"
+arabica coffee (green bean),656,Coffee; green,fao_basis,090111,FAO:656,green coffee (FAQ / clean coffee is green)
+avocado,572,Avocados,fao_basis,080440,,
+baby corn,446,Green corn (maize),fao_basis,070999,,
+banana,486,Bananas,fao_basis,080390,,
+beans,176,Beans; dry,fao_basis,071333,,dry beans
+beans (hybrid variety),176,Beans; dry,fao_basis,071333,,dry beans
+beans (local variety),176,Beans; dry,fao_basis,071333,,dry beans
+"beans, green gram, sorghum",,,mixed,,,"several commodities, a conversion, or not a commodity"
+cabbage,358,Cabbages,fao_basis,070490,,
+cassava,125,Cassava; fresh,fao_basis,071410,FAO:125,fresh roots
+cassava (chips),125,Cassava; fresh,other_form,071410,FAO:125,"processed cassava or a use, FAO item is fresh roots"
+cassava (ethanol),125,Cassava; fresh,other_form,071410,FAO:125,"processed cassava or a use, FAO item is fresh roots"
+cassava (garri),125,Cassava; fresh,other_form,071410,FAO:125,"processed cassava or a use, FAO item is fresh roots"
+cassava (hqcf),125,Cassava; fresh,other_form,071410,FAO:125,"processed cassava or a use, FAO item is fresh roots"
+cassava (starch),125,Cassava; fresh,other_form,071410,FAO:125,"processed cassava or a use, FAO item is fresh roots"
+certified rice seed,27,Rice,other_form,100610,,seed rice
+chili,401,Chillies and peppers; green (Capsicum spp. and Pimenta spp.),unclear,070960,,fresh or dried not stated
+cocoa,661,Cocoa beans,fao_basis,180100,FAO:661,
+cocoa (dry beans),661,Cocoa beans,fao_basis,180100,FAO:661,
+cocoa beans,661,Cocoa beans,fao_basis,180100,FAO:661,
+cocoa fertilizer (agro-inputs),,,mixed,,,"several commodities, a conversion, or not a commodity"
+cocoyam,136,Taro,fao_basis,071440,,
+coffee,656,Coffee; green,unclear,090111,FAO:656,form not stated (cherry or green)
+coffee (clean coffee),656,Coffee; green,fao_basis,090111,FAO:656,green coffee (FAQ / clean coffee is green)
+"coffee (colombian milds, green)",656,Coffee; green,fao_basis,090111,FAO:656,green coffee (FAQ / clean coffee is green)
+coffee (green bean),656,Coffee; green,fao_basis,090111,FAO:656,green coffee (FAQ / clean coffee is green)
+"coffee (green, auction)",656,Coffee; green,fao_basis,090111,FAO:656,green coffee (FAQ / clean coffee is green)
+"coffee (parchment equivalent, sourced as cherry)",656,Coffee; green,other_form,090111,FAO:656,"cherry/parchment/dried cherry, not green coffee"
+coffee (robusta green beans),656,Coffee; green,fao_basis,090111,FAO:656,green coffee (FAQ / clean coffee is green)
+coffee (robusta),656,Coffee; green,unclear,090111,FAO:656,form not stated (cherry or green)
+coffee cherry,656,Coffee; green,other_form,090111,FAO:656,"cherry/parchment/dried cherry, not green coffee"
+coffee cherry (low quality),656,Coffee; green,other_form,090111,FAO:656,"cherry/parchment/dried cherry, not green coffee"
+coffee cherry (premium quality),656,Coffee; green,other_form,090111,FAO:656,"cherry/parchment/dried cherry, not green coffee"
+coffee cherry (robusta),656,Coffee; green,other_form,090111,FAO:656,"cherry/parchment/dried cherry, not green coffee"
+coffee cherry to green bean,,,mixed,,,"several commodities, a conversion, or not a commodity"
+coffee cherry to mbuni,656,Coffee; green,other_form,090111,FAO:656,"cherry/parchment/dried cherry, not green coffee"
+coffee dry parchment to green bean,,,mixed,,,"several commodities, a conversion, or not a commodity"
+coffee mbuni (dried cherry),656,Coffee; green,other_form,090111,FAO:656,"cherry/parchment/dried cherry, not green coffee"
+coffee parchment,656,Coffee; green,other_form,090111,FAO:656,"cherry/parchment/dried cherry, not green coffee"
+coffee parchment equivalent,656,Coffee; green,other_form,090111,FAO:656,"cherry/parchment/dried cherry, not green coffee"
+cotton,328,Seed cotton; unginned,unclear,,,seed cotton or lint not stated
+cotton lint,767,Cotton lint; ginned,fao_basis,520100,FAO:767,
+cotton/soybean/wheat (organic farm),,,mixed,,,"several commodities, a conversion, or not a commodity"
+dairy (milk),882,Raw milk of cattle,fao_basis,,,raw milk
+de-husked rice,27,Rice,other_form,100610,,"husked rice, FAO item is paddy"
+dry ginger,720,Ginger; raw,unclear,091011,,fresh or dried not stated
+finger millet,79,Millet,fao_basis,100829,,
+fonio,94,Fonio,fao_basis,100840,,
+fonio; millet,,,mixed,,,"several commodities, a conversion, or not a commodity"
+french beans,414,Other beans; green,fao_basis,070820,,
+fresh cassava roots,125,Cassava; fresh,fao_basis,071410,FAO:125,fresh roots
+ginger,720,Ginger; raw,unclear,091011,,fresh or dried not stated
+ginger (wet),720,Ginger; raw,fao_basis,091011,,fresh ginger
+green coffee,656,Coffee; green,fao_basis,090111,FAO:656,green coffee (FAQ / clean coffee is green)
+green coffee bean (robusta),656,Coffee; green,fao_basis,090111,FAO:656,green coffee (FAQ / clean coffee is green)
+green leaf tea,667,Tea leaves,fao_basis,090240,FAO:667,green leaf
+honey,1182,Natural honey,fao_basis,040900,,
+"horticulture vegetables (french beans, baby corn, sweet corn, snow peas, sweet potato)",,,mixed,,,"several commodities, a conversion, or not a commodity"
+macadamia,234,Other nuts (excluding wild edible nuts and groundnuts); in shell; n.e.c.,unclear,080261,,in-shell or kernel not stated
+macadamia (nut-in-shell presumed),234,Other nuts (excluding wild edible nuts and groundnuts); in shell; n.e.c.,fao_basis,080261,,nut-in-shell
+macadamia (nut-in-shell),234,Other nuts (excluding wild edible nuts and groundnuts); in shell; n.e.c.,fao_basis,080261,,nut-in-shell
+macadamia nut-in-shell,234,Other nuts (excluding wild edible nuts and groundnuts); in shell; n.e.c.,fao_basis,080261,,nut-in-shell
+macadamia nuts,234,Other nuts (excluding wild edible nuts and groundnuts); in shell; n.e.c.,unclear,080261,,in-shell or kernel not stated
+macadamia nuts; peanuts,,,mixed,,,"several commodities, a conversion, or not a commodity"
+made tea,667,Tea leaves,other_form,090240,FAO:667,"made tea, FAO item is green leaf"
+maize,56,Maize (corn),fao_basis,100590,,grain
+maize (high-altitude),56,Maize (corn),fao_basis,100590,,grain
+maize (high-grade),56,Maize (corn),fao_basis,100590,,grain
+maize (mid-altitude),56,Maize (corn),fao_basis,100590,,grain
+maize and sorghum,,,mixed,,,"several commodities, a conversion, or not a commodity"
+maize grain (grade 1),56,Maize (corn),fao_basis,100590,,grain
+maize grain (non-grade 1),56,Maize (corn),fao_basis,100590,,grain
+maize on the cob (grade 1),56,Maize (corn),other_form,100590,,"cob, FAO item is grain"
+maize on the cob (non-grade 1),56,Maize (corn),other_form,100590,,"cob, FAO item is grain"
+"maize, sorghum, soybean",,,mixed,,,"several commodities, a conversion, or not a commodity"
+maize/sorghum,,,mixed,,,"several commodities, a conversion, or not a commodity"
+maize/sorghum (value added at hub),,,mixed,,,"several commodities, a conversion, or not a commodity"
+maize; soybean,,,mixed,,,"several commodities, a conversion, or not a commodity"
+mango,571,Mangoes; guavas and mangosteens,fao_basis,080450,,
+"mango, pineapple, coconut",,,mixed,,,"several commodities, a conversion, or not a commodity"
+mbuni (dried coffee cherry),656,Coffee; green,other_form,090111,FAO:656,"cherry/parchment/dried cherry, not green coffee"
+milk,882,Raw milk of cattle,fao_basis,,,raw milk
+millet,79,Millet,fao_basis,100829,,
+natural rubber (bokar cup lump),836,Natural rubber in primary forms,other_form,400122,FAO:836,"cup lump (~50-60% dry rubber), FAO item is dry rubber"
+natural rubber (bokar),836,Natural rubber in primary forms,other_form,400122,FAO:836,"cup lump (~50-60% dry rubber), FAO item is dry rubber"
+oil palm,254,Oil palm fruit,fao_basis,,,fresh fruit bunches
+oil palm (dura),254,Oil palm fruit,fao_basis,,,fresh fruit bunches
+oil palm (tenera),254,Oil palm fruit,fao_basis,,,fresh fruit bunches
+oil palm ffb,254,Oil palm fruit,fao_basis,,,fresh fruit bunches
+oil palm ffb (dura),254,Oil palm fruit,fao_basis,,,fresh fruit bunches
+oil palm ffb (mixed),254,Oil palm fruit,fao_basis,,,"fresh fruit bunches, mixed varieties"
+oil palm ffb (tenera),254,Oil palm fruit,fao_basis,,,fresh fruit bunches
+oil palm ffb to cpo,,,mixed,,,"several commodities, a conversion, or not a commodity"
+oil palm fruit,254,Oil palm fruit,fao_basis,,,fresh fruit bunches
+organic seed cotton,328,Seed cotton; unginned,fao_basis,,,
+paddy rice,27,Rice,fao_basis,100610,,paddy
+"paddy rice, soybean, rice seed",,,mixed,,,"several commodities, a conversion, or not a commodity"
+palm oil,257,Palm oil,fao_basis,151110,FAO:257,crude palm oil
+peanuts,242,Groundnuts; excluding shelled,unclear,120241,,in-shell or shelled not stated
+pineapple,574,Pineapples,fao_basis,080430,,
+plantain,489,Plantains and cooking bananas,fao_basis,080310,,
+potato,116,Potatoes,fao_basis,070190,,
+"potato, dairy, tomato (mixed)",,,mixed,,,"several commodities, a conversion, or not a commodity"
+poultry,,,mixed,,,"several commodities, a conversion, or not a commodity"
+rabbit meat,1141,Meat of rabbits and hares; fresh or chilled,fao_basis,020814,,
+raw milk,882,Raw milk of cattle,fao_basis,,,raw milk
+rice,27,Rice,unclear,100610,,paddy or milled not stated
+rice (mechanization asset finance platform),27,Rice,unclear,100610,,paddy or milled not stated
+rice (mechanization asset finance),27,Rice,unclear,100610,,paddy or milled not stated
+rice (paddy),27,Rice,fao_basis,100610,,paddy
+rice paddy,27,Rice,fao_basis,100610,,paddy
+rice paddy (grain),27,Rice,fao_basis,100610,,paddy
+rice seed,27,Rice,other_form,100610,,seed rice
+rice seed and grain,,,mixed,,,"several commodities, a conversion, or not a commodity"
+robusta coffee,656,Coffee; green,unclear,090111,FAO:656,form not stated (cherry or green)
+robusta coffee (certified),656,Coffee; green,unclear,090111,FAO:656,form not stated (cherry or green)
+robusta coffee (faq to graded faq),656,Coffee; green,fao_basis,090111,FAO:656,green coffee (FAQ / clean coffee is green)
+"robusta coffee (faq, hulled)",656,Coffee; green,fao_basis,090111,FAO:656,green coffee (FAQ / clean coffee is green)
+robusta coffee (graded faq screen 12),656,Coffee; green,fao_basis,090111,FAO:656,green coffee (FAQ / clean coffee is green)
+robusta coffee (graded faq screen 14),656,Coffee; green,fao_basis,090111,FAO:656,green coffee (FAQ / clean coffee is green)
+robusta coffee (graded faq screen 16),656,Coffee; green,fao_basis,090111,FAO:656,green coffee (FAQ / clean coffee is green)
+robusta coffee (green bean),656,Coffee; green,fao_basis,090111,FAO:656,green coffee (FAQ / clean coffee is green)
+robusta coffee (kiboko / dried cherry),656,Coffee; green,other_form,090111,FAO:656,"cherry/parchment/dried cherry, not green coffee"
+robusta coffee (kiboko to faq),656,Coffee; green,other_form,090111,FAO:656,"cherry/parchment/dried cherry, not green coffee"
+robusta coffee (kiboko to graded faq),656,Coffee; green,other_form,090111,FAO:656,"cherry/parchment/dried cherry, not green coffee"
+seed cotton,328,Seed cotton; unginned,fao_basis,,,
+seed cotton (conventional),328,Seed cotton; unginned,fao_basis,,,
+seed cotton (organic),328,Seed cotton; unginned,fao_basis,,,
+seed cotton to cotton lint,,,mixed,,,"several commodities, a conversion, or not a commodity"
+seed cotton to cottonseed,,,mixed,,,"several commodities, a conversion, or not a commodity"
+snow peas,417,Peas; green,fao_basis,070810,,
+sorghum,83,Sorghum,fao_basis,100790,,
+soybean,236,Soya beans,fao_basis,120190,,
+soybean (high-grade),236,Soya beans,fao_basis,120190,,
+soybean (low-grade),236,Soya beans,fao_basis,120190,,
+sugar snaps / snow peas,417,Peas; green,fao_basis,070810,,
+sweet corn,446,Green corn (maize),fao_basis,070999,,
+sweet potato,122,Sweet potatoes,fao_basis,071420,,
+tea,667,Tea leaves,fao_basis,090240,FAO:667,
+tea (green leaf),667,Tea leaves,fao_basis,090240,FAO:667,green leaf
+"threshing services (cowpea, maize, rice, soybean)",,,mixed,,,"several commodities, a conversion, or not a commodity"
+tilapia,,,none,,,fish: not in FAOSTAT crops/livestock
+tilapia (table fish),,,none,,,fish: not in FAOSTAT crops/livestock
+tilapia fingerlings,,,none,,,fish: not in FAOSTAT crops/livestock
+timber (gmelina logs),,,none,,,plantation timber: compare with FAOSTAT forestry by hand
+timber (gmelina),,,none,,,plantation timber: compare with FAOSTAT forestry by hand
+timber logs,,,none,,,plantation timber: compare with FAOSTAT forestry by hand
+tomato,388,Tomatoes,fao_basis,070200,,
+tomato (greenhouse),388,Tomatoes,fao_basis,070200,,
+tomato (open field),388,Tomatoes,fao_basis,070200,,
+vanilla,692,Vanilla; raw,unclear,090510,,green or cured not stated
+vegetables,,,mixed,,,"several commodities, a conversion, or not a commodity"
+wet ginger,720,Ginger; raw,fao_basis,091011,,fresh ginger
+wheat,15,Wheat,fao_basis,100199,,
+yam,137,Yams,fao_basis,071430,,

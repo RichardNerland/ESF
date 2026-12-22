@@ -108,6 +108,30 @@ agent_extraction:
     data_year: data_year
     scale_note: scale_note
 
+additionality:
+  # PRD v1.1 §5.1, v0. Every threshold is a GUESS until reviewed.
+  cagr_years: 5                    # growth window (Atlas years)
+  cagr_base_floor_usd: 1000000     # no CAGR from a tiny base
+  peer_floor_usd: 10000000         # an African "exporter" of the target ships at least this
+  low:                             # any of these -> low additionality
+    share_of_capped_potential: 0.25
+    export_cagr: 0.20
+    latest_exports_usd: 5000000
+    known_operators: 3
+  medium:                          # else any of these -> medium
+    share_of_capped_potential: 0.05
+    export_cagr: 0.10
+    latest_exports_usd: 1000000
+    known_operators: 1
+
+price_reconciliation:
+  # PRD v1.1 §3.3: report prices vs FAOSTAT producer prices and Comtrade export unit values.
+  band: [0.5, 2.0]   # report / database ratio outside this range is flagged
+  year_window: 1     # match the closest database year within ± this many years
+  # `esf comtrade-benchmarks`: extra Comtrade years for the benchmark HS6 codes only
+  # (~40 calls), since report prices go back further than the main pull's years.
+  comtrade_years: [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021]
+
 paper_boom:
   production_window_years: 3       # average the last N FAOSTAT years
   processing_share: 0.5            # GUESS: share of feedstock that could be processed domestically
