@@ -1,0 +1,47 @@
+currency,wdi_iso3,valid_from_year,note
+USD,USA,,no conversion
+EUR,EMU,1999,euro area; WDI EMU series starts 1999
+GBP,GBR,,
+XOF,SEN,,CFA franc BCEAO; same rate for all WAEMU members (Senegal series)
+XAF,CMR,,CFA franc BEAC; same rate for all CEMAC members (Cameroon series)
+KES,KEN,1966,
+TZS,TZA,1966,
+UGX,UGA,1987,new shilling (100 old = 1 new) in 1987
+ETB,ETH,,
+RWF,RWA,,
+BIF,BDI,,
+MWK,MWI,1971,
+ZMW,ZMB,2013,rebased kwacha (1000 old = 1 new) in 2013
+MZN,MOZ,2006,new metical (1000 old = 1 new) in 2006
+AOA,AGO,1999,kwanza (1999); earlier kwanza reajustado and kwanza not convertible
+CDF,COD,1998,
+GHS,GHA,2007,new cedi (10000 old = 1 new) in 2007
+NGN,NGA,1973,
+SLE,SLE,2022,new leone (1000 old = 1 new) in 2022
+GNF,GIN,1986,
+GMD,GMB,1971,
+LRD,LBR,,
+CVE,CPV,,
+MGA,MDG,2005,ariary (5 Malagasy francs = 1 ariary) in 2005; WDI states the series in ariary
+MUR,MUS,,
+SDG,SDN,2007,
+SSP,SSD,2011,
+ERN,ERI,1997,
+ZAR,ZAF,1961,
+NAD,NAM,1993,
+BWP,BWA,1976,
+LSL,LSO,1980,
+SZL,SWZ,1974,
+EGP,EGY,,
+MAD,MAR,,
+TND,TUN,,
+INR,IND,,
+LKR,LKA,,
+MYR,MYS,1967,
+IDR,IDN,1966,
+VND,VNM,1985,
+THB,THA,,
+PHP,PHL,,
+BRL,BRA,1994,real in 1994
+COP,COL,,
+PEN,PER,1991,

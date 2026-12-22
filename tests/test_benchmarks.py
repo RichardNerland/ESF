@@ -145,6 +145,9 @@ def test_every_registered_local_file_is_unique():
     (None, (None, None)),
     ("2020-2015", ("2020-2015", None)),   # reversed: left as is, so it is rejected
     ("FY2019", ("FY2019", None)),
+    ("2016/17", ("2016", "2016/17")),
+    ("2001-02", ("2001", "2001-02")),
+    ("2019/18", ("2019/18", None)),     # reversed short form: left as is
 ])
 def test_split_period(text, expected):
     assert benchmarks.split_period(text) == expected
@@ -161,3 +164,11 @@ def test_year_range_loads_with_start_year_and_period():
     good, bad = benchmarks.validate(raw, {"ACELI-NPL"})
     assert good.select("data_year", "data_period").row(0) == (2015, "2015-2016")
     assert bad.height == 1 and bad["data_year"].item() == "sometime"
+
+
+def test_resolve_doc_ids_matches_bare_file_name_of_subfolder_local_file():
+    docs = pl.DataFrame({"doc_id": ["C2-X", "IDH-Y"],
+                         "local_file": ["corpus2/C2-X.pdf", "y.pdf"]})
+    raw = pl.DataFrame({"source_doc_id": ["C2-X.pdf", "corpus2/C2-X.pdf", "y.pdf", "z.pdf"]})
+    out = benchmarks.resolve_doc_ids(raw, docs)["source_doc_id"].to_list()
+    assert out == ["C2-X", "C2-X", "IDH-Y", "z.pdf"]
