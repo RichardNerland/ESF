@@ -1,4 +1,4 @@
-.PHONY: setup etl-macro etl-reports codebook benchmarks aliases reconcile faostat dims comtrade wdi wto atlas rank warehouse refresh test lint clean
+.PHONY: setup etl-macro etl-reports additionality codebook benchmarks faostat dims comtrade wdi wto atlas rank warehouse refresh test lint clean aliases reconcile
 
 UV ?= uv
 ESF = $(UV) run esf
@@ -31,6 +31,13 @@ reconcile: setup
 
 codebook benchmarks aliases: setup
 	$(ESF) $@
+
+## Additionality screen v0 (needs etl-macro; uses operators named in reports if loaded):
+## writes reports/additionality_top100.csv.
+additionality: setup
+	$(ESF) operators
+	$(ESF) additionality
+	$(ESF) warehouse
 
 ## Same as etl-macro but ignores cached downloads (scheduled quarterly refresh).
 refresh: setup
