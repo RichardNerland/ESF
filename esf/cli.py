@@ -185,6 +185,13 @@ def step_aliases(args) -> None:
             log.info("benchmark commodities: %-12s %d", form, n)
 
 
+def step_collect(args) -> None:
+    from esf.config import settings
+    from esf.extraction import collect
+    for source in settings()["report_sources"]:
+        collect.collect(source, refresh=args.refresh)
+
+
 STEPS = {
     "faostat": step_faostat,
     "dims": step_dims,
@@ -203,6 +210,7 @@ STEPS = {
     "rank": step_rank,
     "warehouse": step_warehouse,
     "codebook": step_codebook,
+    "collect": step_collect,
     "benchmarks": step_benchmarks,
     "operators": step_operators,
     "additionality": step_additionality,

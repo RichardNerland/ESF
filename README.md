@@ -111,6 +111,10 @@ evidence for the plausibility and additionality screens (`docs/PRD.md` v1.1).
   `data/raw/agent_extraction/`, and checks every quote against its page with
   `tools/extraction/verify_quotes.py` before handing back. Image-only pages and unlabelled
   charts are listed, not guessed.
+- **Collecting PDFs:** `uv run esf collect` pulls every PDF in Gatsby Africa's media library
+  into `data/raw/reports/gatsby/` (gitignored), screens out job packs and RFPs, dedupes by
+  SHA-256 and flags a value-chain shortlist (`priority`). The registry is the
+  `report_collection` table and feeds `report_documents`.
 - **Document registry:** `seeds/report_documents.csv` records each report's `doc_id`,
   publisher, URL and local PDF file name. Extraction CSVs may cite the file name; the loader
   resolves it to the `doc_id`.

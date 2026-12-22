@@ -32,6 +32,8 @@ api_limits:
     min_interval_s: 1.0    # bulk files; be polite
   unstats.un.org:
     min_interval_s: 1.0
+  www.gatsbyafrica.org.uk:
+    min_interval_s: 2.0    # publisher site, not an API: be gentle (robots.txt allows /app/uploads)
 
 # Phase 1 macro ETL + paper-boom baseline. Values marked GUESS are placeholders
 # to be replaced by Phase 2 PDF benchmarks / Phase 4 expert markups.
@@ -131,6 +133,47 @@ price_reconciliation:
   # `esf comtrade-benchmarks`: extra Comtrade years for the benchmark HS6 codes only
   # (~40 calls), since report prices go back further than the main pull's years.
   comtrade_years: [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021]
+
+report_sources:
+  # WordPress media libraries listed via /wp-json/wp/v2/media (see esf/extraction/collect.py).
+  gatsby:
+    base_url: https://www.gatsbyafrica.org.uk
+    publisher: Gatsby Africa
+    category: impact_investor
+    doc_prefix: GATSBY
+    # File-name patterns for administrative PDFs that are not reports.
+    exclude_patterns:
+      - candidate-pack
+      - job-pack
+      - position-spec
+      - "(^|-)rfp"
+      - "(^|-)eoi"
+      - expression-of-interest
+      - request-for-proposal
+      - "(^|-)tor-"
+      - pre-qualification
+      - list-of-categories
+      - poster
+      - invite
+      - senior-manager-communications
+      - technical-manager-candidate
+      - learning-week-program
+    # Shortlist for datamint: value chains that match our conversion templates
+    # (wood/forestry, cotton, tea, soya, meat/leather, aquaculture feed, agro-processing).
+    priority_patterns:
+      - forestry
+      - timber
+      - joinery
+      - wood
+      - melia
+      - cotton
+      - tea
+      - soya
+      - meat
+      - aquaculture-regional-feed
+      - agro-processing
+      - bridging-the-gap
+      - lime
 
 paper_boom:
   production_window_years: 3       # average the last N FAOSTAT years

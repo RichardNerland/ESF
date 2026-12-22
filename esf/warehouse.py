@@ -57,6 +57,7 @@ TABLES = {
     "branch_additionality": "branch_additionality/*.parquet",
     "benchmark_aliases": "benchmark_aliases/*.parquet",
     "price_reconciliation": "price_reconciliation/*.parquet",
+    "report_collection": "report_collection/*/*.parquet",
 }
 
 EXTRA_VIEWS = {
