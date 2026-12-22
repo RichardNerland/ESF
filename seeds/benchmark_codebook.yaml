@@ -1,5 +1,6 @@
 # Phase 2 extraction codebook: the operational benchmarks we want from impact-investor, DFI
-# and comparator-boom reports. Rendered for datamint with `uv run esf codebook`.
+# and comparator-boom reports. Rendered for extraction sub-agents with `uv run esf codebook`
+# (-> data/outputs/codebook.md); see tools/extraction/extract_brief.md.
 #
 # Every extracted value MUST come with the document, page number and a verbatim quote
 # (PRD 3.2). Records without them are rejected by esf.extraction.schema.
@@ -10,6 +11,23 @@
 #   definition     what counts
 #   include / exclude / edge_cases   decision rules for the extractor
 
+conventions:
+  # Binding rules for every field. They settle judgement calls met in the IDH SDM run.
+  - Never compute a ratio across different products (e.g. FFB price ÷ CPO price, seed cotton ÷ lint, cherry ÷ green bean). A share counts only if the report states it, or both numbers are for the same product and year. When a stated share compares different products, keep it and say what it compares in scale_note.
+  - Domestic, auction or processor sales prices are not FOB prices. Only prices the report calls FOB or export prices go in fob_price_usd_per_t.
+  - "Ranges: record the midpoint as value and the range in scale_note (all fields, not only FOB)."
+  - Values given in stages (e.g. working-capital days per step) are recorded separately, never summed.
+  - Figures the report cites from other studies count; name the source in scale_note.
+  - "Currency: convert only with an exchange rate the report itself gives, including a paired figure such as \"KES 6,736 (USD 67)\"; state the rate used in scale_note. Otherwise leave value empty and keep the local figure in the quote."
+  - Back-solved figures (e.g. the price "required" to reach a living income or target) are not benchmarks; do not record them.
+  - Numbers read from chart labels count only when the label clearly belongs to one bar or slice in the extracted text; otherwise skip them.
+  - Borderline values are recorded with confidence below 0.5 and a note saying why, rather than dropped.
+  - "Not reported is not zero: if the report does not give a variable, record nothing for it."
+  # Added after the second-corpus QA sample (2026-12-17).
+  - Loss or default rates built by applying assumed haircuts, provisioning percentages or other stated assumptions are basis "modelled", not "observed".
+  - "Volume is not mass: per-m3 figures (jobs, capex, energy, prices) go in per-tonne fields only with a density the report gives; otherwise leave value empty and keep the per-m3 figure in the quote."
+  - "Power is not energy: kW (or MW) ratings never go in energy_kwh_per_mt; only kWh (or MJ/GJ converted to kWh) per tonne of output does."
+
 context:
   # Extract these alongside every value so it can be matched to a venture node.
   country_iso3: ISO-3 code of the country the number describes; "MULTI" if regional/global.
@@ -17,6 +35,8 @@ context:
   conversion_process: Processing step it applies to (e.g. "cashew shelling", "kiln drying"); blank if farm-level.
   data_year: Year the number refers to (not the publication year); blank if not stated.
   scale_note: Plant size, farm size or sample size the number refers to, verbatim if given.
+  basis: '"observed" (a measured or reported actual), "modelled" (an assumption or model input), or "scenario" (a projection, target, or optimistic/pessimistic case).'
+  borrower: 'For sme_npl_share and sme_lending_rate only, who borrows: "SME", "farmer" or "company".'
 
 variables:
   farmer_payout_share:

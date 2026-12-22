@@ -1,0 +1,48 @@
+family,pattern,unless,note
+nuts,\bcashews?\b,,"traders (Olam, ETG) match too: commodity houses that process cashew"
+nuts,\bmacadamias?\b,,
+nuts,\bshea\b,,
+nuts,\b(?:ground|pea)nuts?\b,,
+nuts,\b(?:almonds?|hazelnuts?|walnuts?|pistachios?|pecans?|brazil nuts?)\b,,
+nuts,\b(?:coconuts?|desiccated coconut)\b,,
+fruit,\bmango(?:e?s)?\b,,
+fruit,\bpineapples?\b,,
+fruit,\bavocados?\b,,
+fruit,\b(?:blue|straw|rasp|black|cran)berr(?:y|ies)\b,,
+fruit,\b(?:kiwi ?fruits?|kiwis|papayas?|passion ?fruits?|guavas?)\b,,
+fruit,\b(?:dried|dehydrated|frozen|processed|tropical|fresh|exotic) fruits?\b,\bfresh fruit bunch|\bpalm oil\b,palm "fresh fruit bunches" are not fruit exports
+fruit,\bfruits? (?:processing|processor|exports?|exporter|pulp|puree|preserves|canning|cannery|packing)\b,,
+wood,\bsaw ?mills?\b,,
+wood,\bplywood\b,,
+wood,\bveneers?\b,,
+wood,\b(?:timber|lumber)\b,\bpulp\b|\bpaper\b|\bcellulose\b,pulp and paper are outside the wood family (HS 47-48)
+wood,\bfurniture\b,,
+wood,\b(?:particle ?boards?|MDF|OSB|fibreboard|fiberboard|chipboard)\b,,
+wood,\bwood(?:en)? (?:products?|processing|flooring|panels?|doors|windows|mouldings?|furniture)\b,,
+wood,\bkiln[- ]dried\b,,
+live_to_meat,\b(?:slaughter ?houses?|slaughtering|abattoirs?|meat ?pack(?:ing|ers?)|poultry(?! feed)|broilers?|chickens?|beef|pork|cattle|pig (?:farms?|farming|production|breeding)|swine)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,livestock and slaughter; feed makers left out
+meat_to_prepared,\b(?:sausages?|processed meats?|meat (?:products|processing)|canned meat|corned beef)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,
+fish,\b(?:fish(?:ing|eries|ery)?(?! (?:feed|meal|nets?|gear))|seafood|tuna|tilapia|aquaculture|sardines?|squid|octopus)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b|\b(?:shrimps?|prawns?|salmon)\b,shrimp and salmon have their own chains
+shrimp,\b(?:shrimps?|prawns?)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,
+salmon,\bsalmon\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,
+dairy,\b(?:dairy|dairies|milk|cheeses?|yogh?urts?)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b|\bcoconut milk\b,
+vegetables,\b(?:tomato(?:es)?|potato(?:es)?|onions?|mushrooms?|green beans|(?:fresh|frozen|dried|canned|processed) vegetables|vegetables? (?:processing|exports?|farms?|farming|production|growing|cannery))\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,
+pulses,\b(?:pulses|lentils?|chick ?peas?|cowpeas?|pigeon ?peas?|dr(?:y|ied) beans|mung beans?)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,
+coffee,\bcoffee\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b|\bcoffee (?:shops?|houses?|machines?)\b,
+tea,\btea\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,
+cereals,\b(?:flour|wheat|maize|barley|malt|maltings?|pasta|biscuits?|baker(?:y|ies)|breakfast cereals?|sorghum|grain (?:processing|milling))\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,
+rice,\brice\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,
+oilseeds,\b(?:oil ?seeds?|soy|soya|soy ?beans?|sunflower|sesame|rapeseed|canola|cottonseed)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,palm oil is not in the chain; shea is logged under nuts
+sugar,\b(?:sugar|sugar ?cane|sugar ?beets?|confectionery)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,
+cocoa,\b(?:cocoa|cacao|chocolates?)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,
+tobacco,\b(?:tobacco|cigarettes?|cigars?)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,
+hides_to_leather,\b(?:tanner(?:y|ies)|leather|hides)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b|\b(?:footwear|shoes?)\b,
+leather_to_goods,\b(?:footwear|shoes?|handbags?|leather goods)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,
+cotton_to_textiles,\b(?:cotton|spinning mills?|denim|cotton yarns?|textile mills?|weaving)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b|\b(?:garments?|apparel|hybrid seeds?)\b,
+textiles_to_apparel,\b(?:apparel|garments?|clothing|knitwear|shirts)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,
+pulp_to_paper,\b(?:pulp mills?|pulp (?:and|&) paper|paper mills?|newsprint|tissue paper|paper ?board|corrugated|kraft|cellulose|paper production|pulp production)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,includes converters (boxes and tissue)
+iron,\b(?:steel ?(?:mills?|plants?|works|makers?|producers?|production|making)|iron ore|rebars?|pig iron|(?:hot|cold)[- ]rolled)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,
+aluminium,\b(?:bauxite|alumina|alumini?um smelters?|alumini?um production)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,
+copper,\bcopper\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b|\b(?:cables?|wires?|transmission)\b,
+petroleum,\b(?:oil refiner(?:y|ies)|petroleum refin\w+|refining of (?:crude|petroleum)|crude oil|oil ?fields?)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b|\b(?:soy ?bean|edible)\b,
+rubber,\b(?:natural rubber|rubber (?:plantations?|estates?|gloves|processing|trees)|latex|tyres?|tires?)\b,\b(?:supermarkets?|hypermarkets?|grocery|retailers?|restaurants?|microfinance|banks?|funds?|online)\b,only natural rubber and tyres and gloves (the chain's codes)

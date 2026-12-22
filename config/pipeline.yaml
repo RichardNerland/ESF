@@ -10,6 +10,26 @@ api_limits:
     min_interval_s: 0.2
   atlas.hks.harvard.edu:
     min_interval_s: 0.55   # documented: 120 requests/minute
+  disclosuresservice.ifc.org:
+    min_interval_s: 1.0    # undocumented per-project JSON; be polite
+  datacatalogapi.worldbank.org:
+    min_interval_s: 0.5    # Finances One; undocumented, 1,000 rows per call
+  www.afdb.org:
+    min_interval_s: 2.0
+  idbinvest.org:
+    min_interval_s: 2.0
+  www.ebrd.com:
+    min_interval_s: 2.0
+  www.norfund.no:
+    min_interval_s: 2.0
+  impactfund.dk:
+    min_interval_s: 2.0
+  aidstream.s3.us-west-2.amazonaws.com:
+    min_interval_s: 1.0
+  dataverse.nl:
+    min_interval_s: 2.0
+  dataverse.harvard.edu:
+    min_interval_s: 1.0    # bulk files; be polite
   unstats.un.org:
     min_interval_s: 1.0
   www.gatsbyafrica.org.uk:
@@ -47,6 +67,11 @@ wdi:
     EG.ELC.ACCS.ZS: electricity_access_pct
     LP.LPI.OVRL.XQ: lpi_overall
     NE.EXP.GNFS.CD: exports_gns_usd
+  # Official exchange rate (LCU per USD, period average), from 1960 so old feasibility
+  # studies can be converted (esf/extraction/native.py).
+  fx_first_year: 1960
+  fx_indicators:
+    PA.NUS.FCRF: lcu_per_usd
   # Electricity cost is not in WDI (Doing Business was discontinued). TODO Phase 2.
 
 wto:
@@ -62,24 +87,52 @@ wto:
   # WTO economy codes: EU 918, USA 840, CHN 156, GBR 826, JPN 392, IND 356.
   preference_markets: ["918", "840", "156", "826", "392", "356"]
 
-datamint:
-  # Phase 2 PDF extraction runs in datamint (datamint.ing). Drop its CSV exports in
-  # data/raw/datamint/. Map datamint's column names (right) to ours (left).
-  # PLACEHOLDER names until we see a real export.
+agent_extraction:
+  # PDF extraction: one Claude sub-agent per report reads the text layer and writes one CSV
+  # (tools/extraction/extract_brief.md). Put the CSVs in data/raw/agent_extraction/.
+  # Map their columns (right) to ours (left). source_doc_id may be a PDF file name: it is
+  # resolved through report_documents.local_file.
+  default_confidence: 0.5   # used when a row carries no confidence
   columns:
-    source_doc_id: document
+    source_doc_id: filename
     page_num: page
     verbatim_quote: quote
-    parameter_name: variable
+    parameter_name: field
     value: value
     extraction_confidence: confidence
-    extractor_reasoning: reasoning
+    extractor_reasoning: note
+    basis: basis
+    borrower: borrower
+    extraction_run: source
     country_iso3: country_iso3
     commodity: commodity
     conversion_process: conversion_process
     data_year: data_year
     scale_note: scale_note
-  default_confidence: 0.5   # used when the export carries no confidence column
+
+additionality:
+  # PRD v1.1 §5.1, v0. Every threshold is a GUESS until reviewed.
+  cagr_years: 5                    # growth window (Atlas years)
+  cagr_base_floor_usd: 1000000     # no CAGR from a tiny base
+  peer_floor_usd: 10000000         # an African "exporter" of the target ships at least this
+  low:                             # any of these -> low additionality
+    share_of_capped_potential: 0.25
+    export_cagr: 0.20
+    latest_exports_usd: 5000000
+    known_operators: 3
+  medium:                          # else any of these -> medium
+    share_of_capped_potential: 0.05
+    export_cagr: 0.10
+    latest_exports_usd: 1000000
+    known_operators: 1
+
+price_reconciliation:
+  # PRD v1.1 §3.3: report prices vs FAOSTAT producer prices and Comtrade export unit values.
+  band: [0.5, 2.0]   # report / database ratio outside this range is flagged
+  year_window: 1     # match the closest database year within ± this many years
+  # `esf comtrade-benchmarks`: extra Comtrade years for the benchmark HS6 codes only
+  # (~40 calls), since report prices go back further than the main pull's years.
+  comtrade_years: [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021]
 
 report_sources:
   # WordPress media libraries listed via /wp-json/wp/v2/media (see esf/extraction/collect.py).
@@ -147,3 +200,113 @@ atlas:
   year_max: 2024           # latest year per the API's dataAvailability query (checked 2026-12)
   country_batch_size: 25   # countries per aliased countryYear request
   request_pause_s: 0.6     # API limit is 120 requests/minute
+
+dfi:
+  # DFI and agency portfolios for the backtest attempts log (PRD 9.9, esf/etl/dfi.py).
+  finances_one_api: https://datacatalogapi.worldbank.org/dexapps/fone/api/apiservice
+  sources:
+    ifc:                                                               # IFC investment projects, 1993+
+      kind: finances_one
+      dataset: DS00499
+      resource: RS00448
+      # one disclosure call per project in these industries, for its description (~1,500 calls)
+      detail_industries: [Agribusiness and Forestry, Manufacturing]
+    miga: {kind: finances_one, dataset: DS00988, resource: RS00918}    # MIGA guarantees issued
+    afdb_private: {kind: iati_xml, url: "https://www.afdb.org/sites/default/files/iati/iatinonsovereignprojectsdata.xml"}
+    idb_invest: {kind: iati_xml, url: "https://idbinvest.org/sites/default/files/iati_publish_projects.xml"}
+    ebrd: {kind: iati_xml, url: "https://www.ebrd.com/content/dam/ebrd_dxp/assets/xml/iati/EBRD_IATI_Activity.xml"}
+    bii: {kind: iati_xml, url: "https://aidstream.s3.us-west-2.amazonaws.com/xml/bii-activities.xml"}  # CC-BY
+    # the file name carries the month; update from https://www.norfund.no/investment-overview/
+    # norfund.no answers scripted downloads with 403: save the file by hand from that page's
+    # "Download here" link into data/raw/dfi/norfund/ (same file name); the loader then uses it.
+    norfund: {kind: norfund_xlsx, url: "https://www.norfund.no/wp-content/uploads/2026/12/Norfunds-Investment-Overview-December-2026.xlsx"}
+    # audited portfolio, every project since 1967; '*' = operation discontinued
+    ifu: {kind: ifu_pdf, url: "https://impactfund.dk/wp-content/uploads/2025/09/30/project-portfolio-2024.pdf", expected_projects: 1366}
+atlas_history:
+  # Growth Lab bulk trade files on Harvard Dataverse (CC0; cite the Atlas). Long histories for
+  # the backtest (PRD section 9): HS92 1995+, SITC rev. 2 1962+, HS12 2012+. File ids are
+  # resolved per run.
+  dataverse_api: https://dataverse.harvard.edu/api
+  keep_raw: false            # delete each bulk CSV once its Parquet is written (Dataverse keeps it)
+  datasets:
+    hs92: doi:10.7910/DVN/T4CHWJ          # International Trade Data (HS, 92)
+    hs12: doi:10.7910/DVN/YAVJDF          # International Trade Data (HS, 12): splits cashew 0801.31/.32
+    sitc: doi:10.7910/DVN/H8SFD2          # International Trade Data (SITC, Rev. 2)
+    classifications: doi:10.7910/DVN/3BAL1O
+  files:
+    atlas_hist_hs92_4: {dataset: hs92, file: hs92_country_product_year_4.csv}
+    atlas_hist_hs92_6: {dataset: hs92, file: hs92_country_product_year_6.csv}
+    atlas_hist_sitc_4: {dataset: sitc, file: sitc_country_product_year_4.csv}
+    atlas_hist_hs12_6: {dataset: hs12, file: hs12_country_product_year_6.csv}   # ~460 MB
+    atlas_hist_hs92_world_4: {dataset: hs92, file: hs92_product_year_4.csv}
+    atlas_hist_sitc_world_4: {dataset: sitc, file: sitc_product_year_4.csv}
+    atlas_hist_product_hs92: {dataset: classifications, file: product_hs92.csv}
+    atlas_hist_product_hs12: {dataset: classifications, file: product_hs12.csv}
+    atlas_hist_product_sitc: {dataset: classifications, file: product_sitc.csv}
+    atlas_hist_country: {dataset: classifications, file: location_country.csv}
+
+long_run:                  # esf/etl/long_run.py: incomes from 1950, US prices from 1960
+  maddison_url: https://dataverse.nl/api/access/datafile/421302   # doi:10.34894/INZBF2, CC BY 4.0
+  deflator_url: https://api.worldbank.org/v2/country/USA/indicator/NY.GDP.DEFL.ZS
+
+backtest:
+  # PRD section 9. Outcomes from atlas_hist_hs92_6 (esf/backtest/all_products.py).
+  horizons: [5, 10]
+  boom:
+    horizon_years: 10        # the horizon reported in reports/backtest_chains_booms.csv
+    share_min: 0.01          # at t+h the country holds at least 1% of world exports
+    share_multiple: 3.0      # ... and at least 3x its share at t
+    share_floor: 0.001       # share at t is floored at 0.1% so tiny bases don't all boom
+    value_min_usd: 25000000  # ... and exports at t+h are at least $25M (current USD)
+    growth:                  # second definition (grow_t{h}): growth without the 1% share bar
+      share_multiple: 2.0      # world share at t+h >= 2x the share at t ...
+      share_floor: 0.0005      # ... floored at 0.05%, so growth from nothing must reach 0.1%
+      value_min_usd: 100000000 # ... and exports at t+h are at least $100M (current USD)
+  screens:                   # a-priori screens at t (esf/backtest/screens.py)
+    feedstock_share_min: 0.01  # holds >= 1% of world exports of the family's raw role
+    nascent_min: 0.0005        # already holds >= 0.05% of the target role (and < share_min)
+    peer_share_min: 0.05       # other countries in its region hold >= 5% of the target role
+    related_pct_min: 0.75      # in the top quarter of countries by Atlas relatedness to the target
+  # entrepots whose exports are largely re-exports: left out of calibration
+  re_export_hubs: [BEL, NLD, LUX, HKG, SGP, ARE, PAN]
+  booms:                     # esf/backtest/booms.py: signals learned on 1962+ history
+    income_max: 0.3              # real income per person, share of the US
+    min_usd: 1000000             # in each of the last four years, constant dollars
+    share_max: 0.01
+    min_world_usd: 1000000000
+    established_share: 0.001     # splits the ranking into established and early industries
+    list_n: 25
+    test_n: 10
+    hubs: [BEL, NLD, LUX, HKG, SGP, ARE, PAN]
+    systems:
+      sitc:
+        table: atlas_hist_sitc_4
+        code: product_sitc_code
+        machinery: ["71", "72", "73", "74", "75", "76", "77", "78", "87", "88"]
+        # mining, fuels, metals, raw logs, gems, tobacco, arms, coins, ships and aircraft, unspecified
+        exclude: ["12", "2470", "2471", "2472", "2479", "27", "28", "32", "33", "34", "35", "667",
+                  "67", "68", "79", "91", "93", "94", "95", "96", "97", "XX"]
+      hs:
+        table: atlas_hist_hs92_4
+        code: product_hs92_code
+        machinery: ["84", "85", "87", "90"]
+        exclude: ["24", "25", "26", "27", "4403", "71", "72", "74", "75", "76", "78", "79", "80",
+                  "81", "86", "88", "89", "93", "97", "98", "99", "XX"]
+  prospects:                 # esf/backtest/prospects.py: the long list and its past record
+    min_value_usd: 1000000       # exported in each of the last four years
+    min_world_usd: 1000000000    # world market
+    min_headroom_usd: 25000000   # extra exports a year at the target share
+    share_max: 0.01              # not already an established exporter; also caps the target share
+    share_floor: 0.0001
+    target_multiple: 3.0         # GUESS: target = 3x today's share ...
+    target_min: 0.001            # GUESS: ... or 0.1% of world exports if that is more
+    max_recent_growth: 2.0       # already taking off if the share has more than doubled in 5 years
+    export_import_min: 0.25      # GUESS: exports below this share of imports are likely re-exports
+    export_import_min_machinery: 1.0   # GUESS: stricter where used and hired equipment moves
+    per_country: 4
+    per_heading: 3
+    longlist: 80
+    best_n: 25                   # after desk review (data/prospects.yaml)
+    best_per_country: 3
+    best_per_heading: 2
+    history_years: [2009, 2010, 2011, 2012, 2013, 2014]

@@ -87,6 +87,46 @@ def step_atlas(args) -> None:
         log.warning("atlas step skipped: %s", exc)
 
 
+def step_dfi(args) -> None:
+    from esf.etl import dfi
+    dfi.run(refresh=args.refresh)
+
+
+def step_backtest_attempts(args) -> None:
+    from esf.backtest import attempts
+    attempts.run()
+
+
+def step_atlas_history(args) -> None:
+    from esf.etl import atlas_history
+    atlas_history.run(refresh=args.refresh)
+
+
+def step_long_run(args) -> None:
+    from esf.etl import long_run
+    long_run.run(refresh=args.refresh)
+
+
+def step_booms(args) -> None:
+    from esf.backtest import booms
+    booms.run()
+
+
+def step_prospects(args) -> None:
+    from esf.backtest import prospects
+    prospects.run()
+
+
+def step_backtest_all(args) -> None:
+    from esf.backtest import all_products
+    all_products.run()
+
+
+def step_backtest_site(args) -> None:
+    from esf.backtest import site
+    site.run()
+
+
 def step_rank(args) -> None:
     from esf.rankings import paper_boom
     paper_boom.run()
@@ -99,12 +139,50 @@ def step_warehouse(args) -> None:
 
 def step_codebook(args) -> None:
     from esf.extraction import codebook
-    log.info("datamint codebook -> %s", codebook.write())
+    log.info("codebook -> %s", codebook.write())
+
+
+def step_operators(args) -> None:
+    from esf.extraction import operators
+    operators.run()
+
+
+def step_additionality(args) -> None:
+    from esf.rankings import additionality
+    additionality.run()
 
 
 def step_benchmarks(args) -> None:
     from esf.extraction import benchmarks
     benchmarks.run()
+
+
+def step_comtrade_benchmarks(args) -> None:
+    """Older Comtrade years for the HS6 codes report prices map to (benchmark_aliases)."""
+    from esf.config import settings
+    from esf.etl import comtrade
+
+    geo = pl.read_parquet(paths().parquet / "dim_geography" / "data.parquet")
+    partners = geo.filter("is_africa_in_scope")["comtrade_code"].drop_nulls().to_list()
+    hs6 = sorted(pl.read_parquet(paths().parquet / "benchmark_aliases" / "data.parquet")["hs6"]
+                 .drop_nulls().unique().to_list())
+    years = settings()["price_reconciliation"]["comtrade_years"]
+    comtrade.run_targeted(hs6, years, partners, "comtrade_benchmark_hs6", refresh=args.refresh)
+
+
+def step_reconcile(args) -> None:
+    from esf.extraction import reconcile
+    reconcile.run()
+
+
+def step_aliases(args) -> None:
+    from esf.extraction import aliases
+    df = aliases.load()
+    _write(df, "benchmark_aliases")
+    bench = paths().parquet / "extracted_benchmarks" / "data.parquet"
+    if bench.exists():
+        for form, n in aliases.coverage(pl.read_parquet(bench), df).iter_rows():
+            log.info("benchmark commodities: %-12s %d", form, n)
 
 
 def step_collect(args) -> None:
@@ -121,11 +199,24 @@ STEPS = {
     "wdi": step_wdi,
     "wto": step_wto,
     "atlas": step_atlas,
+    "dfi": step_dfi,
+    "backtest-attempts": step_backtest_attempts,
+    "atlas-history": step_atlas_history,
+    "backtest-all": step_backtest_all,
+    "long-run": step_long_run,
+    "booms": step_booms,
+    "prospects": step_prospects,
+    "backtest-site": step_backtest_site,
     "rank": step_rank,
     "warehouse": step_warehouse,
     "codebook": step_codebook,
     "collect": step_collect,
     "benchmarks": step_benchmarks,
+    "operators": step_operators,
+    "additionality": step_additionality,
+    "aliases": step_aliases,
+    "comtrade-benchmarks": step_comtrade_benchmarks,
+    "reconcile": step_reconcile,
 }
 MACRO_ORDER = [
     "faostat", "dims", "comtrade", "wdi", "wto", "atlas", "rank", "warehouse",
