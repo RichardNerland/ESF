@@ -36,12 +36,14 @@ def run(refresh: bool = False) -> Path:
     cache = paths().raw / "wdi"
     last_year = dt.date.today().year
     records: list[dict] = []
-    for code, name in cfg["indicators"].items():
+    groups = [(cfg["indicators"], cfg["first_year"]),
+              (cfg.get("fx_indicators", {}), cfg.get("fx_first_year", cfg["first_year"]))]
+    for code, name, first_year in [(c, n, y) for ind, y in groups for c, n in ind.items()]:
         page = 1
         n_before = len(records)
         while True:
             params = {"format": "json", "per_page": 20000, "page": page,
-                      "date": f"{cfg['first_year']}:{last_year}"}
+                      "date": f"{first_year}:{last_year}"}
             payload, _ = http.get_json_cached(BASE.format(indicator=code), cache, params=params,
                                               refresh=refresh)
             meta, rows = parse_page(payload["body"])
