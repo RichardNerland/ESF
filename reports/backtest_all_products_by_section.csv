@@ -1,0 +1,969 @@
+definition,horizon,section,screen,value,n_country_years,n_booms,share_of_all_booms,boom_rate,base_rate,lift
+big,5,All products,n_screens,0,2391914,438,0.0293,0.0002,0.0024,0.0769
+big,5,All products,n_screens,1,2773997,1959,0.1309,0.0007,0.0024,0.2967
+big,5,All products,n_screens,2,658342,4897,0.3273,0.0074,0.0024,3.1248
+big,5,All products,n_screens,3,460272,7666,0.5124,0.0167,0.0024,6.9967
+big,5,All products,n_screens,4,0,0,0.0,,0.0024,
+big,5,All products,nascent,False,5431554,2561,0.1712,0.0005,0.0024,0.1981
+big,5,All products,nascent,True,852971,12399,0.8288,0.0145,0.0024,6.1065
+big,5,All products,peers,False,2588158,2022,0.1352,0.0008,0.0024,0.3282
+big,5,All products,peers,True,3696367,12938,0.8648,0.0035,0.0024,1.4704
+big,5,All products,related,False,5362366,5546,0.3707,0.001,0.0024,0.4345
+big,5,All products,related,True,922159,9414,0.6293,0.0102,0.0024,4.2885
+big,5,I Live animals and animal products,n_screens,0,81508,11,0.02,0.0001,0.0025,0.0545
+big,5,I Live animals and animal products,n_screens,1,99741,62,0.1127,0.0006,0.0025,0.2508
+big,5,I Live animals and animal products,n_screens,2,26601,219,0.3982,0.0082,0.0025,3.322
+big,5,I Live animals and animal products,n_screens,3,14077,258,0.4691,0.0183,0.0025,7.3953
+big,5,I Live animals and animal products,n_screens,4,0,0,0.0,,0.0025,
+big,5,I Live animals and animal products,nascent,False,188384,61,0.1109,0.0003,0.0025,0.1307
+big,5,I Live animals and animal products,nascent,True,33543,489,0.8891,0.0146,0.0025,5.8824
+big,5,I Live animals and animal products,peers,False,92396,105,0.1909,0.0011,0.0025,0.4585
+big,5,I Live animals and animal products,peers,True,129531,445,0.8091,0.0034,0.0025,1.3862
+big,5,I Live animals and animal products,related,False,189827,210,0.3818,0.0011,0.0025,0.4464
+big,5,I Live animals and animal products,related,True,32100,340,0.6182,0.0106,0.0025,4.2739
+big,5,II Vegetable products,n_screens,0,133017,26,0.0265,0.0002,0.0024,0.0801
+big,5,II Vegetable products,n_screens,1,188964,126,0.1284,0.0007,0.0024,0.2732
+big,5,II Vegetable products,n_screens,2,49838,456,0.4648,0.0091,0.0024,3.7485
+big,5,II Vegetable products,n_screens,3,30090,373,0.3802,0.0124,0.0024,5.0786
+big,5,II Vegetable products,n_screens,4,0,0,0.0,,0.0024,
+big,5,II Vegetable products,nascent,False,338970,154,0.157,0.0005,0.0024,0.1861
+big,5,II Vegetable products,nascent,True,62939,827,0.843,0.0131,0.0024,5.3832
+big,5,II Vegetable products,peers,False,148984,155,0.158,0.001,0.0024,0.4262
+big,5,II Vegetable products,peers,True,252925,826,0.842,0.0033,0.0024,1.338
+big,5,II Vegetable products,related,False,338863,477,0.4862,0.0014,0.0024,0.5767
+big,5,II Vegetable products,related,True,63046,504,0.5138,0.008,0.0024,3.2752
+big,5,III Fats and oils,n_screens,0,43819,9,0.0305,0.0002,0.0026,0.0785
+big,5,III Fats and oils,n_screens,1,49717,54,0.1831,0.0011,0.0026,0.415
+big,5,III Fats and oils,n_screens,2,12196,110,0.3729,0.009,0.0026,3.4458
+big,5,III Fats and oils,n_screens,3,6970,122,0.4136,0.0175,0.0026,6.6871
+big,5,III Fats and oils,n_screens,4,0,0,0.0,,0.0026,
+big,5,III Fats and oils,nascent,False,98146,49,0.1661,0.0005,0.0026,0.1907
+big,5,III Fats and oils,nascent,True,14556,246,0.8339,0.0169,0.0026,6.4566
+big,5,III Fats and oils,peers,False,48947,59,0.2,0.0012,0.0026,0.4605
+big,5,III Fats and oils,peers,True,63755,236,0.8,0.0037,0.0026,1.4142
+big,5,III Fats and oils,related,False,95994,137,0.4644,0.0014,0.0026,0.5452
+big,5,III Fats and oils,related,True,16708,158,0.5356,0.0095,0.0026,3.6128
+big,5,IV Prepared foodstuffs beverages tobacco,n_screens,0,94675,8,0.0111,0.0001,0.0025,0.0332
+big,5,IV Prepared foodstuffs beverages tobacco,n_screens,1,127181,62,0.0861,0.0005,0.0025,0.1914
+big,5,IV Prepared foodstuffs beverages tobacco,n_screens,2,35718,262,0.3639,0.0073,0.0025,2.8793
+big,5,IV Prepared foodstuffs beverages tobacco,n_screens,3,25046,388,0.5389,0.0155,0.0025,6.0808
+big,5,IV Prepared foodstuffs beverages tobacco,n_screens,4,0,0,0.0,,0.0025,
+big,5,IV Prepared foodstuffs beverages tobacco,nascent,False,232441,74,0.1028,0.0003,0.0025,0.125
+big,5,IV Prepared foodstuffs beverages tobacco,nascent,True,50179,646,0.8972,0.0129,0.0025,5.0534
+big,5,IV Prepared foodstuffs beverages tobacco,peers,False,105711,87,0.1208,0.0008,0.0025,0.323
+big,5,IV Prepared foodstuffs beverages tobacco,peers,True,176909,633,0.8792,0.0036,0.0025,1.4045
+big,5,IV Prepared foodstuffs beverages tobacco,related,False,235953,249,0.3458,0.0011,0.0025,0.4142
+big,5,IV Prepared foodstuffs beverages tobacco,related,True,46667,471,0.6542,0.0101,0.0025,3.9617
+big,5,V Mineral products,n_screens,0,91722,84,0.0603,0.0009,0.0041,0.2231
+big,5,V Mineral products,n_screens,1,191950,373,0.268,0.0019,0.0041,0.4734
+big,5,V Mineral products,n_screens,2,37347,549,0.3944,0.0147,0.0041,3.5809
+big,5,V Mineral products,n_screens,3,18067,386,0.2773,0.0214,0.0041,5.2044
+big,5,V Mineral products,n_screens,4,0,0,0.0,,0.0041,
+big,5,V Mineral products,nascent,False,297280,430,0.3089,0.0014,0.0041,0.3523
+big,5,V Mineral products,nascent,True,41806,962,0.6911,0.023,0.0041,5.6054
+big,5,V Mineral products,peers,False,99780,246,0.1767,0.0025,0.0041,0.6006
+big,5,V Mineral products,peers,True,239306,1146,0.8233,0.0048,0.0041,1.1665
+big,5,V Mineral products,related,False,299353,871,0.6257,0.0029,0.0041,0.7088
+big,5,V Mineral products,related,True,39733,521,0.3743,0.0131,0.0041,3.1942
+big,5,VI Chemicals,n_screens,0,329730,48,0.0286,0.0001,0.0019,0.0774
+big,5,VI Chemicals,n_screens,1,412795,227,0.135,0.0005,0.0019,0.2922
+big,5,VI Chemicals,n_screens,2,91380,580,0.345,0.0063,0.0019,3.3731
+big,5,VI Chemicals,n_screens,3,59437,826,0.4914,0.0139,0.0019,7.3854
+big,5,VI Chemicals,n_screens,4,0,0,0.0,,0.0019,
+big,5,VI Chemicals,nascent,False,789238,316,0.188,0.0004,0.0019,0.2128
+big,5,VI Chemicals,nascent,True,104104,1365,0.812,0.0131,0.0019,6.9681
+big,5,VI Chemicals,peers,False,350456,209,0.1243,0.0006,0.0019,0.3169
+big,5,VI Chemicals,peers,True,542886,1472,0.8757,0.0027,0.0019,1.441
+big,5,VI Chemicals,related,False,766466,653,0.3885,0.0009,0.0019,0.4528
+big,5,VI Chemicals,related,True,126876,1028,0.6115,0.0081,0.0019,4.3059
+big,5,VII Plastics and rubber,n_screens,0,86057,0,0.0,0.0,0.0018,0.0
+big,5,VII Plastics and rubber,n_screens,1,89958,27,0.0703,0.0003,0.0018,0.1694
+big,5,VII Plastics and rubber,n_screens,2,22551,115,0.2995,0.0051,0.0018,2.8786
+big,5,VII Plastics and rubber,n_screens,3,18196,242,0.6302,0.0133,0.0018,7.5074
+big,5,VII Plastics and rubber,n_screens,4,0,0,0.0,,0.0018,
+big,5,VII Plastics and rubber,nascent,False,185529,27,0.0703,0.0001,0.0018,0.0821
+big,5,VII Plastics and rubber,nascent,True,31233,357,0.9297,0.0114,0.0018,6.4522
+big,5,VII Plastics and rubber,peers,False,92703,31,0.0807,0.0003,0.0018,0.1888
+big,5,VII Plastics and rubber,peers,True,124059,353,0.9193,0.0028,0.0018,1.6062
+big,5,VII Plastics and rubber,related,False,182406,111,0.2891,0.0006,0.0018,0.3435
+big,5,VII Plastics and rubber,related,True,34356,273,0.7109,0.0079,0.0018,4.4855
+big,5,VIII Hides leather and furskins,n_screens,0,39722,0,0.0,0.0,0.0017,0.0
+big,5,VIII Hides leather and furskins,n_screens,1,46786,24,0.1364,0.0005,0.0017,0.3105
+big,5,VIII Hides leather and furskins,n_screens,2,12666,80,0.4545,0.0063,0.0017,3.8228
+big,5,VIII Hides leather and furskins,n_screens,3,7349,72,0.4091,0.0098,0.0017,5.9297
+big,5,VIII Hides leather and furskins,n_screens,4,0,0,0.0,,0.0017,
+big,5,VIII Hides leather and furskins,nascent,False,88997,36,0.2045,0.0004,0.0017,0.2448
+big,5,VIII Hides leather and furskins,nascent,True,17526,140,0.7955,0.008,0.0017,4.8348
+big,5,VIII Hides leather and furskins,peers,False,43426,8,0.0455,0.0002,0.0017,0.1115
+big,5,VIII Hides leather and furskins,peers,True,63097,168,0.9545,0.0027,0.0017,1.6115
+big,5,VIII Hides leather and furskins,related,False,92981,84,0.4773,0.0009,0.0017,0.5468
+big,5,VIII Hides leather and furskins,related,True,13542,92,0.5227,0.0068,0.0017,4.1118
+big,5,IX Wood and articles of wood,n_screens,0,53547,6,0.0231,0.0001,0.0019,0.0586
+big,5,IX Wood and articles of wood,n_screens,1,57335,23,0.0885,0.0004,0.0019,0.2097
+big,5,IX Wood and articles of wood,n_screens,2,13780,72,0.2769,0.0052,0.0019,2.7311
+big,5,IX Wood and articles of wood,n_screens,3,11240,159,0.6115,0.0141,0.0019,7.3941
+big,5,IX Wood and articles of wood,n_screens,4,0,0,0.0,,0.0019,
+big,5,IX Wood and articles of wood,nascent,False,114380,21,0.0808,0.0002,0.0019,0.096
+big,5,IX Wood and articles of wood,nascent,True,21522,239,0.9192,0.0111,0.0019,5.8045
+big,5,IX Wood and articles of wood,peers,False,59590,25,0.0962,0.0004,0.0019,0.2193
+big,5,IX Wood and articles of wood,peers,True,76312,235,0.9038,0.0031,0.0019,1.6096
+big,5,IX Wood and articles of wood,related,False,115121,90,0.3462,0.0008,0.0019,0.4086
+big,5,IX Wood and articles of wood,related,True,20781,170,0.6538,0.0082,0.0019,4.276
+big,5,X Pulp and paper,n_screens,0,83138,15,0.0317,0.0002,0.0023,0.0791
+big,5,X Pulp and paper,n_screens,1,87013,96,0.203,0.0011,0.0023,0.4835
+big,5,X Pulp and paper,n_screens,2,20599,120,0.2537,0.0058,0.0023,2.553
+big,5,X Pulp and paper,n_screens,3,16537,242,0.5116,0.0146,0.0023,6.4131
+big,5,X Pulp and paper,n_screens,4,0,0,0.0,,0.0023,
+big,5,X Pulp and paper,nascent,False,178152,110,0.2326,0.0006,0.0023,0.2706
+big,5,X Pulp and paper,nascent,True,29135,363,0.7674,0.0125,0.0023,5.4601
+big,5,X Pulp and paper,peers,False,89623,81,0.1712,0.0009,0.0023,0.3961
+big,5,X Pulp and paper,peers,True,117664,392,0.8288,0.0033,0.0023,1.46
+big,5,X Pulp and paper,related,False,176264,166,0.351,0.0009,0.0023,0.4127
+big,5,X Pulp and paper,related,True,31023,307,0.649,0.0099,0.0023,4.3368
+big,5,XI Textiles and apparel,n_screens,0,322560,38,0.0324,0.0001,0.0016,0.0757
+big,5,XI Textiles and apparel,n_screens,1,296446,119,0.1014,0.0004,0.0016,0.2581
+big,5,XI Textiles and apparel,n_screens,2,79055,415,0.3538,0.0052,0.0016,3.375
+big,5,XI Textiles and apparel,n_screens,3,56073,601,0.5124,0.0107,0.0016,6.8908
+big,5,XI Textiles and apparel,n_screens,4,0,0,0.0,,0.0016,
+big,5,XI Textiles and apparel,nascent,False,640305,177,0.1509,0.0003,0.0016,0.1777
+big,5,XI Textiles and apparel,nascent,True,113829,996,0.8491,0.0087,0.0016,5.6254
+big,5,XI Textiles and apparel,peers,False,351515,162,0.1381,0.0005,0.0016,0.2963
+big,5,XI Textiles and apparel,peers,True,402619,1011,0.8619,0.0025,0.0016,1.6144
+big,5,XI Textiles and apparel,related,False,647807,428,0.3649,0.0007,0.0016,0.4248
+big,5,XI Textiles and apparel,related,True,106327,745,0.6351,0.007,0.0016,4.5047
+big,5,XII Footwear and headgear,n_screens,0,46776,3,0.0316,0.0001,0.0009,0.0691
+big,5,XII Footwear and headgear,n_screens,1,36946,14,0.1474,0.0004,0.0009,0.4083
+big,5,XII Footwear and headgear,n_screens,2,10369,39,0.4105,0.0038,0.0009,4.0528
+big,5,XII Footwear and headgear,n_screens,3,8274,39,0.4105,0.0047,0.0009,5.079
+big,5,XII Footwear and headgear,n_screens,4,0,0,0.0,,0.0009,
+big,5,XII Footwear and headgear,nascent,False,87158,14,0.1474,0.0002,0.0009,0.1731
+big,5,XII Footwear and headgear,nascent,True,15207,81,0.8526,0.0053,0.0009,5.7394
+big,5,XII Footwear and headgear,peers,False,50890,11,0.1158,0.0002,0.0009,0.2329
+big,5,XII Footwear and headgear,peers,True,51475,84,0.8842,0.0016,0.0009,1.7584
+big,5,XII Footwear and headgear,related,False,86541,51,0.5368,0.0006,0.0009,0.635
+big,5,XII Footwear and headgear,related,True,15824,44,0.4632,0.0028,0.0009,2.9962
+big,5,XIII Stone ceramics and glass,n_screens,0,101454,7,0.0141,0.0001,0.002,0.0343
+big,5,XIII Stone ceramics and glass,n_screens,1,100599,36,0.0724,0.0004,0.002,0.1781
+big,5,XIII Stone ceramics and glass,n_screens,2,25667,175,0.3521,0.0068,0.002,3.3941
+big,5,XIII Stone ceramics and glass,n_screens,3,19694,279,0.5614,0.0142,0.002,7.0524
+big,5,XIII Stone ceramics and glass,n_screens,4,0,0,0.0,,0.002,
+big,5,XIII Stone ceramics and glass,nascent,False,213388,48,0.0966,0.0002,0.002,0.112
+big,5,XIII Stone ceramics and glass,nascent,True,34026,449,0.9034,0.0132,0.002,6.5691
+big,5,XIII Stone ceramics and glass,peers,False,109035,78,0.1569,0.0007,0.002,0.3561
+big,5,XIII Stone ceramics and glass,peers,True,138379,419,0.8431,0.003,0.002,1.5073
+big,5,XIII Stone ceramics and glass,related,False,208804,142,0.2857,0.0007,0.002,0.3385
+big,5,XIII Stone ceramics and glass,related,True,38610,355,0.7143,0.0092,0.002,4.5772
+big,5,XIV Precious stones and metals,n_screens,0,30806,17,0.0443,0.0006,0.0042,0.132
+big,5,XIV Precious stones and metals,n_screens,1,46023,68,0.1771,0.0015,0.0042,0.3533
+big,5,XIV Precious stones and metals,n_screens,2,10344,131,0.3411,0.0127,0.0042,3.0286
+big,5,XIV Precious stones and metals,n_screens,3,4658,168,0.4375,0.0361,0.0042,8.6252
+big,5,XIV Precious stones and metals,n_screens,4,0,0,0.0,,0.0042,
+big,5,XIV Precious stones and metals,nascent,False,81241,69,0.1797,0.0008,0.0042,0.2031
+big,5,XIV Precious stones and metals,nascent,True,10590,315,0.8203,0.0297,0.0042,7.1133
+big,5,XIV Precious stones and metals,peers,False,32947,88,0.2292,0.0027,0.0042,0.6387
+big,5,XIV Precious stones and metals,peers,True,58884,296,0.7708,0.005,0.0042,1.2021
+big,5,XIV Precious stones and metals,related,False,80620,161,0.4193,0.002,0.0042,0.4776
+big,5,XIV Precious stones and metals,related,True,11211,223,0.5807,0.0199,0.0042,4.7568
+big,5,XV Base metals,n_screens,0,290645,77,0.0372,0.0003,0.0026,0.1011
+big,5,XV Base metals,n_screens,1,363866,331,0.1598,0.0009,0.0026,0.347
+big,5,XV Base metals,n_screens,2,77548,641,0.3095,0.0083,0.0026,3.1529
+big,5,XV Base metals,n_screens,3,57885,1022,0.4935,0.0177,0.0026,6.7344
+big,5,XV Base metals,n_screens,4,0,0,0.0,,0.0026,
+big,5,XV Base metals,nascent,False,685609,434,0.2096,0.0006,0.0026,0.2415
+big,5,XV Base metals,nascent,True,104335,1637,0.7904,0.0157,0.0026,5.9846
+big,5,XV Base metals,peers,False,310815,266,0.1284,0.0009,0.0026,0.3264
+big,5,XV Base metals,peers,True,479129,1805,0.8716,0.0038,0.0026,1.4369
+big,5,XV Base metals,related,False,680791,834,0.4027,0.0012,0.0026,0.4673
+big,5,XV Base metals,related,True,109153,1237,0.5973,0.0113,0.0026,4.3227
+big,5,XVI Machinery and electrical,n_screens,0,269833,10,0.0062,0.0,0.0024,0.0154
+big,5,XVI Machinery and electrical,n_screens,1,283306,40,0.0248,0.0001,0.0024,0.0588
+big,5,XVI Machinery and electrical,n_screens,2,63200,302,0.1871,0.0048,0.0024,1.991
+big,5,XVI Machinery and electrical,n_screens,3,56151,1262,0.7819,0.0225,0.0024,9.3645
+big,5,XVI Machinery and electrical,n_screens,4,0,0,0.0,,0.0024,
+big,5,XVI Machinery and electrical,nascent,False,588414,137,0.0849,0.0002,0.0024,0.097
+big,5,XVI Machinery and electrical,nascent,True,84076,1477,0.9151,0.0176,0.0024,7.3197
+big,5,XVI Machinery and electrical,peers,False,287428,82,0.0508,0.0003,0.0024,0.1189
+big,5,XVI Machinery and electrical,peers,True,385062,1532,0.9492,0.004,0.0024,1.6577
+big,5,XVI Machinery and electrical,related,False,563469,193,0.1196,0.0003,0.0024,0.1427
+big,5,XVI Machinery and electrical,related,True,109021,1421,0.8804,0.013,0.0024,5.4308
+big,5,XVII Vehicles aircraft ships,n_screens,0,80975,73,0.0589,0.0009,0.0064,0.1402
+big,5,XVII Vehicles aircraft ships,n_screens,1,80859,209,0.1687,0.0026,0.0064,0.4019
+big,5,XVII Vehicles aircraft ships,n_screens,2,18235,379,0.3059,0.0208,0.0064,3.2314
+big,5,XVII Vehicles aircraft ships,n_screens,3,12561,578,0.4665,0.046,0.0064,7.1541
+big,5,XVII Vehicles aircraft ships,n_screens,4,0,0,0.0,,0.0064,
+big,5,XVII Vehicles aircraft ships,nascent,False,169969,295,0.2381,0.0017,0.0064,0.2698
+big,5,XVII Vehicles aircraft ships,nascent,True,22661,944,0.7619,0.0417,0.0064,6.4766
+big,5,XVII Vehicles aircraft ships,peers,False,87340,212,0.1711,0.0024,0.0064,0.3774
+big,5,XVII Vehicles aircraft ships,peers,True,105290,1027,0.8289,0.0098,0.0064,1.5165
+big,5,XVII Vehicles aircraft ships,related,False,165569,509,0.4108,0.0031,0.0064,0.478
+big,5,XVII Vehicles aircraft ships,related,True,27061,730,0.5892,0.027,0.0064,4.194
+big,5,XVIII Instruments clocks musical,n_screens,0,120709,2,0.0037,0.0,0.0019,0.0087
+big,5,XVIII Instruments clocks musical,n_screens,1,118043,27,0.0496,0.0002,0.0019,0.1205
+big,5,XVIII Instruments clocks musical,n_screens,2,27739,138,0.2537,0.005,0.0019,2.6214
+big,5,XVIII Instruments clocks musical,n_screens,3,20150,377,0.693,0.0187,0.0019,9.8584
+big,5,XVIII Instruments clocks musical,n_screens,4,0,0,0.0,,0.0019,
+big,5,XVIII Instruments clocks musical,nascent,False,255770,63,0.1158,0.0002,0.0019,0.1298
+big,5,XVIII Instruments clocks musical,nascent,True,30871,481,0.8842,0.0156,0.0019,8.2098
+big,5,XVIII Instruments clocks musical,peers,False,127840,43,0.079,0.0003,0.0019,0.1772
+big,5,XVIII Instruments clocks musical,peers,True,158801,501,0.921,0.0032,0.0019,1.6624
+big,5,XVIII Instruments clocks musical,related,False,242342,92,0.1691,0.0004,0.0019,0.2
+big,5,XVIII Instruments clocks musical,related,True,44299,452,0.8309,0.0102,0.0019,5.3763
+big,5,XIX Arms and ammunition,n_screens,0,14477,1,0.007,0.0001,0.004,0.0173
+big,5,XIX Arms and ammunition,n_screens,1,15966,14,0.0986,0.0009,0.004,0.2192
+big,5,XIX Arms and ammunition,n_screens,2,3013,50,0.3521,0.0166,0.004,4.1487
+big,5,XIX Arms and ammunition,n_screens,3,2044,77,0.5423,0.0377,0.004,9.4178
+big,5,XIX Arms and ammunition,n_screens,4,0,0,0.0,,0.004,
+big,5,XIX Arms and ammunition,nascent,False,31875,18,0.1268,0.0006,0.004,0.1412
+big,5,XIX Arms and ammunition,nascent,True,3625,124,0.8732,0.0342,0.004,8.5517
+big,5,XIX Arms and ammunition,peers,False,15414,22,0.1549,0.0014,0.004,0.3568
+big,5,XIX Arms and ammunition,peers,True,20086,120,0.8451,0.006,0.004,1.4936
+big,5,XIX Arms and ammunition,related,False,31087,41,0.2887,0.0013,0.004,0.3297
+big,5,XIX Arms and ammunition,related,True,4413,101,0.7113,0.0229,0.004,5.7217
+big,5,XX Miscellaneous manufactures,n_screens,0,64269,2,0.0101,0.0,0.0012,0.0254
+big,5,XX Miscellaneous manufactures,n_screens,1,67705,9,0.0452,0.0001,0.0012,0.1085
+big,5,XX Miscellaneous manufactures,n_screens,2,16510,36,0.1809,0.0022,0.0012,1.7805
+big,5,XX Miscellaneous manufactures,n_screens,3,14007,152,0.7638,0.0109,0.0012,8.8608
+big,5,XX Miscellaneous manufactures,n_screens,4,0,0,0.0,,0.0012,
+big,5,XX Miscellaneous manufactures,nascent,False,139519,12,0.0603,0.0001,0.0012,0.0702
+big,5,XX Miscellaneous manufactures,nascent,True,22972,187,0.9397,0.0081,0.0012,6.6469
+big,5,XX Miscellaneous manufactures,peers,False,69367,26,0.1307,0.0004,0.0012,0.3061
+big,5,XX Miscellaneous manufactures,peers,True,93124,173,0.8693,0.0019,0.0012,1.5169
+big,5,XX Miscellaneous manufactures,related,False,135841,22,0.1106,0.0002,0.0012,0.1322
+big,5,XX Miscellaneous manufactures,related,True,26650,177,0.8894,0.0066,0.0012,5.4232
+big,5,XXI Works of art,n_screens,0,12475,1,0.0111,0.0001,0.0029,0.0276
+big,5,XXI Works of art,n_screens,1,12798,18,0.2,0.0014,0.0029,0.4848
+big,5,XXI Works of art,n_screens,2,3986,28,0.3111,0.007,0.0029,2.4215
+big,5,XXI Works of art,n_screens,3,1766,43,0.4778,0.0243,0.0029,8.3936
+big,5,XXI Works of art,n_screens,4,0,0,0.0,,0.0029,
+big,5,XXI Works of art,nascent,False,26789,16,0.1778,0.0006,0.0029,0.2059
+big,5,XXI Works of art,nascent,True,4236,74,0.8222,0.0175,0.0029,6.0221
+big,5,XXI Works of art,peers,False,13951,26,0.2889,0.0019,0.0029,0.6424
+big,5,XXI Works of art,peers,True,17074,64,0.7111,0.0037,0.0029,1.2922
+big,5,XXI Works of art,related,False,26267,25,0.2778,0.001,0.0029,0.3281
+big,5,XXI Works of art,related,True,4758,65,0.7222,0.0137,0.0029,4.7093
+big,10,All products,n_screens,0,1890003,696,0.0259,0.0004,0.0054,0.0682
+big,10,All products,n_screens,1,2201835,3210,0.1194,0.0015,0.0054,0.2701
+big,10,All products,n_screens,2,528642,7931,0.295,0.015,0.0054,2.7799
+big,10,All products,n_screens,3,361015,15047,0.5597,0.0417,0.0054,7.7231
+big,10,All products,n_screens,4,0,0,0.0,,0.0054,
+big,10,All products,nascent,False,4304265,4577,0.1702,0.0011,0.0054,0.197
+big,10,All products,nascent,True,677230,22307,0.8298,0.0329,0.0054,6.1034
+big,10,All products,peers,False,2044319,3191,0.1187,0.0016,0.0054,0.2892
+big,10,All products,peers,True,2937176,23693,0.8813,0.0081,0.0054,1.4947
+big,10,All products,related,False,4253737,8671,0.3225,0.002,0.0054,0.3777
+big,10,All products,related,True,727758,18213,0.6775,0.025,0.0054,4.6372
+big,10,I Live animals and animal products,n_screens,0,64794,20,0.0195,0.0003,0.0058,0.0529
+big,10,I Live animals and animal products,n_screens,1,79054,123,0.1196,0.0016,0.0058,0.2664
+big,10,I Live animals and animal products,n_screens,2,21220,359,0.3492,0.0169,0.0058,2.897
+big,10,I Live animals and animal products,n_screens,3,10966,526,0.5117,0.048,0.0058,8.2137
+big,10,I Live animals and animal products,n_screens,4,0,0,0.0,,0.0058,
+big,10,I Live animals and animal products,nascent,False,149543,163,0.1586,0.0011,0.0058,0.1866
+big,10,I Live animals and animal products,nascent,True,26491,865,0.8414,0.0327,0.0058,5.5914
+big,10,I Live animals and animal products,peers,False,73367,183,0.178,0.0025,0.0058,0.4271
+big,10,I Live animals and animal products,peers,True,102667,845,0.822,0.0082,0.0058,1.4094
+big,10,I Live animals and animal products,related,False,150800,319,0.3103,0.0021,0.0058,0.3622
+big,10,I Live animals and animal products,related,True,25234,709,0.6897,0.0281,0.0058,4.8113
+big,10,II Vegetable products,n_screens,0,106485,38,0.0203,0.0004,0.0059,0.0607
+big,10,II Vegetable products,n_screens,1,149388,275,0.1467,0.0018,0.0059,0.313
+big,10,II Vegetable products,n_screens,2,39717,788,0.4203,0.0198,0.0059,3.3734
+big,10,II Vegetable products,n_screens,3,23215,774,0.4128,0.0333,0.0059,5.6689
+big,10,II Vegetable products,n_screens,4,0,0,0.0,,0.0059,
+big,10,II Vegetable products,nascent,False,269310,341,0.1819,0.0013,0.0059,0.2153
+big,10,II Vegetable products,nascent,True,49495,1534,0.8181,0.031,0.0059,5.2697
+big,10,II Vegetable products,peers,False,119242,269,0.1435,0.0023,0.0059,0.3836
+big,10,II Vegetable products,peers,True,199563,1606,0.8565,0.008,0.0059,1.3683
+big,10,II Vegetable products,related,False,269396,842,0.4491,0.0031,0.0059,0.5314
+big,10,II Vegetable products,related,True,49409,1033,0.5509,0.0209,0.0059,3.5548
+big,10,III Fats and oils,n_screens,0,35216,14,0.0262,0.0004,0.006,0.0665
+big,10,III Fats and oils,n_screens,1,39083,102,0.191,0.0026,0.006,0.4368
+big,10,III Fats and oils,n_screens,2,9666,163,0.3052,0.0169,0.006,2.8226
+big,10,III Fats and oils,n_screens,3,5416,255,0.4775,0.0471,0.006,7.8807
+big,10,III Fats and oils,n_screens,4,0,0,0.0,,0.006,
+big,10,III Fats and oils,nascent,False,77954,94,0.176,0.0012,0.006,0.2018
+big,10,III Fats and oils,nascent,True,11427,440,0.824,0.0385,0.006,6.445
+big,10,III Fats and oils,peers,False,39313,96,0.1798,0.0024,0.006,0.4087
+big,10,III Fats and oils,peers,True,50068,438,0.8202,0.0087,0.006,1.4643
+big,10,III Fats and oils,related,False,76213,219,0.4101,0.0029,0.006,0.481
+big,10,III Fats and oils,related,True,13168,315,0.5899,0.0239,0.006,4.004
+big,10,IV Prepared foodstuffs beverages tobacco,n_screens,0,75848,13,0.0084,0.0002,0.0069,0.0248
+big,10,IV Prepared foodstuffs beverages tobacco,n_screens,1,100242,148,0.0956,0.0015,0.0069,0.2138
+big,10,IV Prepared foodstuffs beverages tobacco,n_screens,2,28579,571,0.3689,0.02,0.0069,2.8929
+big,10,IV Prepared foodstuffs beverages tobacco,n_screens,3,19466,816,0.5271,0.0419,0.0069,6.0695
+big,10,IV Prepared foodstuffs beverages tobacco,n_screens,4,0,0,0.0,,0.0069,
+big,10,IV Prepared foodstuffs beverages tobacco,nascent,False,184655,178,0.115,0.001,0.0069,0.1396
+big,10,IV Prepared foodstuffs beverages tobacco,nascent,True,39480,1370,0.885,0.0347,0.0069,5.0244
+big,10,IV Prepared foodstuffs beverages tobacco,peers,False,84659,199,0.1286,0.0024,0.0069,0.3403
+big,10,IV Prepared foodstuffs beverages tobacco,peers,True,139476,1349,0.8714,0.0097,0.0069,1.4004
+big,10,IV Prepared foodstuffs beverages tobacco,related,False,187293,529,0.3417,0.0028,0.0069,0.409
+big,10,IV Prepared foodstuffs beverages tobacco,related,True,36842,1019,0.6583,0.0277,0.0069,4.0047
+big,10,V Mineral products,n_screens,0,72155,155,0.0746,0.0021,0.0077,0.2778
+big,10,V Mineral products,n_screens,1,152928,557,0.2679,0.0036,0.0077,0.471
+big,10,V Mineral products,n_screens,2,29526,788,0.379,0.0267,0.0077,3.4512
+big,10,V Mineral products,n_screens,3,14235,579,0.2785,0.0407,0.0077,5.2598
+big,10,V Mineral products,n_screens,4,0,0,0.0,,0.0077,
+big,10,V Mineral products,nascent,False,235688,705,0.3391,0.003,0.0077,0.3868
+big,10,V Mineral products,nascent,True,33156,1374,0.6609,0.0414,0.0077,5.3588
+big,10,V Mineral products,peers,False,78511,364,0.1751,0.0046,0.0077,0.5995
+big,10,V Mineral products,peers,True,190333,1715,0.8249,0.009,0.0077,1.1652
+big,10,V Mineral products,related,False,237648,1298,0.6243,0.0055,0.0077,0.7063
+big,10,V Mineral products,related,True,31196,781,0.3757,0.025,0.0077,3.2374
+big,10,VI Chemicals,n_screens,0,261624,67,0.0211,0.0003,0.0045,0.0571
+big,10,VI Chemicals,n_screens,1,326473,449,0.1415,0.0014,0.0045,0.3068
+big,10,VI Chemicals,n_screens,2,73253,975,0.3072,0.0133,0.0045,2.9693
+big,10,VI Chemicals,n_screens,3,46739,1683,0.5302,0.036,0.0045,8.0331
+big,10,VI Chemicals,n_screens,4,0,0,0.0,,0.0045,
+big,10,VI Chemicals,nascent,False,625276,572,0.1802,0.0009,0.0045,0.2041
+big,10,VI Chemicals,nascent,True,82813,2602,0.8198,0.0314,0.0045,7.0095
+big,10,VI Chemicals,peers,False,278099,400,0.126,0.0014,0.0045,0.3209
+big,10,VI Chemicals,peers,True,429990,2774,0.874,0.0065,0.0045,1.4392
+big,10,VI Chemicals,related,False,607696,1102,0.3472,0.0018,0.0045,0.4046
+big,10,VI Chemicals,related,True,100393,2072,0.6528,0.0206,0.0045,4.6043
+big,10,VII Plastics and rubber,n_screens,0,67874,1,0.001,0.0,0.0056,0.0026
+big,10,VII Plastics and rubber,n_screens,1,71515,53,0.0549,0.0007,0.0056,0.1319
+big,10,VII Plastics and rubber,n_screens,2,18235,216,0.2236,0.0118,0.0056,2.1081
+big,10,VII Plastics and rubber,n_screens,3,14294,696,0.7205,0.0487,0.0056,8.6656
+big,10,VII Plastics and rubber,n_screens,4,0,0,0.0,,0.0056,
+big,10,VII Plastics and rubber,nascent,False,147245,74,0.0766,0.0005,0.0056,0.0894
+big,10,VII Plastics and rubber,nascent,True,24673,892,0.9234,0.0362,0.0056,6.4341
+big,10,VII Plastics and rubber,peers,False,72976,46,0.0476,0.0006,0.0056,0.1122
+big,10,VII Plastics and rubber,peers,True,98942,920,0.9524,0.0093,0.0056,1.6548
+big,10,VII Plastics and rubber,related,False,144666,205,0.2122,0.0014,0.0056,0.2522
+big,10,VII Plastics and rubber,related,True,27252,761,0.7878,0.0279,0.0056,4.9697
+big,10,VIII Hides leather and furskins,n_screens,0,31340,2,0.0068,0.0001,0.0035,0.0183
+big,10,VIII Hides leather and furskins,n_screens,1,37015,52,0.1769,0.0014,0.0035,0.4036
+big,10,VIII Hides leather and furskins,n_screens,2,10216,86,0.2925,0.0084,0.0035,2.4184
+big,10,VIII Hides leather and furskins,n_screens,3,5891,154,0.5238,0.0261,0.0035,7.5101
+big,10,VIII Hides leather and furskins,n_screens,4,0,0,0.0,,0.0035,
+big,10,VIII Hides leather and furskins,nascent,False,70297,76,0.2585,0.0011,0.0035,0.3106
+big,10,VIII Hides leather and furskins,nascent,True,14165,218,0.7415,0.0154,0.0035,4.4213
+big,10,VIII Hides leather and furskins,peers,False,34308,12,0.0408,0.0003,0.0035,0.1005
+big,10,VIII Hides leather and furskins,peers,True,50154,282,0.9592,0.0056,0.0035,1.6153
+big,10,VIII Hides leather and furskins,related,False,73661,108,0.3673,0.0015,0.0035,0.4212
+big,10,VIII Hides leather and furskins,related,True,10801,186,0.6327,0.0172,0.0035,4.9472
+big,10,IX Wood and articles of wood,n_screens,0,42000,6,0.0106,0.0001,0.0052,0.0273
+big,10,IX Wood and articles of wood,n_screens,1,45853,36,0.0638,0.0008,0.0052,0.15
+big,10,IX Wood and articles of wood,n_screens,2,11018,165,0.2926,0.015,0.0052,2.8611
+big,10,IX Wood and articles of wood,n_screens,3,8882,357,0.633,0.0402,0.0052,7.6791
+big,10,IX Wood and articles of wood,n_screens,4,0,0,0.0,,0.0052,
+big,10,IX Wood and articles of wood,nascent,False,90598,44,0.078,0.0005,0.0052,0.0928
+big,10,IX Wood and articles of wood,nascent,True,17155,520,0.922,0.0303,0.0052,5.7911
+big,10,IX Wood and articles of wood,peers,False,46782,37,0.0656,0.0008,0.0052,0.1511
+big,10,IX Wood and articles of wood,peers,True,60971,527,0.9344,0.0086,0.0052,1.6513
+big,10,IX Wood and articles of wood,related,False,91344,174,0.3085,0.0019,0.0052,0.3639
+big,10,IX Wood and articles of wood,related,True,16409,390,0.6915,0.0238,0.0052,4.5408
+big,10,X Pulp and paper,n_screens,0,65985,26,0.029,0.0004,0.0055,0.0722
+big,10,X Pulp and paper,n_screens,1,68811,104,0.1159,0.0015,0.0055,0.277
+big,10,X Pulp and paper,n_screens,2,16661,235,0.262,0.0141,0.0055,2.5846
+big,10,X Pulp and paper,n_screens,3,12914,532,0.5931,0.0412,0.0055,7.5489
+big,10,X Pulp and paper,n_screens,4,0,0,0.0,,0.0055,
+big,10,X Pulp and paper,nascent,False,141299,158,0.1761,0.0011,0.0055,0.2049
+big,10,X Pulp and paper,nascent,True,23072,739,0.8239,0.032,0.0055,5.8694
+big,10,X Pulp and paper,peers,False,71125,113,0.126,0.0016,0.0055,0.2911
+big,10,X Pulp and paper,peers,True,93246,784,0.874,0.0084,0.0055,1.5407
+big,10,X Pulp and paper,related,False,139814,250,0.2787,0.0018,0.0055,0.3277
+big,10,X Pulp and paper,related,True,24557,647,0.7213,0.0263,0.0055,4.8279
+big,10,XI Textiles and apparel,n_screens,0,250971,59,0.0266,0.0002,0.0037,0.0632
+big,10,XI Textiles and apparel,n_screens,1,237642,207,0.0933,0.0009,0.0037,0.2343
+big,10,XI Textiles and apparel,n_screens,2,63658,680,0.3064,0.0107,0.0037,2.8737
+big,10,XI Textiles and apparel,n_screens,3,44688,1273,0.5737,0.0285,0.0037,7.6635
+big,10,XI Textiles and apparel,n_screens,4,0,0,0.0,,0.0037,
+big,10,XI Textiles and apparel,nascent,False,505147,303,0.1365,0.0006,0.0037,0.1614
+big,10,XI Textiles and apparel,nascent,True,91812,1916,0.8635,0.0209,0.0037,5.6141
+big,10,XI Textiles and apparel,peers,False,273323,215,0.0969,0.0008,0.0037,0.2116
+big,10,XI Textiles and apparel,peers,True,323636,2004,0.9031,0.0062,0.0037,1.6658
+big,10,XI Textiles and apparel,related,False,513385,753,0.3393,0.0015,0.0037,0.3946
+big,10,XI Textiles and apparel,related,True,83574,1466,0.6607,0.0175,0.0037,4.719
+big,10,XII Footwear and headgear,n_screens,0,36452,3,0.016,0.0001,0.0023,0.0355
+big,10,XII Footwear and headgear,n_screens,1,29882,23,0.1223,0.0008,0.0023,0.3318
+big,10,XII Footwear and headgear,n_screens,2,8194,52,0.2766,0.0063,0.0023,2.736
+big,10,XII Footwear and headgear,n_screens,3,6526,110,0.5851,0.0169,0.0023,7.2671
+big,10,XII Footwear and headgear,n_screens,4,0,0,0.0,,0.0023,
+big,10,XII Footwear and headgear,nascent,False,68913,24,0.1277,0.0003,0.0023,0.1502
+big,10,XII Footwear and headgear,nascent,True,12141,164,0.8723,0.0135,0.0023,5.8238
+big,10,XII Footwear and headgear,peers,False,39631,16,0.0851,0.0004,0.0023,0.1741
+big,10,XII Footwear and headgear,peers,True,41423,172,0.9149,0.0042,0.0023,1.7902
+big,10,XII Footwear and headgear,related,False,68770,67,0.3564,0.001,0.0023,0.42
+big,10,XII Footwear and headgear,related,True,12284,121,0.6436,0.0099,0.0023,4.2468
+big,10,XIII Stone ceramics and glass,n_screens,0,79475,14,0.0146,0.0002,0.0049,0.0361
+big,10,XIII Stone ceramics and glass,n_screens,1,80417,65,0.0679,0.0008,0.0049,0.1655
+big,10,XIII Stone ceramics and glass,n_screens,2,20647,291,0.3041,0.0141,0.0049,2.8853
+big,10,XIII Stone ceramics and glass,n_screens,3,15379,587,0.6134,0.0382,0.0049,7.814
+big,10,XIII Stone ceramics and glass,n_screens,4,0,0,0.0,,0.0049,
+big,10,XIII Stone ceramics and glass,nascent,False,168816,98,0.1024,0.0006,0.0049,0.1188
+big,10,XIII Stone ceramics and glass,nascent,True,27102,859,0.8976,0.0317,0.0049,6.4886
+big,10,XIII Stone ceramics and glass,peers,False,85435,130,0.1358,0.0015,0.0049,0.3115
+big,10,XIII Stone ceramics and glass,peers,True,110483,827,0.8642,0.0075,0.0049,1.5324
+big,10,XIII Stone ceramics and glass,related,False,165655,235,0.2456,0.0014,0.0049,0.2904
+big,10,XIII Stone ceramics and glass,related,True,30263,722,0.7544,0.0239,0.0049,4.8841
+big,10,XIV Precious stones and metals,n_screens,0,24048,15,0.0325,0.0006,0.0063,0.0982
+big,10,XIV Precious stones and metals,n_screens,1,36739,80,0.1732,0.0022,0.0063,0.343
+big,10,XIV Precious stones and metals,n_screens,2,8315,156,0.3377,0.0188,0.0063,2.9549
+big,10,XIV Precious stones and metals,n_screens,3,3663,211,0.4567,0.0576,0.0063,9.0725
+big,10,XIV Precious stones and metals,n_screens,4,0,0,0.0,,0.0063,
+big,10,XIV Precious stones and metals,nascent,False,64287,93,0.2013,0.0014,0.0063,0.2278
+big,10,XIV Precious stones and metals,nascent,True,8478,369,0.7987,0.0435,0.0063,6.8551
+big,10,XIV Precious stones and metals,peers,False,25724,85,0.184,0.0033,0.0063,0.5204
+big,10,XIV Precious stones and metals,peers,True,47041,377,0.816,0.008,0.0063,1.2622
+big,10,XIV Precious stones and metals,related,False,63926,183,0.3961,0.0029,0.0063,0.4509
+big,10,XIV Precious stones and metals,related,True,8839,279,0.6039,0.0316,0.0063,4.9714
+big,10,XV Base metals,n_screens,0,229663,135,0.0378,0.0006,0.0057,0.1032
+big,10,XV Base metals,n_screens,1,289015,501,0.1404,0.0017,0.0057,0.3043
+big,10,XV Base metals,n_screens,2,62192,981,0.2749,0.0158,0.0057,2.7688
+big,10,XV Base metals,n_screens,3,45430,1951,0.5468,0.0429,0.0057,7.5383
+big,10,XV Base metals,n_screens,4,0,0,0.0,,0.0057,
+big,10,XV Base metals,nascent,False,543622,742,0.208,0.0014,0.0057,0.2396
+big,10,XV Base metals,nascent,True,82678,2826,0.792,0.0342,0.0057,5.9998
+big,10,XV Base metals,peers,False,245358,383,0.1073,0.0016,0.0057,0.274
+big,10,XV Base metals,peers,True,380942,3185,0.8927,0.0084,0.0057,1.4676
+big,10,XV Base metals,related,False,540231,1263,0.354,0.0023,0.0057,0.4104
+big,10,XV Base metals,related,True,86069,2305,0.646,0.0268,0.0057,4.7009
+big,10,XVI Machinery and electrical,n_screens,0,213526,14,0.0045,0.0001,0.0059,0.0112
+big,10,XVI Machinery and electrical,n_screens,1,224173,81,0.0259,0.0004,0.0059,0.0617
+big,10,XVI Machinery and electrical,n_screens,2,51602,557,0.1784,0.0108,0.0059,1.843
+big,10,XVI Machinery and electrical,n_screens,3,43932,2471,0.7912,0.0562,0.0059,9.6037
+big,10,XVI Machinery and electrical,n_screens,4,0,0,0.0,,0.0059,
+big,10,XVI Machinery and electrical,nascent,False,466754,295,0.0945,0.0006,0.0059,0.1079
+big,10,XVI Machinery and electrical,nascent,True,66479,2828,0.9055,0.0425,0.0059,7.2634
+big,10,XVI Machinery and electrical,peers,False,227328,158,0.0506,0.0007,0.0059,0.1187
+big,10,XVI Machinery and electrical,peers,True,305905,2965,0.9494,0.0097,0.0059,1.6549
+big,10,XVI Machinery and electrical,related,False,446444,308,0.0986,0.0007,0.0059,0.1178
+big,10,XVI Machinery and electrical,related,True,86789,2815,0.9014,0.0324,0.0059,5.5381
+big,10,XVII Vehicles aircraft ships,n_screens,0,64826,105,0.0644,0.0016,0.0107,0.1518
+big,10,XVII Vehicles aircraft ships,n_screens,1,63586,248,0.1521,0.0039,0.0107,0.3655
+big,10,XVII Vehicles aircraft ships,n_screens,2,14441,454,0.2785,0.0314,0.0107,2.946
+big,10,XVII Vehicles aircraft ships,n_screens,3,9892,823,0.5049,0.0832,0.0107,7.7964
+big,10,XVII Vehicles aircraft ships,n_screens,4,0,0,0.0,,0.0107,
+big,10,XVII Vehicles aircraft ships,nascent,False,134876,418,0.2564,0.0031,0.0107,0.2904
+big,10,XVII Vehicles aircraft ships,nascent,True,17869,1212,0.7436,0.0678,0.0107,6.356
+big,10,XVII Vehicles aircraft ships,peers,False,69835,275,0.1687,0.0039,0.0107,0.369
+big,10,XVII Vehicles aircraft ships,peers,True,82910,1355,0.8313,0.0163,0.0107,1.5315
+big,10,XVII Vehicles aircraft ships,related,False,131380,572,0.3509,0.0044,0.0107,0.408
+big,10,XVII Vehicles aircraft ships,related,True,21365,1058,0.6491,0.0495,0.0107,4.6405
+big,10,XVIII Instruments clocks musical,n_screens,0,95587,3,0.003,0.0,0.0044,0.0072
+big,10,XVIII Instruments clocks musical,n_screens,1,93587,41,0.0411,0.0004,0.0044,0.0999
+big,10,XVIII Instruments clocks musical,n_screens,2,22597,228,0.2287,0.0101,0.0044,2.3
+big,10,XVIII Instruments clocks musical,n_screens,3,15500,725,0.7272,0.0468,0.0044,10.6624
+big,10,XVIII Instruments clocks musical,n_screens,4,0,0,0.0,,0.0044,
+big,10,XVIII Instruments clocks musical,nascent,False,203162,108,0.1083,0.0005,0.0044,0.1212
+big,10,XVIII Instruments clocks musical,nascent,True,24109,889,0.8917,0.0369,0.0044,8.4057
+big,10,XVIII Instruments clocks musical,peers,False,101200,91,0.0913,0.0009,0.0044,0.205
+big,10,XVIII Instruments clocks musical,peers,True,126071,906,0.9087,0.0072,0.0044,1.6382
+big,10,XVIII Instruments clocks musical,related,False,192170,120,0.1204,0.0006,0.0044,0.1423
+big,10,XVIII Instruments clocks musical,related,True,35101,877,0.8796,0.025,0.0044,5.6955
+big,10,XIX Arms and ammunition,n_screens,0,11768,1,0.005,0.0001,0.0071,0.012
+big,10,XIX Arms and ammunition,n_screens,1,12407,20,0.1,0.0016,0.0071,0.227
+big,10,XIX Arms and ammunition,n_screens,2,2385,70,0.35,0.0294,0.0071,4.1332
+big,10,XIX Arms and ammunition,n_screens,3,1605,109,0.545,0.0679,0.0071,9.5638
+big,10,XIX Arms and ammunition,n_screens,4,0,0,0.0,,0.0071,
+big,10,XIX Arms and ammunition,nascent,False,25258,27,0.135,0.0011,0.0071,0.1505
+big,10,XIX Arms and ammunition,nascent,True,2907,173,0.865,0.0595,0.0071,8.3807
+big,10,XIX Arms and ammunition,peers,False,12532,34,0.17,0.0027,0.0071,0.3821
+big,10,XIX Arms and ammunition,peers,True,15633,166,0.83,0.0106,0.0071,1.4954
+big,10,XIX Arms and ammunition,related,False,24713,52,0.26,0.0021,0.0071,0.2963
+big,10,XIX Arms and ammunition,related,True,3452,148,0.74,0.0429,0.0071,6.0377
+big,10,XX Miscellaneous manufactures,n_screens,0,50352,3,0.0065,0.0001,0.0036,0.0166
+big,10,XX Miscellaneous manufactures,n_screens,1,54065,20,0.0434,0.0004,0.0036,0.1033
+big,10,XX Miscellaneous manufactures,n_screens,2,13320,75,0.1627,0.0056,0.0036,1.5719
+big,10,XX Miscellaneous manufactures,n_screens,3,10961,363,0.7874,0.0331,0.0036,9.2454
+big,10,XX Miscellaneous manufactures,n_screens,4,0,0,0.0,,0.0036,
+big,10,XX Miscellaneous manufactures,nascent,False,110447,37,0.0803,0.0003,0.0036,0.0935
+big,10,XX Miscellaneous manufactures,nascent,True,18251,424,0.9197,0.0232,0.0036,6.4856
+big,10,XX Miscellaneous manufactures,peers,False,54356,46,0.0998,0.0008,0.0036,0.2363
+big,10,XX Miscellaneous manufactures,peers,True,74342,415,0.9002,0.0056,0.0036,1.5584
+big,10,XX Miscellaneous manufactures,related,False,107703,41,0.0889,0.0004,0.0036,0.1063
+big,10,XX Miscellaneous manufactures,related,True,20995,420,0.9111,0.02,0.0036,5.5848
+big,10,XXI Works of art,n_screens,0,10014,2,0.0167,0.0002,0.0049,0.0409
+big,10,XXI Works of art,n_screens,1,9960,25,0.2083,0.0025,0.0049,0.5145
+big,10,XXI Works of art,n_screens,2,3200,41,0.3417,0.0128,0.0049,2.626
+big,10,XXI Works of art,n_screens,3,1421,52,0.4333,0.0366,0.0049,7.5002
+big,10,XXI Works of art,n_screens,4,0,0,0.0,,0.0049,
+big,10,XXI Works of art,nascent,False,21118,27,0.225,0.0013,0.0049,0.262
+big,10,XXI Works of art,nascent,True,3477,93,0.775,0.0267,0.0049,5.4821
+big,10,XXI Works of art,peers,False,11215,39,0.325,0.0035,0.0049,0.7127
+big,10,XXI Works of art,peers,True,13380,81,0.675,0.0061,0.0049,1.2408
+big,10,XXI Works of art,related,False,20829,31,0.2583,0.0015,0.0049,0.305
+big,10,XXI Works of art,related,True,3766,89,0.7417,0.0236,0.0049,4.8437
+growth,5,All products,n_screens,0,2391914,482,0.026,0.0002,0.0029,0.0683
+growth,5,All products,n_screens,1,2773997,2281,0.123,0.0008,0.0029,0.2787
+growth,5,All products,n_screens,2,658342,5821,0.314,0.0088,0.0029,2.9973
+growth,5,All products,n_screens,3,460272,9955,0.537,0.0216,0.0029,7.3318
+growth,5,All products,n_screens,4,0,0,0.0,,0.0029,
+growth,5,All products,nascent,False,5431554,3212,0.1733,0.0006,0.0029,0.2005
+growth,5,All products,nascent,True,852971,15327,0.8267,0.018,0.0029,6.0913
+growth,5,All products,peers,False,2588158,2239,0.1208,0.0009,0.0029,0.2933
+growth,5,All products,peers,True,3696367,16300,0.8792,0.0044,0.0029,1.4949
+growth,5,All products,related,False,5362366,6378,0.344,0.0012,0.0029,0.4032
+growth,5,All products,related,True,922159,12161,0.656,0.0132,0.0029,4.4704
+growth,5,I Live animals and animal products,n_screens,0,81508,19,0.0322,0.0002,0.0027,0.0877
+growth,5,I Live animals and animal products,n_screens,1,99741,76,0.1288,0.0008,0.0027,0.2866
+growth,5,I Live animals and animal products,n_screens,2,26601,235,0.3983,0.0088,0.0027,3.323
+growth,5,I Live animals and animal products,n_screens,3,14077,260,0.4407,0.0185,0.0027,6.9474
+growth,5,I Live animals and animal products,n_screens,4,0,0,0.0,,0.0027,
+growth,5,I Live animals and animal products,nascent,False,188384,58,0.0983,0.0003,0.0027,0.1158
+growth,5,I Live animals and animal products,nascent,True,33543,532,0.9017,0.0159,0.0027,5.9658
+growth,5,I Live animals and animal products,peers,False,92396,131,0.222,0.0014,0.0027,0.5333
+growth,5,I Live animals and animal products,peers,True,129531,459,0.778,0.0035,0.0027,1.3329
+growth,5,I Live animals and animal products,related,False,189827,255,0.4322,0.0013,0.0027,0.5053
+growth,5,I Live animals and animal products,related,True,32100,335,0.5678,0.0104,0.0027,3.9255
+growth,5,II Vegetable products,n_screens,0,133017,29,0.0382,0.0002,0.0019,0.1154
+growth,5,II Vegetable products,n_screens,1,188964,94,0.1238,0.0005,0.0019,0.2634
+growth,5,II Vegetable products,n_screens,2,49838,305,0.4018,0.0061,0.0019,3.2406
+growth,5,II Vegetable products,n_screens,3,30090,331,0.4361,0.011,0.0019,5.8249
+growth,5,II Vegetable products,n_screens,4,0,0,0.0,,0.0019,
+growth,5,II Vegetable products,nascent,False,338970,108,0.1423,0.0003,0.0019,0.1687
+growth,5,II Vegetable products,nascent,True,62939,651,0.8577,0.0103,0.0019,5.4771
+growth,5,II Vegetable products,peers,False,148984,155,0.2042,0.001,0.0019,0.5509
+growth,5,II Vegetable products,peers,True,252925,604,0.7958,0.0024,0.0019,1.2645
+growth,5,II Vegetable products,related,False,338863,317,0.4177,0.0009,0.0019,0.4954
+growth,5,II Vegetable products,related,True,63046,442,0.5823,0.007,0.0019,3.7124
+growth,5,III Fats and oils,n_screens,0,43819,5,0.0281,0.0001,0.0016,0.0722
+growth,5,III Fats and oils,n_screens,1,49717,26,0.1461,0.0005,0.0016,0.3311
+growth,5,III Fats and oils,n_screens,2,12196,71,0.3989,0.0058,0.0016,3.686
+growth,5,III Fats and oils,n_screens,3,6970,76,0.427,0.0109,0.0016,6.9039
+growth,5,III Fats and oils,n_screens,4,0,0,0.0,,0.0016,
+growth,5,III Fats and oils,nascent,False,98146,34,0.191,0.0003,0.0016,0.2193
+growth,5,III Fats and oils,nascent,True,14556,144,0.809,0.0099,0.0016,6.2637
+growth,5,III Fats and oils,peers,False,48947,40,0.2247,0.0008,0.0016,0.5174
+growth,5,III Fats and oils,peers,True,63755,138,0.7753,0.0022,0.0016,1.3705
+growth,5,III Fats and oils,related,False,95994,64,0.3596,0.0007,0.0016,0.4221
+growth,5,III Fats and oils,related,True,16708,114,0.6404,0.0068,0.0016,4.3201
+growth,5,IV Prepared foodstuffs beverages tobacco,n_screens,0,94675,10,0.0111,0.0001,0.0032,0.0331
+growth,5,IV Prepared foodstuffs beverages tobacco,n_screens,1,127181,87,0.0963,0.0007,0.0032,0.2141
+growth,5,IV Prepared foodstuffs beverages tobacco,n_screens,2,35718,312,0.3455,0.0087,0.0032,2.7339
+growth,5,IV Prepared foodstuffs beverages tobacco,n_screens,3,25046,494,0.5471,0.0197,0.0032,6.1731
+growth,5,IV Prepared foodstuffs beverages tobacco,n_screens,4,0,0,0.0,,0.0032,
+growth,5,IV Prepared foodstuffs beverages tobacco,nascent,False,232441,115,0.1274,0.0005,0.0032,0.1548
+growth,5,IV Prepared foodstuffs beverages tobacco,nascent,True,50179,788,0.8726,0.0157,0.0032,4.915
+growth,5,IV Prepared foodstuffs beverages tobacco,peers,False,105711,78,0.0864,0.0007,0.0032,0.2309
+growth,5,IV Prepared foodstuffs beverages tobacco,peers,True,176909,825,0.9136,0.0047,0.0032,1.4596
+growth,5,IV Prepared foodstuffs beverages tobacco,related,False,235953,323,0.3577,0.0014,0.0032,0.4284
+growth,5,IV Prepared foodstuffs beverages tobacco,related,True,46667,580,0.6423,0.0124,0.0032,3.8899
+growth,5,V Mineral products,n_screens,0,91722,95,0.0558,0.001,0.005,0.2063
+growth,5,V Mineral products,n_screens,1,191950,445,0.2615,0.0023,0.005,0.4619
+growth,5,V Mineral products,n_screens,2,37347,727,0.4271,0.0195,0.005,3.8782
+growth,5,V Mineral products,n_screens,3,18067,435,0.2556,0.0241,0.005,4.7968
+growth,5,V Mineral products,n_screens,4,0,0,0.0,,0.005,
+growth,5,V Mineral products,nascent,False,297280,594,0.349,0.002,0.005,0.3981
+growth,5,V Mineral products,nascent,True,41806,1108,0.651,0.0265,0.005,5.2802
+growth,5,V Mineral products,peers,False,99780,255,0.1498,0.0026,0.005,0.5092
+growth,5,V Mineral products,peers,True,239306,1447,0.8502,0.006,0.005,1.2047
+growth,5,V Mineral products,related,False,299353,1053,0.6187,0.0035,0.005,0.7008
+growth,5,V Mineral products,related,True,39733,649,0.3813,0.0163,0.005,3.2542
+growth,5,VI Chemicals,n_screens,0,329730,31,0.0189,0.0001,0.0018,0.0511
+growth,5,VI Chemicals,n_screens,1,412795,185,0.1126,0.0004,0.0018,0.2437
+growth,5,VI Chemicals,n_screens,2,91380,543,0.3305,0.0059,0.0018,3.2309
+growth,5,VI Chemicals,n_screens,3,59437,884,0.538,0.0149,0.0018,8.0868
+growth,5,VI Chemicals,n_screens,4,0,0,0.0,,0.0018,
+growth,5,VI Chemicals,nascent,False,789238,251,0.1528,0.0003,0.0018,0.1729
+growth,5,VI Chemicals,nascent,True,104104,1392,0.8472,0.0134,0.0018,7.2703
+growth,5,VI Chemicals,peers,False,350456,205,0.1248,0.0006,0.0018,0.3181
+growth,5,VI Chemicals,peers,True,542886,1438,0.8752,0.0026,0.0018,1.4402
+growth,5,VI Chemicals,related,False,766466,550,0.3348,0.0007,0.0018,0.3902
+growth,5,VI Chemicals,related,True,126876,1093,0.6652,0.0086,0.0018,4.684
+growth,5,VII Plastics and rubber,n_screens,0,86057,8,0.0087,0.0001,0.0043,0.0218
+growth,5,VII Plastics and rubber,n_screens,1,89958,95,0.1028,0.0011,0.0043,0.2477
+growth,5,VII Plastics and rubber,n_screens,2,22551,295,0.3193,0.0131,0.0043,3.0688
+growth,5,VII Plastics and rubber,n_screens,3,18196,526,0.5693,0.0289,0.0043,6.7814
+growth,5,VII Plastics and rubber,n_screens,4,0,0,0.0,,0.0043,
+growth,5,VII Plastics and rubber,nascent,False,185529,105,0.1136,0.0006,0.0043,0.1328
+growth,5,VII Plastics and rubber,nascent,True,31233,819,0.8864,0.0262,0.0043,6.1515
+growth,5,VII Plastics and rubber,peers,False,92703,78,0.0844,0.0008,0.0043,0.1974
+growth,5,VII Plastics and rubber,peers,True,124059,846,0.9156,0.0068,0.0043,1.5998
+growth,5,VII Plastics and rubber,related,False,182406,326,0.3528,0.0018,0.0043,0.4193
+growth,5,VII Plastics and rubber,related,True,34356,598,0.6472,0.0174,0.0043,4.0833
+growth,5,VIII Hides leather and furskins,n_screens,0,39722,0,0.0,0.0,0.0011,0.0
+growth,5,VIII Hides leather and furskins,n_screens,1,46786,22,0.1964,0.0005,0.0011,0.4472
+growth,5,VIII Hides leather and furskins,n_screens,2,12666,40,0.3571,0.0032,0.0011,3.0036
+growth,5,VIII Hides leather and furskins,n_screens,3,7349,50,0.4464,0.0068,0.0011,6.4709
+growth,5,VIII Hides leather and furskins,n_screens,4,0,0,0.0,,0.0011,
+growth,5,VIII Hides leather and furskins,nascent,False,88997,22,0.1964,0.0002,0.0011,0.2351
+growth,5,VIII Hides leather and furskins,nascent,True,17526,90,0.8036,0.0051,0.0011,4.8841
+growth,5,VIII Hides leather and furskins,peers,False,43426,14,0.125,0.0003,0.0011,0.3066
+growth,5,VIII Hides leather and furskins,peers,True,63097,98,0.875,0.0016,0.0011,1.4772
+growth,5,VIII Hides leather and furskins,related,False,92981,48,0.4286,0.0005,0.0011,0.491
+growth,5,VIII Hides leather and furskins,related,True,13542,64,0.5714,0.0047,0.0011,4.4949
+growth,5,IX Wood and articles of wood,n_screens,0,53547,1,0.0033,0.0,0.0022,0.0084
+growth,5,IX Wood and articles of wood,n_screens,1,57335,16,0.053,0.0003,0.0022,0.1256
+growth,5,IX Wood and articles of wood,n_screens,2,13780,101,0.3344,0.0073,0.0022,3.2983
+growth,5,IX Wood and articles of wood,n_screens,3,11240,184,0.6093,0.0164,0.0022,7.3667
+growth,5,IX Wood and articles of wood,n_screens,4,0,0,0.0,,0.0022,
+growth,5,IX Wood and articles of wood,nascent,False,114380,10,0.0331,0.0001,0.0022,0.0393
+growth,5,IX Wood and articles of wood,nascent,True,21522,292,0.9669,0.0136,0.0022,6.1055
+growth,5,IX Wood and articles of wood,peers,False,59590,15,0.0497,0.0003,0.0022,0.1133
+growth,5,IX Wood and articles of wood,peers,True,76312,287,0.9503,0.0038,0.0022,1.6924
+growth,5,IX Wood and articles of wood,related,False,115121,111,0.3675,0.001,0.0022,0.4339
+growth,5,IX Wood and articles of wood,related,True,20781,191,0.6325,0.0092,0.0022,4.1361
+growth,5,X Pulp and paper,n_screens,0,83138,7,0.0175,0.0001,0.0019,0.0435
+growth,5,X Pulp and paper,n_screens,1,87013,45,0.1122,0.0005,0.0019,0.2673
+growth,5,X Pulp and paper,n_screens,2,20599,77,0.192,0.0037,0.0019,1.9323
+growth,5,X Pulp and paper,n_screens,3,16537,272,0.6783,0.0164,0.0019,8.5024
+growth,5,X Pulp and paper,n_screens,4,0,0,0.0,,0.0019,
+growth,5,X Pulp and paper,nascent,False,178152,57,0.1421,0.0003,0.0019,0.1654
+growth,5,X Pulp and paper,nascent,True,29135,344,0.8579,0.0118,0.0019,6.1034
+growth,5,X Pulp and paper,peers,False,89623,44,0.1097,0.0005,0.0019,0.2538
+growth,5,X Pulp and paper,peers,True,117664,357,0.8903,0.003,0.0019,1.5684
+growth,5,X Pulp and paper,related,False,176264,87,0.217,0.0005,0.0019,0.2551
+growth,5,X Pulp and paper,related,True,31023,314,0.783,0.0101,0.0019,5.2321
+growth,5,XI Textiles and apparel,n_screens,0,322560,27,0.0262,0.0001,0.0014,0.0612
+growth,5,XI Textiles and apparel,n_screens,1,296446,90,0.0872,0.0003,0.0014,0.2219
+growth,5,XI Textiles and apparel,n_screens,2,79055,424,0.4109,0.0054,0.0014,3.9193
+growth,5,XI Textiles and apparel,n_screens,3,56073,491,0.4758,0.0088,0.0014,6.3988
+growth,5,XI Textiles and apparel,n_screens,4,0,0,0.0,,0.0014,
+growth,5,XI Textiles and apparel,nascent,False,640305,108,0.1047,0.0002,0.0014,0.1233
+growth,5,XI Textiles and apparel,nascent,True,113829,924,0.8953,0.0081,0.0014,5.9318
+growth,5,XI Textiles and apparel,peers,False,351515,147,0.1424,0.0004,0.0014,0.3056
+growth,5,XI Textiles and apparel,peers,True,402619,885,0.8576,0.0022,0.0014,1.6063
+growth,5,XI Textiles and apparel,related,False,647807,430,0.4167,0.0007,0.0014,0.4851
+growth,5,XI Textiles and apparel,related,True,106327,602,0.5833,0.0057,0.0014,4.1373
+growth,5,XII Footwear and headgear,n_screens,0,46776,1,0.0074,0.0,0.0013,0.0162
+growth,5,XII Footwear and headgear,n_screens,1,36946,6,0.0444,0.0002,0.0013,0.1231
+growth,5,XII Footwear and headgear,n_screens,2,10369,51,0.3778,0.0049,0.0013,3.7295
+growth,5,XII Footwear and headgear,n_screens,3,8274,77,0.5704,0.0093,0.0013,7.0566
+growth,5,XII Footwear and headgear,n_screens,4,0,0,0.0,,0.0013,
+growth,5,XII Footwear and headgear,nascent,False,87158,5,0.037,0.0001,0.0013,0.0435
+growth,5,XII Footwear and headgear,nascent,True,15207,130,0.963,0.0085,0.0013,6.4821
+growth,5,XII Footwear and headgear,peers,False,50890,9,0.0667,0.0002,0.0013,0.1341
+growth,5,XII Footwear and headgear,peers,True,51475,126,0.9333,0.0024,0.0013,1.8561
+growth,5,XII Footwear and headgear,related,False,86541,52,0.3852,0.0006,0.0013,0.4556
+growth,5,XII Footwear and headgear,related,True,15824,83,0.6148,0.0052,0.0013,3.9772
+growth,5,XIII Stone ceramics and glass,n_screens,0,101454,2,0.0091,0.0,0.0009,0.0223
+growth,5,XIII Stone ceramics and glass,n_screens,1,100599,9,0.0411,0.0001,0.0009,0.1011
+growth,5,XIII Stone ceramics and glass,n_screens,2,25667,76,0.347,0.003,0.0009,3.3452
+growth,5,XIII Stone ceramics and glass,n_screens,3,19694,132,0.6027,0.0067,0.0009,7.5722
+growth,5,XIII Stone ceramics and glass,n_screens,4,0,0,0.0,,0.0009,
+growth,5,XIII Stone ceramics and glass,nascent,False,213388,15,0.0685,0.0001,0.0009,0.0794
+growth,5,XIII Stone ceramics and glass,nascent,True,34026,204,0.9315,0.006,0.0009,6.7733
+growth,5,XIII Stone ceramics and glass,peers,False,109035,38,0.1735,0.0003,0.0009,0.3937
+growth,5,XIII Stone ceramics and glass,peers,True,138379,181,0.8265,0.0013,0.0009,1.4777
+growth,5,XIII Stone ceramics and glass,related,False,208804,47,0.2146,0.0002,0.0009,0.2543
+growth,5,XIII Stone ceramics and glass,related,True,38610,172,0.7854,0.0045,0.0009,5.0328
+growth,5,XIV Precious stones and metals,n_screens,0,30806,26,0.0314,0.0008,0.009,0.0936
+growth,5,XIV Precious stones and metals,n_screens,1,46023,210,0.2536,0.0046,0.009,0.5061
+growth,5,XIV Precious stones and metals,n_screens,2,10344,330,0.3986,0.0319,0.009,3.5382
+growth,5,XIV Precious stones and metals,n_screens,3,4658,262,0.3164,0.0562,0.009,6.2382
+growth,5,XIV Precious stones and metals,n_screens,4,0,0,0.0,,0.009,
+growth,5,XIV Precious stones and metals,nascent,False,81241,248,0.2995,0.0031,0.009,0.3386
+growth,5,XIV Precious stones and metals,nascent,True,10590,580,0.7005,0.0548,0.009,6.0742
+growth,5,XIV Precious stones and metals,peers,False,32947,111,0.1341,0.0034,0.009,0.3737
+growth,5,XIV Precious stones and metals,peers,True,58884,717,0.8659,0.0122,0.009,1.3505
+growth,5,XIV Precious stones and metals,related,False,80620,469,0.5664,0.0058,0.009,0.6452
+growth,5,XIV Precious stones and metals,related,True,11211,359,0.4336,0.032,0.009,3.5515
+growth,5,XV Base metals,n_screens,0,290645,61,0.0278,0.0002,0.0028,0.0754
+growth,5,XV Base metals,n_screens,1,363866,290,0.1319,0.0008,0.0028,0.2864
+growth,5,XV Base metals,n_screens,2,77548,714,0.3248,0.0092,0.0028,3.309
+growth,5,XV Base metals,n_screens,3,57885,1133,0.5155,0.0196,0.0028,7.0345
+growth,5,XV Base metals,n_screens,4,0,0,0.0,,0.0028,
+growth,5,XV Base metals,nascent,False,685609,349,0.1588,0.0005,0.0028,0.1829
+growth,5,XV Base metals,nascent,True,104335,1849,0.8412,0.0177,0.0028,6.3691
+growth,5,XV Base metals,peers,False,310815,247,0.1124,0.0008,0.0028,0.2856
+growth,5,XV Base metals,peers,True,479129,1951,0.8876,0.0041,0.0028,1.4634
+growth,5,XV Base metals,related,False,680791,881,0.4008,0.0013,0.0028,0.4651
+growth,5,XV Base metals,related,True,109153,1317,0.5992,0.0121,0.0028,4.3363
+growth,5,XVI Machinery and electrical,n_screens,0,269833,21,0.0056,0.0001,0.0055,0.014
+growth,5,XVI Machinery and electrical,n_screens,1,283306,204,0.0548,0.0007,0.0055,0.13
+growth,5,XVI Machinery and electrical,n_screens,2,63200,795,0.2134,0.0126,0.0055,2.2704
+growth,5,XVI Machinery and electrical,n_screens,3,56151,2706,0.7262,0.0482,0.0055,8.6979
+growth,5,XVI Machinery and electrical,n_screens,4,0,0,0.0,,0.0055,
+growth,5,XVI Machinery and electrical,nascent,False,588414,522,0.1401,0.0009,0.0055,0.1601
+growth,5,XVI Machinery and electrical,nascent,True,84076,3204,0.8599,0.0381,0.0055,6.878
+growth,5,XVI Machinery and electrical,peers,False,287428,193,0.0518,0.0007,0.0055,0.1212
+growth,5,XVI Machinery and electrical,peers,True,385062,3533,0.9482,0.0092,0.0055,1.656
+growth,5,XVI Machinery and electrical,related,False,563469,551,0.1479,0.001,0.0055,0.1765
+growth,5,XVI Machinery and electrical,related,True,109021,3175,0.8521,0.0291,0.0055,5.2563
+growth,5,XVII Vehicles aircraft ships,n_screens,0,80975,133,0.0764,0.0016,0.009,0.1817
+growth,5,XVII Vehicles aircraft ships,n_screens,1,80859,322,0.185,0.004,0.009,0.4406
+growth,5,XVII Vehicles aircraft ships,n_screens,2,18235,484,0.278,0.0265,0.009,2.9367
+growth,5,XVII Vehicles aircraft ships,n_screens,3,12561,802,0.4607,0.0638,0.009,7.0644
+growth,5,XVII Vehicles aircraft ships,n_screens,4,0,0,0.0,,0.009,
+growth,5,XVII Vehicles aircraft ships,nascent,False,169969,527,0.3027,0.0031,0.009,0.3431
+growth,5,XVII Vehicles aircraft ships,nascent,True,22661,1214,0.6973,0.0536,0.009,5.9274
+growth,5,XVII Vehicles aircraft ships,peers,False,87340,367,0.2108,0.0042,0.009,0.4649
+growth,5,XVII Vehicles aircraft ships,peers,True,105290,1374,0.7892,0.013,0.009,1.4439
+growth,5,XVII Vehicles aircraft ships,related,False,165569,633,0.3636,0.0038,0.009,0.423
+growth,5,XVII Vehicles aircraft ships,related,True,27061,1108,0.6364,0.0409,0.009,4.5302
+growth,5,XVIII Instruments clocks musical,n_screens,0,120709,1,0.0014,0.0,0.0025,0.0033
+growth,5,XVIII Instruments clocks musical,n_screens,1,118043,27,0.0375,0.0002,0.0025,0.0911
+growth,5,XVIII Instruments clocks musical,n_screens,2,27739,164,0.2278,0.0059,0.0025,2.3537
+growth,5,XVIII Instruments clocks musical,n_screens,3,20150,528,0.7333,0.0262,0.0025,10.4319
+growth,5,XVIII Instruments clocks musical,n_screens,4,0,0,0.0,,0.0025,
+growth,5,XVIII Instruments clocks musical,nascent,False,255770,38,0.0528,0.0001,0.0025,0.0591
+growth,5,XVIII Instruments clocks musical,nascent,True,30871,682,0.9472,0.0221,0.0025,8.7951
+growth,5,XVIII Instruments clocks musical,peers,False,127840,76,0.1056,0.0006,0.0025,0.2367
+growth,5,XVIII Instruments clocks musical,peers,True,158801,644,0.8944,0.0041,0.0025,1.6145
+growth,5,XVIII Instruments clocks musical,related,False,242342,107,0.1486,0.0004,0.0025,0.1758
+growth,5,XVIII Instruments clocks musical,related,True,44299,613,0.8514,0.0138,0.0025,5.509
+growth,5,XIX Arms and ammunition,n_screens,0,14477,0,0.0,0.0,0.0012,0.0
+growth,5,XIX Arms and ammunition,n_screens,1,15966,3,0.0698,0.0002,0.0012,0.1551
+growth,5,XIX Arms and ammunition,n_screens,2,3013,13,0.3023,0.0043,0.0012,3.5621
+growth,5,XIX Arms and ammunition,n_screens,3,2044,27,0.6279,0.0132,0.0012,10.9054
+growth,5,XIX Arms and ammunition,n_screens,4,0,0,0.0,,0.0012,
+growth,5,XIX Arms and ammunition,nascent,False,31875,8,0.186,0.0003,0.0012,0.2072
+growth,5,XIX Arms and ammunition,nascent,True,3625,35,0.814,0.0097,0.0012,7.9711
+growth,5,XIX Arms and ammunition,peers,False,15414,4,0.093,0.0003,0.0012,0.2142
+growth,5,XIX Arms and ammunition,peers,True,20086,39,0.907,0.0019,0.0012,1.603
+growth,5,XIX Arms and ammunition,related,False,31087,7,0.1628,0.0002,0.0012,0.1859
+growth,5,XIX Arms and ammunition,related,True,4413,36,0.8372,0.0082,0.0012,6.7349
+growth,5,XX Miscellaneous manufactures,n_screens,0,64269,5,0.0158,0.0001,0.002,0.0399
+growth,5,XX Miscellaneous manufactures,n_screens,1,67705,20,0.0631,0.0003,0.002,0.1514
+growth,5,XX Miscellaneous manufactures,n_screens,2,16510,47,0.1483,0.0028,0.002,1.4592
+growth,5,XX Miscellaneous manufactures,n_screens,3,14007,245,0.7729,0.0175,0.002,8.9658
+growth,5,XX Miscellaneous manufactures,n_screens,4,0,0,0.0,,0.002,
+growth,5,XX Miscellaneous manufactures,nascent,False,139519,30,0.0946,0.0002,0.002,0.1102
+growth,5,XX Miscellaneous manufactures,nascent,True,22972,287,0.9054,0.0125,0.002,6.404
+growth,5,XX Miscellaneous manufactures,peers,False,69367,22,0.0694,0.0003,0.002,0.1626
+growth,5,XX Miscellaneous manufactures,peers,True,93124,295,0.9306,0.0032,0.002,1.6238
+growth,5,XX Miscellaneous manufactures,related,False,135841,50,0.1577,0.0004,0.002,0.1887
+growth,5,XX Miscellaneous manufactures,related,True,26650,267,0.8423,0.01,0.002,5.1355
+growth,5,XXI Works of art,n_screens,0,12475,0,0.0,0.0,0.0021,0.0
+growth,5,XXI Works of art,n_screens,1,12798,9,0.1364,0.0007,0.0021,0.3306
+growth,5,XXI Works of art,n_screens,2,3986,17,0.2576,0.0043,0.0021,2.0048
+growth,5,XXI Works of art,n_screens,3,1766,40,0.6061,0.0227,0.0021,10.6472
+growth,5,XXI Works of art,n_screens,4,0,0,0.0,,0.0021,
+growth,5,XXI Works of art,nascent,False,26789,8,0.1212,0.0003,0.0021,0.1404
+growth,5,XXI Works of art,nascent,True,4236,58,0.8788,0.0137,0.0021,6.4364
+growth,5,XXI Works of art,peers,False,13951,10,0.1515,0.0007,0.0021,0.3369
+growth,5,XXI Works of art,peers,True,17074,56,0.8485,0.0033,0.0021,1.5418
+growth,5,XXI Works of art,related,False,26267,17,0.2576,0.0006,0.0021,0.3042
+growth,5,XXI Works of art,related,True,4758,49,0.7424,0.0103,0.0021,4.841
+growth,10,All products,n_screens,0,1890003,825,0.0256,0.0004,0.0065,0.0674
+growth,10,All products,n_screens,1,2201835,3919,0.1214,0.0018,0.0065,0.2747
+growth,10,All products,n_screens,2,528642,9441,0.2925,0.0179,0.0065,2.7564
+growth,10,All products,n_screens,3,361015,18090,0.5605,0.0501,0.0065,7.734
+growth,10,All products,n_screens,4,0,0,0.0,,0.0065,
+growth,10,All products,nascent,False,4304265,6145,0.1904,0.0014,0.0065,0.2204
+growth,10,All products,nascent,True,677230,26130,0.8096,0.0386,0.0065,5.9552
+growth,10,All products,peers,False,2044319,3571,0.1106,0.0017,0.0065,0.2696
+growth,10,All products,peers,True,2937176,28704,0.8894,0.0098,0.0065,1.5084
+growth,10,All products,related,False,4253737,10038,0.311,0.0024,0.0065,0.3642
+growth,10,All products,related,True,727758,22237,0.689,0.0306,0.0065,4.7161
+growth,10,I Live animals and animal products,n_screens,0,64794,42,0.0372,0.0006,0.0064,0.1012
+growth,10,I Live animals and animal products,n_screens,1,79054,162,0.1436,0.002,0.0064,0.3198
+growth,10,I Live animals and animal products,n_screens,2,21220,393,0.3484,0.0185,0.0064,2.8902
+growth,10,I Live animals and animal products,n_screens,3,10966,531,0.4707,0.0484,0.0064,7.5567
+growth,10,I Live animals and animal products,n_screens,4,0,0,0.0,,0.0064,
+growth,10,I Live animals and animal products,nascent,False,149543,163,0.1445,0.0011,0.0064,0.1701
+growth,10,I Live animals and animal products,nascent,True,26491,965,0.8555,0.0364,0.0064,5.6848
+growth,10,I Live animals and animal products,peers,False,73367,250,0.2216,0.0034,0.0064,0.5318
+growth,10,I Live animals and animal products,peers,True,102667,878,0.7784,0.0086,0.0064,1.3346
+growth,10,I Live animals and animal products,related,False,150800,430,0.3812,0.0029,0.0064,0.445
+growth,10,I Live animals and animal products,related,True,25234,698,0.6188,0.0277,0.0064,4.3167
+growth,10,II Vegetable products,n_screens,0,106485,34,0.0241,0.0003,0.0044,0.072
+growth,10,II Vegetable products,n_screens,1,149388,190,0.1345,0.0013,0.0044,0.287
+growth,10,II Vegetable products,n_screens,2,39717,556,0.3935,0.014,0.0044,3.1585
+growth,10,II Vegetable products,n_screens,3,23215,633,0.448,0.0273,0.0044,6.152
+growth,10,II Vegetable products,n_screens,4,0,0,0.0,,0.0044,
+growth,10,II Vegetable products,nascent,False,269310,258,0.1826,0.001,0.0044,0.2161
+growth,10,II Vegetable products,nascent,True,49495,1155,0.8174,0.0233,0.0044,5.2651
+growth,10,II Vegetable products,peers,False,119242,224,0.1585,0.0019,0.0044,0.4238
+growth,10,II Vegetable products,peers,True,199563,1189,0.8415,0.006,0.0044,1.3443
+growth,10,II Vegetable products,related,False,269396,556,0.3935,0.0021,0.0044,0.4657
+growth,10,II Vegetable products,related,True,49409,857,0.6065,0.0173,0.0044,3.9134
+growth,10,III Fats and oils,n_screens,0,35216,8,0.0261,0.0002,0.0034,0.0664
+growth,10,III Fats and oils,n_screens,1,39083,45,0.1471,0.0012,0.0034,0.3363
+growth,10,III Fats and oils,n_screens,2,9666,115,0.3758,0.0119,0.0034,3.4752
+growth,10,III Fats and oils,n_screens,3,5416,138,0.451,0.0255,0.0034,7.4426
+growth,10,III Fats and oils,n_screens,4,0,0,0.0,,0.0034,
+growth,10,III Fats and oils,nascent,False,77954,56,0.183,0.0007,0.0034,0.2098
+growth,10,III Fats and oils,nascent,True,11427,250,0.817,0.0219,0.0034,6.3905
+growth,10,III Fats and oils,peers,False,39313,78,0.2549,0.002,0.0034,0.5795
+growth,10,III Fats and oils,peers,True,50068,228,0.7451,0.0046,0.0034,1.3301
+growth,10,III Fats and oils,related,False,76213,95,0.3105,0.0012,0.0034,0.3641
+growth,10,III Fats and oils,related,True,13168,211,0.6895,0.016,0.0034,4.6804
+growth,10,IV Prepared foodstuffs beverages tobacco,n_screens,0,75848,15,0.0075,0.0002,0.009,0.0221
+growth,10,IV Prepared foodstuffs beverages tobacco,n_screens,1,100242,199,0.0992,0.002,0.009,0.2217
+growth,10,IV Prepared foodstuffs beverages tobacco,n_screens,2,28579,704,0.3508,0.0246,0.009,2.751
+growth,10,IV Prepared foodstuffs beverages tobacco,n_screens,3,19466,1089,0.5426,0.0559,0.009,6.2476
+growth,10,IV Prepared foodstuffs beverages tobacco,n_screens,4,0,0,0.0,,0.009,
+growth,10,IV Prepared foodstuffs beverages tobacco,nascent,False,184655,268,0.1335,0.0015,0.009,0.1621
+growth,10,IV Prepared foodstuffs beverages tobacco,nascent,True,39480,1739,0.8665,0.044,0.009,4.9191
+growth,10,IV Prepared foodstuffs beverages tobacco,peers,False,84659,206,0.1026,0.0024,0.009,0.2717
+growth,10,IV Prepared foodstuffs beverages tobacco,peers,True,139476,1801,0.8974,0.0129,0.009,1.442
+growth,10,IV Prepared foodstuffs beverages tobacco,related,False,187293,673,0.3353,0.0036,0.009,0.4013
+growth,10,IV Prepared foodstuffs beverages tobacco,related,True,36842,1334,0.6647,0.0362,0.009,4.0437
+growth,10,V Mineral products,n_screens,0,72155,175,0.0762,0.0024,0.0085,0.284
+growth,10,V Mineral products,n_screens,1,152928,637,0.2774,0.0042,0.0085,0.4877
+growth,10,V Mineral products,n_screens,2,29526,932,0.4059,0.0316,0.0085,3.6961
+growth,10,V Mineral products,n_screens,3,14235,552,0.2404,0.0388,0.0085,4.5406
+growth,10,V Mineral products,n_screens,4,0,0,0.0,,0.0085,
+growth,10,V Mineral products,nascent,False,235688,927,0.4037,0.0039,0.0085,0.4605
+growth,10,V Mineral products,nascent,True,33156,1369,0.5963,0.0413,0.0085,4.8347
+growth,10,V Mineral products,peers,False,78511,352,0.1533,0.0045,0.0085,0.525
+growth,10,V Mineral products,peers,True,190333,1944,0.8467,0.0102,0.0085,1.1959
+growth,10,V Mineral products,related,False,237648,1452,0.6324,0.0061,0.0085,0.7154
+growth,10,V Mineral products,related,True,31196,844,0.3676,0.0271,0.0085,3.1679
+growth,10,VI Chemicals,n_screens,0,261624,49,0.0156,0.0002,0.0044,0.0423
+growth,10,VI Chemicals,n_screens,1,326473,418,0.1332,0.0013,0.0044,0.289
+growth,10,VI Chemicals,n_screens,2,73253,938,0.299,0.0128,0.0044,2.8904
+growth,10,VI Chemicals,n_screens,3,46739,1732,0.5521,0.0371,0.0044,8.3645
+growth,10,VI Chemicals,n_screens,4,0,0,0.0,,0.0044,
+growth,10,VI Chemicals,nascent,False,625276,556,0.1772,0.0009,0.0044,0.2007
+growth,10,VI Chemicals,nascent,True,82813,2581,0.8228,0.0312,0.0044,7.035
+growth,10,VI Chemicals,peers,False,278099,397,0.1266,0.0014,0.0044,0.3222
+growth,10,VI Chemicals,peers,True,429990,2740,0.8734,0.0064,0.0044,1.4384
+growth,10,VI Chemicals,related,False,607696,968,0.3086,0.0016,0.0044,0.3596
+growth,10,VI Chemicals,related,True,100393,2169,0.6914,0.0216,0.0044,4.8767
+growth,10,VII Plastics and rubber,n_screens,0,67874,25,0.0125,0.0004,0.0117,0.0316
+growth,10,VII Plastics and rubber,n_screens,1,71515,204,0.1017,0.0029,0.0117,0.2446
+growth,10,VII Plastics and rubber,n_screens,2,18235,543,0.2708,0.0298,0.0117,2.5533
+growth,10,VII Plastics and rubber,n_screens,3,14294,1233,0.615,0.0863,0.0117,7.3963
+growth,10,VII Plastics and rubber,n_screens,4,0,0,0.0,,0.0117,
+growth,10,VII Plastics and rubber,nascent,False,147245,272,0.1357,0.0018,0.0117,0.1584
+growth,10,VII Plastics and rubber,nascent,True,24673,1733,0.8643,0.0702,0.0117,6.0226
+growth,10,VII Plastics and rubber,peers,False,72976,128,0.0638,0.0018,0.0117,0.1504
+growth,10,VII Plastics and rubber,peers,True,98942,1877,0.9362,0.019,0.0117,1.6266
+growth,10,VII Plastics and rubber,related,False,144666,626,0.3122,0.0043,0.0117,0.371
+growth,10,VII Plastics and rubber,related,True,27252,1379,0.6878,0.0506,0.0117,4.3388
+growth,10,VIII Hides leather and furskins,n_screens,0,31340,0,0.0,0.0,0.0022,0.0
+growth,10,VIII Hides leather and furskins,n_screens,1,37015,43,0.2275,0.0012,0.0022,0.5191
+growth,10,VIII Hides leather and furskins,n_screens,2,10216,54,0.2857,0.0053,0.0022,2.3622
+growth,10,VIII Hides leather and furskins,n_screens,3,5891,92,0.4868,0.0156,0.0022,6.9791
+growth,10,VIII Hides leather and furskins,n_screens,4,0,0,0.0,,0.0022,
+growth,10,VIII Hides leather and furskins,nascent,False,70297,49,0.2593,0.0007,0.0022,0.3115
+growth,10,VIII Hides leather and furskins,nascent,True,14165,140,0.7407,0.0099,0.0022,4.4168
+growth,10,VIII Hides leather and furskins,peers,False,34308,16,0.0847,0.0005,0.0022,0.2084
+growth,10,VIII Hides leather and furskins,peers,True,50154,173,0.9153,0.0034,0.0022,1.5415
+growth,10,VIII Hides leather and furskins,related,False,73661,75,0.3968,0.001,0.0022,0.455
+growth,10,VIII Hides leather and furskins,related,True,10801,114,0.6032,0.0106,0.0022,4.7167
+growth,10,IX Wood and articles of wood,n_screens,0,42000,2,0.0036,0.0,0.0052,0.0091
+growth,10,IX Wood and articles of wood,n_screens,1,45853,36,0.0641,0.0008,0.0052,0.1505
+growth,10,IX Wood and articles of wood,n_screens,2,11018,183,0.3256,0.0166,0.0052,3.1845
+growth,10,IX Wood and articles of wood,n_screens,3,8882,341,0.6068,0.0384,0.0052,7.361
+growth,10,IX Wood and articles of wood,n_screens,4,0,0,0.0,,0.0052,
+growth,10,IX Wood and articles of wood,nascent,False,90598,30,0.0534,0.0003,0.0052,0.0635
+growth,10,IX Wood and articles of wood,nascent,True,17155,532,0.9466,0.031,0.0052,5.9459
+growth,10,IX Wood and articles of wood,peers,False,46782,35,0.0623,0.0007,0.0052,0.1434
+growth,10,IX Wood and articles of wood,peers,True,60971,527,0.9377,0.0086,0.0052,1.6572
+growth,10,IX Wood and articles of wood,related,False,91344,196,0.3488,0.0021,0.0052,0.4114
+growth,10,IX Wood and articles of wood,related,True,16409,366,0.6512,0.0223,0.0052,4.2765
+growth,10,X Pulp and paper,n_screens,0,65985,13,0.0153,0.0002,0.0052,0.038
+growth,10,X Pulp and paper,n_screens,1,68811,59,0.0692,0.0009,0.0052,0.1654
+growth,10,X Pulp and paper,n_screens,2,16661,175,0.2054,0.0105,0.0052,2.0264
+growth,10,X Pulp and paper,n_screens,3,12914,605,0.7101,0.0468,0.0052,9.0382
+growth,10,X Pulp and paper,n_screens,4,0,0,0.0,,0.0052,
+growth,10,X Pulp and paper,nascent,False,141299,90,0.1056,0.0006,0.0052,0.1229
+growth,10,X Pulp and paper,nascent,True,23072,762,0.8944,0.033,0.0052,6.3717
+growth,10,X Pulp and paper,peers,False,71125,80,0.0939,0.0011,0.0052,0.217
+growth,10,X Pulp and paper,peers,True,93246,772,0.9061,0.0083,0.0052,1.5972
+growth,10,X Pulp and paper,related,False,139814,162,0.1901,0.0012,0.0052,0.2235
+growth,10,X Pulp and paper,related,True,24557,690,0.8099,0.0281,0.0052,5.4208
+growth,10,XI Textiles and apparel,n_screens,0,250971,31,0.0169,0.0001,0.0031,0.0401
+growth,10,XI Textiles and apparel,n_screens,1,237642,172,0.0936,0.0007,0.0031,0.2351
+growth,10,XI Textiles and apparel,n_screens,2,63658,642,0.3493,0.0101,0.0031,3.2755
+growth,10,XI Textiles and apparel,n_screens,3,44688,993,0.5403,0.0222,0.0031,7.217
+growth,10,XI Textiles and apparel,n_screens,4,0,0,0.0,,0.0031,
+growth,10,XI Textiles and apparel,nascent,False,505147,203,0.1104,0.0004,0.0031,0.1305
+growth,10,XI Textiles and apparel,nascent,True,91812,1635,0.8896,0.0178,0.0031,5.7839
+growth,10,XI Textiles and apparel,peers,False,273323,181,0.0985,0.0007,0.0031,0.2151
+growth,10,XI Textiles and apparel,peers,True,323636,1657,0.9015,0.0051,0.0031,1.6629
+growth,10,XI Textiles and apparel,related,False,513385,695,0.3781,0.0014,0.0031,0.4397
+growth,10,XI Textiles and apparel,related,True,83574,1143,0.6219,0.0137,0.0031,4.442
+growth,10,XII Footwear and headgear,n_screens,0,36452,3,0.0104,0.0001,0.0036,0.0231
+growth,10,XII Footwear and headgear,n_screens,1,29882,34,0.1176,0.0011,0.0036,0.3191
+growth,10,XII Footwear and headgear,n_screens,2,8194,99,0.3426,0.0121,0.0036,3.3886
+growth,10,XII Footwear and headgear,n_screens,3,6526,153,0.5294,0.0234,0.0036,6.5754
+growth,10,XII Footwear and headgear,n_screens,4,0,0,0.0,,0.0036,
+growth,10,XII Footwear and headgear,nascent,False,68913,39,0.1349,0.0006,0.0036,0.1587
+growth,10,XII Footwear and headgear,nascent,True,12141,250,0.8651,0.0206,0.0036,5.7751
+growth,10,XII Footwear and headgear,peers,False,39631,19,0.0657,0.0005,0.0036,0.1345
+growth,10,XII Footwear and headgear,peers,True,41423,270,0.9343,0.0065,0.0036,1.8281
+growth,10,XII Footwear and headgear,related,False,68770,118,0.4083,0.0017,0.0036,0.4812
+growth,10,XII Footwear and headgear,related,True,12284,171,0.5917,0.0139,0.0036,3.9042
+growth,10,XIII Stone ceramics and glass,n_screens,0,79475,3,0.0062,0.0,0.0025,0.0153
+growth,10,XIII Stone ceramics and glass,n_screens,1,80417,17,0.0353,0.0002,0.0025,0.0859
+growth,10,XIII Stone ceramics and glass,n_screens,2,20647,158,0.3278,0.0077,0.0025,3.1105
+growth,10,XIII Stone ceramics and glass,n_screens,3,15379,304,0.6307,0.0198,0.0025,8.0348
+growth,10,XIII Stone ceramics and glass,n_screens,4,0,0,0.0,,0.0025,
+growth,10,XIII Stone ceramics and glass,nascent,False,168816,37,0.0768,0.0002,0.0025,0.0891
+growth,10,XIII Stone ceramics and glass,nascent,True,27102,445,0.9232,0.0164,0.0025,6.674
+growth,10,XIII Stone ceramics and glass,peers,False,85435,62,0.1286,0.0007,0.0025,0.295
+growth,10,XIII Stone ceramics and glass,peers,True,110483,420,0.8714,0.0038,0.0025,1.5452
+growth,10,XIII Stone ceramics and glass,related,False,165655,102,0.2116,0.0006,0.0025,0.2503
+growth,10,XIII Stone ceramics and glass,related,True,30263,380,0.7884,0.0126,0.0025,5.1039
+growth,10,XIV Precious stones and metals,n_screens,0,24048,28,0.0283,0.0012,0.0136,0.0858
+growth,10,XIV Precious stones and metals,n_screens,1,36739,327,0.331,0.0089,0.0136,0.6555
+growth,10,XIV Precious stones and metals,n_screens,2,8315,361,0.3654,0.0434,0.0136,3.1975
+growth,10,XIV Precious stones and metals,n_screens,3,3663,272,0.2753,0.0743,0.0136,5.4689
+growth,10,XIV Precious stones and metals,n_screens,4,0,0,0.0,,0.0136,
+growth,10,XIV Precious stones and metals,nascent,False,64287,380,0.3846,0.0059,0.0136,0.4353
+growth,10,XIV Precious stones and metals,nascent,True,8478,608,0.6154,0.0717,0.0136,5.2817
+growth,10,XIV Precious stones and metals,peers,False,25724,131,0.1326,0.0051,0.0136,0.3751
+growth,10,XIV Precious stones and metals,peers,True,47041,857,0.8674,0.0182,0.0136,1.3417
+growth,10,XIV Precious stones and metals,related,False,63926,588,0.5951,0.0092,0.0136,0.6774
+growth,10,XIV Precious stones and metals,related,True,8839,400,0.4049,0.0453,0.0136,3.3329
+growth,10,XV Base metals,n_screens,0,229663,119,0.0319,0.0005,0.0059,0.0871
+growth,10,XV Base metals,n_screens,1,289015,522,0.1401,0.0018,0.0059,0.3036
+growth,10,XV Base metals,n_screens,2,62192,1032,0.277,0.0166,0.0059,2.7892
+growth,10,XV Base metals,n_screens,3,45430,2053,0.551,0.0452,0.0059,7.596
+growth,10,XV Base metals,n_screens,4,0,0,0.0,,0.0059,
+growth,10,XV Base metals,nascent,False,543622,697,0.1871,0.0013,0.0059,0.2155
+growth,10,XV Base metals,nascent,True,82678,3029,0.8129,0.0366,0.0059,6.1581
+growth,10,XV Base metals,peers,False,245358,371,0.0996,0.0015,0.0059,0.2542
+growth,10,XV Base metals,peers,True,380942,3355,0.9004,0.0088,0.0059,1.4804
+growth,10,XV Base metals,related,False,540231,1365,0.3663,0.0025,0.0059,0.4247
+growth,10,XV Base metals,related,True,86069,2361,0.6337,0.0274,0.0059,4.6109
+growth,10,XVI Machinery and electrical,n_screens,0,213526,55,0.0084,0.0003,0.0123,0.021
+growth,10,XVI Machinery and electrical,n_screens,1,224173,390,0.0597,0.0017,0.0123,0.1419
+growth,10,XVI Machinery and electrical,n_screens,2,51602,1422,0.2175,0.0276,0.0123,2.2475
+growth,10,XVI Machinery and electrical,n_screens,3,43932,4671,0.7144,0.1063,0.0123,8.6716
+growth,10,XVI Machinery and electrical,n_screens,4,0,0,0.0,,0.0123,
+growth,10,XVI Machinery and electrical,nascent,False,466754,1124,0.1719,0.0024,0.0123,0.1964
+growth,10,XVI Machinery and electrical,nascent,True,66479,5414,0.8281,0.0814,0.0123,6.6421
+growth,10,XVI Machinery and electrical,peers,False,227328,353,0.054,0.0016,0.0123,0.1266
+growth,10,XVI Machinery and electrical,peers,True,305905,6185,0.946,0.0202,0.0123,1.649
+growth,10,XVI Machinery and electrical,related,False,446444,890,0.1361,0.002,0.0123,0.1626
+growth,10,XVI Machinery and electrical,related,True,86789,5648,0.8639,0.0651,0.0123,5.3076
+growth,10,XVII Vehicles aircraft ships,n_screens,0,64826,205,0.0879,0.0032,0.0153,0.2071
+growth,10,XVII Vehicles aircraft ships,n_screens,1,63586,341,0.1462,0.0054,0.0153,0.3513
+growth,10,XVII Vehicles aircraft ships,n_screens,2,14441,659,0.2826,0.0456,0.0153,2.989
+growth,10,XVII Vehicles aircraft ships,n_screens,3,9892,1127,0.4833,0.1139,0.0153,7.4624
+growth,10,XVII Vehicles aircraft ships,n_screens,4,0,0,0.0,,0.0153,
+growth,10,XVII Vehicles aircraft ships,nascent,False,134876,745,0.3195,0.0055,0.0153,0.3618
+growth,10,XVII Vehicles aircraft ships,nascent,True,17869,1587,0.6805,0.0888,0.0153,5.8172
+growth,10,XVII Vehicles aircraft ships,peers,False,69835,447,0.1917,0.0064,0.0153,0.4192
+growth,10,XVII Vehicles aircraft ships,peers,True,82910,1885,0.8083,0.0227,0.0153,1.4892
+growth,10,XVII Vehicles aircraft ships,related,False,131380,764,0.3276,0.0058,0.0153,0.3809
+growth,10,XVII Vehicles aircraft ships,related,True,21365,1568,0.6724,0.0734,0.0153,4.8071
+growth,10,XVIII Instruments clocks musical,n_screens,0,95587,9,0.0064,0.0001,0.0062,0.0152
+growth,10,XVIII Instruments clocks musical,n_screens,1,93587,64,0.0455,0.0007,0.0062,0.1105
+growth,10,XVIII Instruments clocks musical,n_screens,2,22597,334,0.2376,0.0148,0.0062,2.3892
+growth,10,XVIII Instruments clocks musical,n_screens,3,15500,999,0.7105,0.0645,0.0062,10.4182
+growth,10,XVIII Instruments clocks musical,n_screens,4,0,0,0.0,,0.0062,
+growth,10,XVIII Instruments clocks musical,nascent,False,203162,137,0.0974,0.0007,0.0062,0.109
+growth,10,XVIII Instruments clocks musical,nascent,True,24109,1269,0.9026,0.0526,0.0062,8.5083
+growth,10,XVIII Instruments clocks musical,peers,False,101200,169,0.1202,0.0017,0.0062,0.2699
+growth,10,XVIII Instruments clocks musical,peers,True,126071,1237,0.8798,0.0098,0.0062,1.586
+growth,10,XVIII Instruments clocks musical,related,False,192170,183,0.1302,0.001,0.0062,0.1539
+growth,10,XVIII Instruments clocks musical,related,True,35101,1223,0.8698,0.0348,0.0062,5.632
+growth,10,XIX Arms and ammunition,n_screens,0,11768,0,0.0,0.0,0.0024,0.0
+growth,10,XIX Arms and ammunition,n_screens,1,12407,4,0.0588,0.0003,0.0024,0.1335
+growth,10,XIX Arms and ammunition,n_screens,2,2385,25,0.3676,0.0105,0.0024,4.3416
+growth,10,XIX Arms and ammunition,n_screens,3,1605,39,0.5735,0.0243,0.0024,10.0645
+growth,10,XIX Arms and ammunition,n_screens,4,0,0,0.0,,0.0024,
+growth,10,XIX Arms and ammunition,nascent,False,25258,12,0.1765,0.0005,0.0024,0.1968
+growth,10,XIX Arms and ammunition,nascent,True,2907,56,0.8235,0.0193,0.0024,7.9789
+growth,10,XIX Arms and ammunition,peers,False,12532,10,0.1471,0.0008,0.0024,0.3305
+growth,10,XIX Arms and ammunition,peers,True,15633,58,0.8529,0.0037,0.0024,1.5367
+growth,10,XIX Arms and ammunition,related,False,24713,11,0.1618,0.0004,0.0024,0.1844
+growth,10,XIX Arms and ammunition,related,True,3452,57,0.8382,0.0165,0.0024,6.8392
+growth,10,XX Miscellaneous manufactures,n_screens,0,50352,8,0.0125,0.0002,0.005,0.0319
+growth,10,XX Miscellaneous manufactures,n_screens,1,54065,42,0.0655,0.0008,0.005,0.156
+growth,10,XX Miscellaneous manufactures,n_screens,2,13320,92,0.1435,0.0069,0.005,1.3867
+growth,10,XX Miscellaneous manufactures,n_screens,3,10961,499,0.7785,0.0455,0.005,9.1404
+growth,10,XX Miscellaneous manufactures,n_screens,4,0,0,0.0,,0.005,
+growth,10,XX Miscellaneous manufactures,nascent,False,110447,88,0.1373,0.0008,0.005,0.16
+growth,10,XX Miscellaneous manufactures,nascent,True,18251,553,0.8627,0.0303,0.005,6.0835
+growth,10,XX Miscellaneous manufactures,peers,False,54356,39,0.0608,0.0007,0.005,0.1441
+growth,10,XX Miscellaneous manufactures,peers,True,74342,602,0.9392,0.0081,0.005,1.6258
+growth,10,XX Miscellaneous manufactures,related,False,107703,73,0.1139,0.0007,0.005,0.1361
+growth,10,XX Miscellaneous manufactures,related,True,20995,568,0.8861,0.0271,0.005,5.4318
+growth,10,XXI Works of art,n_screens,0,10014,1,0.0139,0.0001,0.0029,0.0341
+growth,10,XXI Works of art,n_screens,1,9960,13,0.1806,0.0013,0.0029,0.4459
+growth,10,XXI Works of art,n_screens,2,3200,24,0.3333,0.0075,0.0029,2.562
+growth,10,XXI Works of art,n_screens,3,1421,34,0.4722,0.0239,0.0029,8.1733
+growth,10,XXI Works of art,n_screens,4,0,0,0.0,,0.0029,
+growth,10,XXI Works of art,nascent,False,21118,14,0.1944,0.0007,0.0029,0.2265
+growth,10,XXI Works of art,nascent,True,3477,58,0.8056,0.0167,0.0029,5.6982
+growth,10,XXI Works of art,peers,False,11215,23,0.3194,0.0021,0.0029,0.7006
+growth,10,XXI Works of art,peers,True,13380,49,0.6806,0.0037,0.0029,1.251
+growth,10,XXI Works of art,related,False,20829,16,0.2222,0.0008,0.0029,0.2624
+growth,10,XXI Works of art,related,True,3766,56,0.7778,0.0149,0.0029,5.0795

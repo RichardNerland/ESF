@@ -1,0 +1,705 @@
+definition,horizon,section,share_band,related,n_country_years,n_booms,boom_rate
+big,5,All products,a 0,false,3230165,502,0.0002
+big,5,All products,a 0,true,30974,35,0.0011
+big,5,All products,b under 0.05%,false,1811555,1273,0.0007
+big,5,All products,b under 0.05%,true,358860,751,0.0021
+big,5,All products,c 0.05-0.2%,false,191097,1133,0.0059
+big,5,All products,c 0.05-0.2%,true,232242,1769,0.0076
+big,5,All products,d 0.2-1%,false,129549,2638,0.0204
+big,5,All products,d 0.2-1%,true,300083,6859,0.0229
+big,5,I Live animals and animal products,a 0,false,118216,5,0.0
+big,5,I Live animals and animal products,a 0,true,1712,2,0.0012
+big,5,I Live animals and animal products,b under 0.05%,false,55097,33,0.0006
+big,5,I Live animals and animal products,b under 0.05%,true,13359,21,0.0016
+big,5,I Live animals and animal products,c 0.05-0.2%,false,9113,32,0.0035
+big,5,I Live animals and animal products,c 0.05-0.2%,true,7463,75,0.01
+big,5,I Live animals and animal products,d 0.2-1%,false,7401,140,0.0189
+big,5,I Live animals and animal products,d 0.2-1%,true,9566,242,0.0253
+big,5,II Vegetable products,a 0,false,200485,16,0.0001
+big,5,II Vegetable products,a 0,true,2042,0,0.0
+big,5,II Vegetable products,b under 0.05%,false,110498,88,0.0008
+big,5,II Vegetable products,b under 0.05%,true,25945,50,0.0019
+big,5,II Vegetable products,c 0.05-0.2%,false,16405,102,0.0062
+big,5,II Vegetable products,c 0.05-0.2%,true,16478,99,0.006
+big,5,II Vegetable products,d 0.2-1%,false,11475,271,0.0236
+big,5,II Vegetable products,d 0.2-1%,true,18581,355,0.0191
+big,5,III Fats and oils,a 0,false,67783,5,0.0001
+big,5,III Fats and oils,a 0,true,1037,1,0.001
+big,5,III Fats and oils,b under 0.05%,false,22247,37,0.0017
+big,5,III Fats and oils,b under 0.05%,true,7079,6,0.0008
+big,5,III Fats and oils,c 0.05-0.2%,false,3557,29,0.0082
+big,5,III Fats and oils,c 0.05-0.2%,true,3906,29,0.0074
+big,5,III Fats and oils,d 0.2-1%,false,2407,66,0.0274
+big,5,III Fats and oils,d 0.2-1%,true,4686,122,0.026
+big,5,IV Prepared foodstuffs beverages tobacco,a 0,false,129780,3,0.0
+big,5,IV Prepared foodstuffs beverages tobacco,a 0,true,1355,1,0.0007
+big,5,IV Prepared foodstuffs beverages tobacco,b under 0.05%,false,84941,43,0.0005
+big,5,IV Prepared foodstuffs beverages tobacco,b under 0.05%,true,16365,27,0.0016
+big,5,IV Prepared foodstuffs beverages tobacco,c 0.05-0.2%,false,11936,48,0.004
+big,5,IV Prepared foodstuffs beverages tobacco,c 0.05-0.2%,true,12751,91,0.0071
+big,5,IV Prepared foodstuffs beverages tobacco,d 0.2-1%,false,9296,155,0.0167
+big,5,IV Prepared foodstuffs beverages tobacco,d 0.2-1%,true,16196,352,0.0217
+big,5,V Mineral products,a 0,false,221153,148,0.0007
+big,5,V Mineral products,a 0,true,3362,7,0.0021
+big,5,V Mineral products,b under 0.05%,false,56943,202,0.0035
+big,5,V Mineral products,b under 0.05%,true,15822,73,0.0046
+big,5,V Mineral products,c 0.05-0.2%,false,11297,132,0.0117
+big,5,V Mineral products,c 0.05-0.2%,true,8812,111,0.0126
+big,5,V Mineral products,d 0.2-1%,false,9960,389,0.0391
+big,5,V Mineral products,d 0.2-1%,true,11737,330,0.0281
+big,5,VI Chemicals,a 0,false,519396,68,0.0001
+big,5,VI Chemicals,a 0,true,5714,2,0.0004
+big,5,VI Chemicals,b under 0.05%,false,211120,160,0.0008
+big,5,VI Chemicals,b under 0.05%,true,53008,86,0.0016
+big,5,VI Chemicals,c 0.05-0.2%,false,21027,137,0.0065
+big,5,VI Chemicals,c 0.05-0.2%,true,30113,195,0.0065
+big,5,VI Chemicals,d 0.2-1%,false,14923,288,0.0193
+big,5,VI Chemicals,d 0.2-1%,true,38041,745,0.0196
+big,5,VII Plastics and rubber,a 0,false,93128,1,0.0
+big,5,VII Plastics and rubber,a 0,true,513,0,0.0
+big,5,VII Plastics and rubber,b under 0.05%,false,78949,19,0.0002
+big,5,VII Plastics and rubber,b under 0.05%,true,12939,7,0.0005
+big,5,VII Plastics and rubber,c 0.05-0.2%,false,6167,25,0.0041
+big,5,VII Plastics and rubber,c 0.05-0.2%,true,8840,48,0.0054
+big,5,VII Plastics and rubber,d 0.2-1%,false,4162,66,0.0159
+big,5,VII Plastics and rubber,d 0.2-1%,true,12064,218,0.0181
+big,5,VIII Hides leather and furskins,a 0,false,56974,10,0.0002
+big,5,VIII Hides leather and furskins,a 0,true,402,0,0.0
+big,5,VIII Hides leather and furskins,b under 0.05%,false,26851,10,0.0004
+big,5,VIII Hides leather and furskins,b under 0.05%,true,4770,16,0.0034
+big,5,VIII Hides leather and furskins,c 0.05-0.2%,false,5353,21,0.0039
+big,5,VIII Hides leather and furskins,c 0.05-0.2%,true,3379,13,0.0038
+big,5,VIII Hides leather and furskins,d 0.2-1%,false,3803,43,0.0113
+big,5,VIII Hides leather and furskins,d 0.2-1%,true,4991,63,0.0126
+big,5,IX Wood and articles of wood,a 0,false,67499,2,0.0
+big,5,IX Wood and articles of wood,a 0,true,583,0,0.0
+big,5,IX Wood and articles of wood,b under 0.05%,false,39276,17,0.0004
+big,5,IX Wood and articles of wood,b under 0.05%,true,7022,2,0.0003
+big,5,IX Wood and articles of wood,c 0.05-0.2%,false,5008,18,0.0036
+big,5,IX Wood and articles of wood,c 0.05-0.2%,true,5246,21,0.004
+big,5,IX Wood and articles of wood,d 0.2-1%,false,3338,53,0.0159
+big,5,IX Wood and articles of wood,d 0.2-1%,true,7930,147,0.0185
+big,5,X Pulp and paper,a 0,false,105376,25,0.0002
+big,5,X Pulp and paper,a 0,true,621,1,0.0016
+big,5,X Pulp and paper,b under 0.05%,false,61271,64,0.001
+big,5,X Pulp and paper,b under 0.05%,true,10884,20,0.0018
+big,5,X Pulp and paper,c 0.05-0.2%,false,5731,21,0.0037
+big,5,X Pulp and paper,c 0.05-0.2%,true,8624,60,0.007
+big,5,X Pulp and paper,d 0.2-1%,false,3886,56,0.0144
+big,5,X Pulp and paper,d 0.2-1%,true,10894,226,0.0207
+big,5,XI Textiles and apparel,a 0,false,405879,18,0.0
+big,5,XI Textiles and apparel,a 0,true,3548,3,0.0008
+big,5,XI Textiles and apparel,b under 0.05%,false,194877,106,0.0005
+big,5,XI Textiles and apparel,b under 0.05%,true,36001,50,0.0014
+big,5,XI Textiles and apparel,c 0.05-0.2%,false,29134,92,0.0032
+big,5,XI Textiles and apparel,c 0.05-0.2%,true,28879,125,0.0043
+big,5,XI Textiles and apparel,d 0.2-1%,false,17917,212,0.0118
+big,5,XI Textiles and apparel,d 0.2-1%,true,37899,567,0.015
+big,5,XII Footwear and headgear,a 0,false,52314,1,0.0
+big,5,XII Footwear and headgear,a 0,true,592,0,0.0
+big,5,XII Footwear and headgear,b under 0.05%,false,28702,12,0.0004
+big,5,XII Footwear and headgear,b under 0.05%,true,5550,1,0.0002
+big,5,XII Footwear and headgear,c 0.05-0.2%,false,3672,20,0.0054
+big,5,XII Footwear and headgear,c 0.05-0.2%,true,4534,9,0.002
+big,5,XII Footwear and headgear,d 0.2-1%,false,1853,18,0.0097
+big,5,XII Footwear and headgear,d 0.2-1%,true,5148,34,0.0066
+big,5,XIII Stone ceramics and glass,a 0,false,129996,5,0.0
+big,5,XIII Stone ceramics and glass,a 0,true,900,0,0.0
+big,5,XIII Stone ceramics and glass,b under 0.05%,false,67737,21,0.0003
+big,5,XIII Stone ceramics and glass,b under 0.05%,true,14755,22,0.0015
+big,5,XIII Stone ceramics and glass,c 0.05-0.2%,false,6511,50,0.0077
+big,5,XIII Stone ceramics and glass,c 0.05-0.2%,true,9914,67,0.0068
+big,5,XIII Stone ceramics and glass,d 0.2-1%,false,4560,66,0.0145
+big,5,XIII Stone ceramics and glass,d 0.2-1%,true,13041,266,0.0204
+big,5,XIV Precious stones and metals,a 0,false,50747,18,0.0004
+big,5,XIV Precious stones and metals,a 0,true,555,0,0.0
+big,5,XIV Precious stones and metals,b under 0.05%,false,24613,32,0.0013
+big,5,XIV Precious stones and metals,b under 0.05%,true,5326,19,0.0036
+big,5,XIV Precious stones and metals,c 0.05-0.2%,false,3118,26,0.0083
+big,5,XIV Precious stones and metals,c 0.05-0.2%,true,2461,46,0.0187
+big,5,XIV Precious stones and metals,d 0.2-1%,false,2142,85,0.0397
+big,5,XIV Precious stones and metals,d 0.2-1%,true,2869,158,0.0551
+big,5,XV Base metals,a 0,false,429822,89,0.0002
+big,5,XV Base metals,a 0,true,3005,8,0.0027
+big,5,XV Base metals,b under 0.05%,false,212365,229,0.0011
+big,5,XV Base metals,b under 0.05%,true,40417,108,0.0027
+big,5,XV Base metals,c 0.05-0.2%,false,22451,167,0.0074
+big,5,XV Base metals,c 0.05-0.2%,true,26170,217,0.0083
+big,5,XV Base metals,d 0.2-1%,false,16153,349,0.0216
+big,5,XV Base metals,d 0.2-1%,true,39561,904,0.0229
+big,5,XVI Machinery and electrical,a 0,false,238780,3,0.0
+big,5,XVI Machinery and electrical,a 0,true,1363,1,0.0007
+big,5,XVI Machinery and electrical,b under 0.05%,false,304112,37,0.0001
+big,5,XVI Machinery and electrical,b under 0.05%,true,44159,96,0.0022
+big,5,XVI Machinery and electrical,c 0.05-0.2%,false,13389,52,0.0039
+big,5,XVI Machinery and electrical,c 0.05-0.2%,true,28331,257,0.0091
+big,5,XVI Machinery and electrical,d 0.2-1%,false,7188,101,0.0141
+big,5,XVI Machinery and electrical,d 0.2-1%,true,35168,1067,0.0303
+big,5,XVII Vehicles aircraft ships,a 0,false,97422,76,0.0008
+big,5,XVII Vehicles aircraft ships,a 0,true,1219,9,0.0074
+big,5,XVII Vehicles aircraft ships,b under 0.05%,false,60066,127,0.0021
+big,5,XVII Vehicles aircraft ships,b under 0.05%,true,11262,83,0.0074
+big,5,XVII Vehicles aircraft ships,c 0.05-0.2%,false,4928,111,0.0225
+big,5,XVII Vehicles aircraft ships,c 0.05-0.2%,true,6460,166,0.0257
+big,5,XVII Vehicles aircraft ships,d 0.2-1%,false,3153,195,0.0618
+big,5,XVII Vehicles aircraft ships,d 0.2-1%,true,8120,472,0.0581
+big,5,XVIII Instruments clocks musical,a 0,false,136685,3,0.0
+big,5,XVIII Instruments clocks musical,a 0,true,1354,0,0.0
+big,5,XVIII Instruments clocks musical,b under 0.05%,false,97673,18,0.0002
+big,5,XVIII Instruments clocks musical,b under 0.05%,true,20058,42,0.0021
+big,5,XVIII Instruments clocks musical,c 0.05-0.2%,false,5478,20,0.0037
+big,5,XVIII Instruments clocks musical,c 0.05-0.2%,true,10463,76,0.0073
+big,5,XVIII Instruments clocks musical,d 0.2-1%,false,2506,51,0.0204
+big,5,XVIII Instruments clocks musical,d 0.2-1%,true,12424,334,0.0269
+big,5,XIX Arms and ammunition,a 0,false,24463,4,0.0002
+big,5,XIX Arms and ammunition,a 0,true,443,0,0.0
+big,5,XIX Arms and ammunition,b under 0.05%,false,5316,4,0.0008
+big,5,XIX Arms and ammunition,b under 0.05%,true,1653,10,0.006
+big,5,XIX Arms and ammunition,c 0.05-0.2%,false,801,13,0.0162
+big,5,XIX Arms and ammunition,c 0.05-0.2%,true,1060,19,0.0179
+big,5,XIX Arms and ammunition,d 0.2-1%,false,507,20,0.0394
+big,5,XIX Arms and ammunition,d 0.2-1%,true,1257,72,0.0573
+big,5,XX Miscellaneous manufactures,a 0,false,72917,0,0.0
+big,5,XX Miscellaneous manufactures,a 0,true,579,0,0.0
+big,5,XX Miscellaneous manufactures,b under 0.05%,false,55892,7,0.0001
+big,5,XX Miscellaneous manufactures,b under 0.05%,true,10131,5,0.0005
+big,5,XX Miscellaneous manufactures,c 0.05-0.2%,false,4790,8,0.0017
+big,5,XX Miscellaneous manufactures,c 0.05-0.2%,true,7214,28,0.0039
+big,5,XX Miscellaneous manufactures,d 0.2-1%,false,2242,7,0.0031
+big,5,XX Miscellaneous manufactures,d 0.2-1%,true,8726,144,0.0165
+big,5,XXI Works of art,a 0,false,11350,2,0.0002
+big,5,XXI Works of art,a 0,true,75,0,0.0
+big,5,XXI Works of art,b under 0.05%,false,13009,7,0.0005
+big,5,XXI Works of art,b under 0.05%,true,2355,7,0.003
+big,5,XXI Works of art,c 0.05-0.2%,false,1231,9,0.0073
+big,5,XXI Works of art,c 0.05-0.2%,true,1144,17,0.0149
+big,5,XXI Works of art,d 0.2-1%,false,677,7,0.0103
+big,5,XXI Works of art,d 0.2-1%,true,1184,41,0.0346
+big,10,All products,a 0,false,2575397,842,0.0003
+big,10,All products,a 0,true,25872,37,0.0014
+big,10,All products,b under 0.05%,false,1420942,2193,0.0015
+big,10,All products,b under 0.05%,true,282054,1505,0.0053
+big,10,All products,c 0.05-0.2%,false,153342,1922,0.0125
+big,10,All products,c 0.05-0.2%,true,182485,3642,0.02
+big,10,All products,d 0.2-1%,false,104056,3714,0.0357
+big,10,All products,d 0.2-1%,true,237347,13029,0.0549
+big,10,I Live animals and animal products,a 0,false,94123,8,0.0001
+big,10,I Live animals and animal products,a 0,true,1416,9,0.0064
+big,10,I Live animals and animal products,b under 0.05%,false,43494,68,0.0016
+big,10,I Live animals and animal products,b under 0.05%,true,10510,78,0.0074
+big,10,I Live animals and animal products,c 0.05-0.2%,false,7291,66,0.0091
+big,10,I Live animals and animal products,c 0.05-0.2%,true,5783,180,0.0311
+big,10,I Live animals and animal products,d 0.2-1%,false,5892,177,0.03
+big,10,I Live animals and animal products,d 0.2-1%,true,7525,442,0.0587
+big,10,II Vegetable products,a 0,false,160402,36,0.0002
+big,10,II Vegetable products,a 0,true,1759,2,0.0011
+big,10,II Vegetable products,b under 0.05%,false,86760,200,0.0023
+big,10,II Vegetable products,b under 0.05%,true,20389,103,0.0051
+big,10,II Vegetable products,c 0.05-0.2%,false,13054,212,0.0162
+big,10,II Vegetable products,c 0.05-0.2%,true,12729,200,0.0157
+big,10,II Vegetable products,d 0.2-1%,false,9180,394,0.0429
+big,10,II Vegetable products,d 0.2-1%,true,14532,728,0.0501
+big,10,III Fats and oils,a 0,false,54145,14,0.0003
+big,10,III Fats and oils,a 0,true,915,0,0.0
+big,10,III Fats and oils,b under 0.05%,false,17374,60,0.0035
+big,10,III Fats and oils,b under 0.05%,true,5520,20,0.0036
+big,10,III Fats and oils,c 0.05-0.2%,false,2821,51,0.0181
+big,10,III Fats and oils,c 0.05-0.2%,true,3043,64,0.021
+big,10,III Fats and oils,d 0.2-1%,false,1873,94,0.0502
+big,10,III Fats and oils,d 0.2-1%,true,3690,231,0.0626
+big,10,IV Prepared foodstuffs beverages tobacco,a 0,false,104152,8,0.0001
+big,10,IV Prepared foodstuffs beverages tobacco,a 0,true,1142,1,0.0009
+big,10,IV Prepared foodstuffs beverages tobacco,b under 0.05%,false,66346,87,0.0013
+big,10,IV Prepared foodstuffs beverages tobacco,b under 0.05%,true,13015,82,0.0063
+big,10,IV Prepared foodstuffs beverages tobacco,c 0.05-0.2%,false,9537,145,0.0152
+big,10,IV Prepared foodstuffs beverages tobacco,c 0.05-0.2%,true,10000,225,0.0225
+big,10,IV Prepared foodstuffs beverages tobacco,d 0.2-1%,false,7258,289,0.0398
+big,10,IV Prepared foodstuffs beverages tobacco,d 0.2-1%,true,12685,711,0.0561
+big,10,V Mineral products,a 0,false,176323,256,0.0015
+big,10,V Mineral products,a 0,true,2723,5,0.0018
+big,10,V Mineral products,b under 0.05%,false,44467,337,0.0076
+big,10,V Mineral products,b under 0.05%,true,12175,107,0.0088
+big,10,V Mineral products,c 0.05-0.2%,false,8991,223,0.0248
+big,10,V Mineral products,c 0.05-0.2%,true,6949,182,0.0262
+big,10,V Mineral products,d 0.2-1%,false,7867,482,0.0613
+big,10,V Mineral products,d 0.2-1%,true,9349,487,0.0521
+big,10,VI Chemicals,a 0,false,411764,111,0.0003
+big,10,VI Chemicals,a 0,true,4773,0,0.0
+big,10,VI Chemicals,b under 0.05%,false,167114,303,0.0018
+big,10,VI Chemicals,b under 0.05%,true,41625,158,0.0038
+big,10,VI Chemicals,c 0.05-0.2%,false,16880,245,0.0145
+big,10,VI Chemicals,c 0.05-0.2%,true,23717,389,0.0164
+big,10,VI Chemicals,d 0.2-1%,false,11938,443,0.0371
+big,10,VI Chemicals,d 0.2-1%,true,30278,1525,0.0504
+big,10,VII Plastics and rubber,a 0,false,74700,2,0.0
+big,10,VII Plastics and rubber,a 0,true,456,0,0.0
+big,10,VII Plastics and rubber,b under 0.05%,false,61744,44,0.0007
+big,10,VII Plastics and rubber,b under 0.05%,true,10345,28,0.0027
+big,10,VII Plastics and rubber,c 0.05-0.2%,false,4899,56,0.0114
+big,10,VII Plastics and rubber,c 0.05-0.2%,true,6982,138,0.0198
+big,10,VII Plastics and rubber,d 0.2-1%,false,3323,103,0.031
+big,10,VII Plastics and rubber,d 0.2-1%,true,9469,595,0.0628
+big,10,VIII Hides leather and furskins,a 0,false,44890,11,0.0002
+big,10,VIII Hides leather and furskins,a 0,true,317,0,0.0
+big,10,VIII Hides leather and furskins,b under 0.05%,false,21356,40,0.0019
+big,10,VIII Hides leather and furskins,b under 0.05%,true,3734,25,0.0067
+big,10,VIII Hides leather and furskins,c 0.05-0.2%,false,4365,24,0.0055
+big,10,VIII Hides leather and furskins,c 0.05-0.2%,true,2727,24,0.0088
+big,10,VIII Hides leather and furskins,d 0.2-1%,false,3050,33,0.0108
+big,10,VIII Hides leather and furskins,d 0.2-1%,true,4023,137,0.0341
+big,10,IX Wood and articles of wood,a 0,false,53497,4,0.0001
+big,10,IX Wood and articles of wood,a 0,true,465,0,0.0
+big,10,IX Wood and articles of wood,b under 0.05%,false,31164,29,0.0009
+big,10,IX Wood and articles of wood,b under 0.05%,true,5472,11,0.002
+big,10,IX Wood and articles of wood,c 0.05-0.2%,false,4031,41,0.0102
+big,10,IX Wood and articles of wood,c 0.05-0.2%,true,4098,106,0.0259
+big,10,IX Wood and articles of wood,d 0.2-1%,false,2652,100,0.0377
+big,10,IX Wood and articles of wood,d 0.2-1%,true,6374,273,0.0428
+big,10,X Pulp and paper,a 0,false,83545,38,0.0005
+big,10,X Pulp and paper,a 0,true,527,2,0.0038
+big,10,X Pulp and paper,b under 0.05%,false,48587,73,0.0015
+big,10,X Pulp and paper,b under 0.05%,true,8640,45,0.0052
+big,10,X Pulp and paper,c 0.05-0.2%,false,4592,55,0.012
+big,10,X Pulp and paper,c 0.05-0.2%,true,6798,102,0.015
+big,10,X Pulp and paper,d 0.2-1%,false,3090,84,0.0272
+big,10,X Pulp and paper,d 0.2-1%,true,8592,498,0.058
+big,10,XI Textiles and apparel,a 0,false,321095,23,0.0001
+big,10,XI Textiles and apparel,a 0,true,2870,1,0.0003
+big,10,XI Textiles and apparel,b under 0.05%,false,153471,193,0.0013
+big,10,XI Textiles and apparel,b under 0.05%,true,27711,86,0.0031
+big,10,XI Textiles and apparel,c 0.05-0.2%,false,23865,188,0.0079
+big,10,XI Textiles and apparel,c 0.05-0.2%,true,22697,276,0.0122
+big,10,XI Textiles and apparel,d 0.2-1%,false,14954,349,0.0233
+big,10,XI Textiles and apparel,d 0.2-1%,true,30296,1103,0.0364
+big,10,XII Footwear and headgear,a 0,false,42059,3,0.0001
+big,10,XII Footwear and headgear,a 0,true,474,0,0.0
+big,10,XII Footwear and headgear,b under 0.05%,false,22226,17,0.0008
+big,10,XII Footwear and headgear,b under 0.05%,true,4154,4,0.001
+big,10,XII Footwear and headgear,c 0.05-0.2%,false,2976,22,0.0074
+big,10,XII Footwear and headgear,c 0.05-0.2%,true,3580,18,0.005
+big,10,XII Footwear and headgear,d 0.2-1%,false,1509,25,0.0166
+big,10,XII Footwear and headgear,d 0.2-1%,true,4076,99,0.0243
+big,10,XIII Stone ceramics and glass,a 0,false,103798,8,0.0001
+big,10,XIII Stone ceramics and glass,a 0,true,770,1,0.0013
+big,10,XIII Stone ceramics and glass,b under 0.05%,false,52768,43,0.0008
+big,10,XIII Stone ceramics and glass,b under 0.05%,true,11480,46,0.004
+big,10,XIII Stone ceramics and glass,c 0.05-0.2%,false,5304,65,0.0123
+big,10,XIII Stone ceramics and glass,c 0.05-0.2%,true,7725,139,0.018
+big,10,XIII Stone ceramics and glass,d 0.2-1%,false,3785,119,0.0314
+big,10,XIII Stone ceramics and glass,d 0.2-1%,true,10288,536,0.0521
+big,10,XIV Precious stones and metals,a 0,false,40486,18,0.0004
+big,10,XIV Precious stones and metals,a 0,true,480,0,0.0
+big,10,XIV Precious stones and metals,b under 0.05%,false,19185,38,0.002
+big,10,XIV Precious stones and metals,b under 0.05%,true,4136,37,0.0089
+big,10,XIV Precious stones and metals,c 0.05-0.2%,false,2528,41,0.0162
+big,10,XIV Precious stones and metals,c 0.05-0.2%,true,1971,68,0.0345
+big,10,XIV Precious stones and metals,d 0.2-1%,false,1727,86,0.0498
+big,10,XIV Precious stones and metals,d 0.2-1%,true,2252,174,0.0773
+big,10,XV Base metals,a 0,false,343317,155,0.0005
+big,10,XV Base metals,a 0,true,2529,8,0.0032
+big,10,XV Base metals,b under 0.05%,false,166128,384,0.0023
+big,10,XV Base metals,b under 0.05%,true,31648,195,0.0062
+big,10,XV Base metals,c 0.05-0.2%,false,17900,244,0.0136
+big,10,XV Base metals,c 0.05-0.2%,true,20585,423,0.0205
+big,10,XV Base metals,d 0.2-1%,false,12886,480,0.0372
+big,10,XV Base metals,d 0.2-1%,true,31307,1679,0.0536
+big,10,XVI Machinery and electrical,a 0,false,192052,7,0.0
+big,10,XVI Machinery and electrical,a 0,true,1172,0,0.0
+big,10,XVI Machinery and electrical,b under 0.05%,false,238016,68,0.0003
+big,10,XVI Machinery and electrical,b under 0.05%,true,35514,220,0.0062
+big,10,XVI Machinery and electrical,c 0.05-0.2%,false,10571,66,0.0062
+big,10,XVI Machinery and electrical,c 0.05-0.2%,true,22399,570,0.0254
+big,10,XVI Machinery and electrical,d 0.2-1%,false,5805,167,0.0288
+big,10,XVI Machinery and electrical,d 0.2-1%,true,27704,2025,0.0731
+big,10,XVII Vehicles aircraft ships,a 0,false,78048,130,0.0017
+big,10,XVII Vehicles aircraft ships,a 0,true,981,7,0.0071
+big,10,XVII Vehicles aircraft ships,b under 0.05%,false,47015,148,0.0031
+big,10,XVII Vehicles aircraft ships,b under 0.05%,true,8832,133,0.0151
+big,10,XVII Vehicles aircraft ships,c 0.05-0.2%,false,3887,112,0.0288
+big,10,XVII Vehicles aircraft ships,c 0.05-0.2%,true,5162,238,0.0461
+big,10,XVII Vehicles aircraft ships,d 0.2-1%,false,2430,182,0.0749
+big,10,XVII Vehicles aircraft ships,d 0.2-1%,true,6390,680,0.1064
+big,10,XVIII Instruments clocks musical,a 0,false,109841,2,0.0
+big,10,XVIII Instruments clocks musical,a 0,true,1171,0,0.0
+big,10,XVIII Instruments clocks musical,b under 0.05%,false,75992,30,0.0004
+big,10,XVIII Instruments clocks musical,b under 0.05%,true,16158,76,0.0047
+big,10,XVIII Instruments clocks musical,c 0.05-0.2%,false,4318,37,0.0086
+big,10,XVIII Instruments clocks musical,c 0.05-0.2%,true,8100,163,0.0201
+big,10,XVIII Instruments clocks musical,d 0.2-1%,false,2019,51,0.0253
+big,10,XVIII Instruments clocks musical,d 0.2-1%,true,9672,638,0.066
+big,10,XIX Arms and ammunition,a 0,false,19554,4,0.0002
+big,10,XIX Arms and ammunition,a 0,true,354,1,0.0028
+big,10,XIX Arms and ammunition,b under 0.05%,false,4108,5,0.0012
+big,10,XIX Arms and ammunition,b under 0.05%,true,1242,17,0.0137
+big,10,XIX Arms and ammunition,c 0.05-0.2%,false,658,12,0.0182
+big,10,XIX Arms and ammunition,c 0.05-0.2%,true,852,36,0.0423
+big,10,XIX Arms and ammunition,d 0.2-1%,false,393,31,0.0789
+big,10,XIX Arms and ammunition,d 0.2-1%,true,1004,94,0.0936
+big,10,XX Miscellaneous manufactures,a 0,false,58496,3,0.0001
+big,10,XX Miscellaneous manufactures,a 0,true,511,0,0.0
+big,10,XX Miscellaneous manufactures,b under 0.05%,false,43484,11,0.0003
+big,10,XX Miscellaneous manufactures,b under 0.05%,true,7956,23,0.0029
+big,10,XX Miscellaneous manufactures,c 0.05-0.2%,false,3865,9,0.0023
+big,10,XX Miscellaneous manufactures,c 0.05-0.2%,true,5654,68,0.012
+big,10,XX Miscellaneous manufactures,d 0.2-1%,false,1858,18,0.0097
+big,10,XX Miscellaneous manufactures,d 0.2-1%,true,6874,329,0.0479
+big,10,XXI Works of art,a 0,false,9110,1,0.0001
+big,10,XXI Works of art,a 0,true,67,0,0.0
+big,10,XXI Works of art,b under 0.05%,false,10143,15,0.0015
+big,10,XXI Works of art,b under 0.05%,true,1798,11,0.0061
+big,10,XXI Works of art,c 0.05-0.2%,false,1009,8,0.0079
+big,10,XXI Works of art,c 0.05-0.2%,true,934,33,0.0353
+big,10,XXI Works of art,d 0.2-1%,false,567,7,0.0123
+big,10,XXI Works of art,d 0.2-1%,true,967,45,0.0465
+growth,5,All products,a 0,false,3230165,367,0.0001
+growth,5,All products,a 0,true,30974,12,0.0004
+growth,5,All products,b under 0.05%,false,1811555,1640,0.0009
+growth,5,All products,b under 0.05%,true,358860,1193,0.0033
+growth,5,All products,c 0.05-0.2%,false,191097,1669,0.0087
+growth,5,All products,c 0.05-0.2%,true,232242,3211,0.0138
+growth,5,All products,d 0.2-1%,false,129549,2702,0.0209
+growth,5,All products,d 0.2-1%,true,300083,7745,0.0258
+growth,5,I Live animals and animal products,a 0,false,118216,3,0.0
+growth,5,I Live animals and animal products,a 0,true,1712,0,0.0
+growth,5,I Live animals and animal products,b under 0.05%,false,55097,40,0.0007
+growth,5,I Live animals and animal products,b under 0.05%,true,13359,15,0.0011
+growth,5,I Live animals and animal products,c 0.05-0.2%,false,9113,47,0.0052
+growth,5,I Live animals and animal products,c 0.05-0.2%,true,7463,60,0.008
+growth,5,I Live animals and animal products,d 0.2-1%,false,7401,165,0.0223
+growth,5,I Live animals and animal products,d 0.2-1%,true,9566,260,0.0272
+growth,5,II Vegetable products,a 0,false,200485,14,0.0001
+growth,5,II Vegetable products,a 0,true,2042,0,0.0
+growth,5,II Vegetable products,b under 0.05%,false,110498,44,0.0004
+growth,5,II Vegetable products,b under 0.05%,true,25945,50,0.0019
+growth,5,II Vegetable products,c 0.05-0.2%,false,16405,78,0.0048
+growth,5,II Vegetable products,c 0.05-0.2%,true,16478,100,0.0061
+growth,5,II Vegetable products,d 0.2-1%,false,11475,181,0.0158
+growth,5,II Vegetable products,d 0.2-1%,true,18581,292,0.0157
+growth,5,III Fats and oils,a 0,false,67783,7,0.0001
+growth,5,III Fats and oils,a 0,true,1037,1,0.001
+growth,5,III Fats and oils,b under 0.05%,false,22247,13,0.0006
+growth,5,III Fats and oils,b under 0.05%,true,7079,13,0.0018
+growth,5,III Fats and oils,c 0.05-0.2%,false,3557,7,0.002
+growth,5,III Fats and oils,c 0.05-0.2%,true,3906,21,0.0054
+growth,5,III Fats and oils,d 0.2-1%,false,2407,37,0.0154
+growth,5,III Fats and oils,d 0.2-1%,true,4686,79,0.0169
+growth,5,IV Prepared foodstuffs beverages tobacco,a 0,false,129780,4,0.0
+growth,5,IV Prepared foodstuffs beverages tobacco,a 0,true,1355,0,0.0
+growth,5,IV Prepared foodstuffs beverages tobacco,b under 0.05%,false,84941,62,0.0007
+growth,5,IV Prepared foodstuffs beverages tobacco,b under 0.05%,true,16365,49,0.003
+growth,5,IV Prepared foodstuffs beverages tobacco,c 0.05-0.2%,false,11936,59,0.0049
+growth,5,IV Prepared foodstuffs beverages tobacco,c 0.05-0.2%,true,12751,139,0.0109
+growth,5,IV Prepared foodstuffs beverages tobacco,d 0.2-1%,false,9296,198,0.0213
+growth,5,IV Prepared foodstuffs beverages tobacco,d 0.2-1%,true,16196,392,0.0242
+growth,5,V Mineral products,a 0,false,221153,113,0.0005
+growth,5,V Mineral products,a 0,true,3362,3,0.0009
+growth,5,V Mineral products,b under 0.05%,false,56943,321,0.0056
+growth,5,V Mineral products,b under 0.05%,true,15822,157,0.0099
+growth,5,V Mineral products,c 0.05-0.2%,false,11297,263,0.0233
+growth,5,V Mineral products,c 0.05-0.2%,true,8812,179,0.0203
+growth,5,V Mineral products,d 0.2-1%,false,9960,356,0.0357
+growth,5,V Mineral products,d 0.2-1%,true,11737,310,0.0264
+growth,5,VI Chemicals,a 0,false,519396,42,0.0001
+growth,5,VI Chemicals,a 0,true,5714,0,0.0
+growth,5,VI Chemicals,b under 0.05%,false,211120,123,0.0006
+growth,5,VI Chemicals,b under 0.05%,true,53008,86,0.0016
+growth,5,VI Chemicals,c 0.05-0.2%,false,21027,125,0.0059
+growth,5,VI Chemicals,c 0.05-0.2%,true,30113,240,0.008
+growth,5,VI Chemicals,d 0.2-1%,false,14923,260,0.0174
+growth,5,VI Chemicals,d 0.2-1%,true,38041,767,0.0202
+growth,5,VII Plastics and rubber,a 0,false,93128,1,0.0
+growth,5,VII Plastics and rubber,a 0,true,513,0,0.0
+growth,5,VII Plastics and rubber,b under 0.05%,false,78949,85,0.0011
+growth,5,VII Plastics and rubber,b under 0.05%,true,12939,19,0.0015
+growth,5,VII Plastics and rubber,c 0.05-0.2%,false,6167,96,0.0156
+growth,5,VII Plastics and rubber,c 0.05-0.2%,true,8840,179,0.0202
+growth,5,VII Plastics and rubber,d 0.2-1%,false,4162,144,0.0346
+growth,5,VII Plastics and rubber,d 0.2-1%,true,12064,400,0.0332
+growth,5,VIII Hides leather and furskins,a 0,false,56974,5,0.0001
+growth,5,VIII Hides leather and furskins,a 0,true,402,0,0.0
+growth,5,VIII Hides leather and furskins,b under 0.05%,false,26851,11,0.0004
+growth,5,VIII Hides leather and furskins,b under 0.05%,true,4770,6,0.0013
+growth,5,VIII Hides leather and furskins,c 0.05-0.2%,false,5353,12,0.0022
+growth,5,VIII Hides leather and furskins,c 0.05-0.2%,true,3379,7,0.0021
+growth,5,VIII Hides leather and furskins,d 0.2-1%,false,3803,20,0.0053
+growth,5,VIII Hides leather and furskins,d 0.2-1%,true,4991,51,0.0102
+growth,5,IX Wood and articles of wood,a 0,false,67499,0,0.0
+growth,5,IX Wood and articles of wood,a 0,true,583,0,0.0
+growth,5,IX Wood and articles of wood,b under 0.05%,false,39276,8,0.0002
+growth,5,IX Wood and articles of wood,b under 0.05%,true,7022,2,0.0003
+growth,5,IX Wood and articles of wood,c 0.05-0.2%,false,5008,30,0.006
+growth,5,IX Wood and articles of wood,c 0.05-0.2%,true,5246,25,0.0048
+growth,5,IX Wood and articles of wood,d 0.2-1%,false,3338,73,0.0219
+growth,5,IX Wood and articles of wood,d 0.2-1%,true,7930,164,0.0207
+growth,5,X Pulp and paper,a 0,false,105376,13,0.0001
+growth,5,X Pulp and paper,a 0,true,621,1,0.0016
+growth,5,X Pulp and paper,b under 0.05%,false,61271,30,0.0005
+growth,5,X Pulp and paper,b under 0.05%,true,10884,13,0.0012
+growth,5,X Pulp and paper,c 0.05-0.2%,false,5731,10,0.0017
+growth,5,X Pulp and paper,c 0.05-0.2%,true,8624,54,0.0063
+growth,5,X Pulp and paper,d 0.2-1%,false,3886,34,0.0087
+growth,5,X Pulp and paper,d 0.2-1%,true,10894,246,0.0226
+growth,5,XI Textiles and apparel,a 0,false,405879,6,0.0
+growth,5,XI Textiles and apparel,a 0,true,3548,0,0.0
+growth,5,XI Textiles and apparel,b under 0.05%,false,194877,78,0.0004
+growth,5,XI Textiles and apparel,b under 0.05%,true,36001,24,0.0007
+growth,5,XI Textiles and apparel,c 0.05-0.2%,false,29134,125,0.0043
+growth,5,XI Textiles and apparel,c 0.05-0.2%,true,28879,117,0.0041
+growth,5,XI Textiles and apparel,d 0.2-1%,false,17917,221,0.0123
+growth,5,XI Textiles and apparel,d 0.2-1%,true,37899,461,0.0122
+growth,5,XII Footwear and headgear,a 0,false,52314,0,0.0
+growth,5,XII Footwear and headgear,a 0,true,592,0,0.0
+growth,5,XII Footwear and headgear,b under 0.05%,false,28702,5,0.0002
+growth,5,XII Footwear and headgear,b under 0.05%,true,5550,0,0.0
+growth,5,XII Footwear and headgear,c 0.05-0.2%,false,3672,24,0.0065
+growth,5,XII Footwear and headgear,c 0.05-0.2%,true,4534,22,0.0049
+growth,5,XII Footwear and headgear,d 0.2-1%,false,1853,23,0.0124
+growth,5,XII Footwear and headgear,d 0.2-1%,true,5148,61,0.0118
+growth,5,XIII Stone ceramics and glass,a 0,false,129996,1,0.0
+growth,5,XIII Stone ceramics and glass,a 0,true,900,0,0.0
+growth,5,XIII Stone ceramics and glass,b under 0.05%,false,67737,4,0.0001
+growth,5,XIII Stone ceramics and glass,b under 0.05%,true,14755,10,0.0007
+growth,5,XIII Stone ceramics and glass,c 0.05-0.2%,false,6511,12,0.0018
+growth,5,XIII Stone ceramics and glass,c 0.05-0.2%,true,9914,18,0.0018
+growth,5,XIII Stone ceramics and glass,d 0.2-1%,false,4560,30,0.0066
+growth,5,XIII Stone ceramics and glass,d 0.2-1%,true,13041,144,0.011
+growth,5,XIV Precious stones and metals,a 0,false,50747,24,0.0005
+growth,5,XIV Precious stones and metals,a 0,true,555,1,0.0018
+growth,5,XIV Precious stones and metals,b under 0.05%,false,24613,159,0.0065
+growth,5,XIV Precious stones and metals,b under 0.05%,true,5326,64,0.012
+growth,5,XIV Precious stones and metals,c 0.05-0.2%,false,3118,146,0.0468
+growth,5,XIV Precious stones and metals,c 0.05-0.2%,true,2461,126,0.0512
+growth,5,XIV Precious stones and metals,d 0.2-1%,false,2142,140,0.0654
+growth,5,XIV Precious stones and metals,d 0.2-1%,true,2869,168,0.0586
+growth,5,XV Base metals,a 0,false,429822,53,0.0001
+growth,5,XV Base metals,a 0,true,3005,4,0.0013
+growth,5,XV Base metals,b under 0.05%,false,212365,202,0.001
+growth,5,XV Base metals,b under 0.05%,true,40417,90,0.0022
+growth,5,XV Base metals,c 0.05-0.2%,false,22451,232,0.0103
+growth,5,XV Base metals,c 0.05-0.2%,true,26170,274,0.0105
+growth,5,XV Base metals,d 0.2-1%,false,16153,394,0.0244
+growth,5,XV Base metals,d 0.2-1%,true,39561,949,0.024
+growth,5,XVI Machinery and electrical,a 0,false,238780,3,0.0
+growth,5,XVI Machinery and electrical,a 0,true,1363,0,0.0
+growth,5,XVI Machinery and electrical,b under 0.05%,false,304112,172,0.0006
+growth,5,XVI Machinery and electrical,b under 0.05%,true,44159,347,0.0079
+growth,5,XVI Machinery and electrical,c 0.05-0.2%,false,13389,179,0.0134
+growth,5,XVI Machinery and electrical,c 0.05-0.2%,true,28331,1025,0.0362
+growth,5,XVI Machinery and electrical,d 0.2-1%,false,7188,197,0.0274
+growth,5,XVI Machinery and electrical,d 0.2-1%,true,35168,1803,0.0513
+growth,5,XVII Vehicles aircraft ships,a 0,false,97422,76,0.0008
+growth,5,XVII Vehicles aircraft ships,a 0,true,1219,2,0.0016
+growth,5,XVII Vehicles aircraft ships,b under 0.05%,false,60066,248,0.0041
+growth,5,XVII Vehicles aircraft ships,b under 0.05%,true,11262,201,0.0178
+growth,5,XVII Vehicles aircraft ships,c 0.05-0.2%,false,4928,153,0.031
+growth,5,XVII Vehicles aircraft ships,c 0.05-0.2%,true,6460,376,0.0582
+growth,5,XVII Vehicles aircraft ships,d 0.2-1%,false,3153,156,0.0495
+growth,5,XVII Vehicles aircraft ships,d 0.2-1%,true,8120,529,0.0651
+growth,5,XVIII Instruments clocks musical,a 0,false,136685,1,0.0
+growth,5,XVIII Instruments clocks musical,a 0,true,1354,0,0.0
+growth,5,XVIII Instruments clocks musical,b under 0.05%,false,97673,11,0.0001
+growth,5,XVIII Instruments clocks musical,b under 0.05%,true,20058,26,0.0013
+growth,5,XVIII Instruments clocks musical,c 0.05-0.2%,false,5478,44,0.008
+growth,5,XVIII Instruments clocks musical,c 0.05-0.2%,true,10463,161,0.0154
+growth,5,XVIII Instruments clocks musical,d 0.2-1%,false,2506,51,0.0204
+growth,5,XVIII Instruments clocks musical,d 0.2-1%,true,12424,426,0.0343
+growth,5,XIX Arms and ammunition,a 0,false,24463,1,0.0
+growth,5,XIX Arms and ammunition,a 0,true,443,0,0.0
+growth,5,XIX Arms and ammunition,b under 0.05%,false,5316,1,0.0002
+growth,5,XIX Arms and ammunition,b under 0.05%,true,1653,6,0.0036
+growth,5,XIX Arms and ammunition,c 0.05-0.2%,false,801,2,0.0025
+growth,5,XIX Arms and ammunition,c 0.05-0.2%,true,1060,6,0.0057
+growth,5,XIX Arms and ammunition,d 0.2-1%,false,507,3,0.0059
+growth,5,XIX Arms and ammunition,d 0.2-1%,true,1257,24,0.0191
+growth,5,XX Miscellaneous manufactures,a 0,false,72917,0,0.0
+growth,5,XX Miscellaneous manufactures,a 0,true,579,0,0.0
+growth,5,XX Miscellaneous manufactures,b under 0.05%,false,55892,19,0.0003
+growth,5,XX Miscellaneous manufactures,b under 0.05%,true,10131,11,0.0011
+growth,5,XX Miscellaneous manufactures,c 0.05-0.2%,false,4790,18,0.0038
+growth,5,XX Miscellaneous manufactures,c 0.05-0.2%,true,7214,75,0.0104
+growth,5,XX Miscellaneous manufactures,d 0.2-1%,false,2242,13,0.0058
+growth,5,XX Miscellaneous manufactures,d 0.2-1%,true,8726,181,0.0207
+growth,5,XXI Works of art,a 0,false,11350,0,0.0
+growth,5,XXI Works of art,a 0,true,75,0,0.0
+growth,5,XXI Works of art,b under 0.05%,false,13009,4,0.0003
+growth,5,XXI Works of art,b under 0.05%,true,2355,4,0.0017
+growth,5,XXI Works of art,c 0.05-0.2%,false,1231,7,0.0057
+growth,5,XXI Works of art,c 0.05-0.2%,true,1144,7,0.0061
+growth,5,XXI Works of art,d 0.2-1%,false,677,6,0.0089
+growth,5,XXI Works of art,d 0.2-1%,true,1184,38,0.0321
+growth,10,All products,a 0,false,2575397,683,0.0003
+growth,10,All products,a 0,true,25872,24,0.0009
+growth,10,All products,b under 0.05%,false,1420942,3047,0.0021
+growth,10,All products,b under 0.05%,true,282054,2391,0.0085
+growth,10,All products,c 0.05-0.2%,false,153342,2542,0.0166
+growth,10,All products,c 0.05-0.2%,true,182485,5951,0.0326
+growth,10,All products,d 0.2-1%,false,104056,3766,0.0362
+growth,10,All products,d 0.2-1%,true,237347,13871,0.0584
+growth,10,I Live animals and animal products,a 0,false,94123,5,0.0001
+growth,10,I Live animals and animal products,a 0,true,1416,0,0.0
+growth,10,I Live animals and animal products,b under 0.05%,false,43494,96,0.0022
+growth,10,I Live animals and animal products,b under 0.05%,true,10510,62,0.0059
+growth,10,I Live animals and animal products,c 0.05-0.2%,false,7291,83,0.0114
+growth,10,I Live animals and animal products,c 0.05-0.2%,true,5783,162,0.028
+growth,10,I Live animals and animal products,d 0.2-1%,false,5892,246,0.0418
+growth,10,I Live animals and animal products,d 0.2-1%,true,7525,474,0.063
+growth,10,II Vegetable products,a 0,false,160402,20,0.0001
+growth,10,II Vegetable products,a 0,true,1759,1,0.0006
+growth,10,II Vegetable products,b under 0.05%,false,86760,139,0.0016
+growth,10,II Vegetable products,b under 0.05%,true,20389,98,0.0048
+growth,10,II Vegetable products,c 0.05-0.2%,false,13054,121,0.0093
+growth,10,II Vegetable products,c 0.05-0.2%,true,12729,187,0.0147
+growth,10,II Vegetable products,d 0.2-1%,false,9180,276,0.0301
+growth,10,II Vegetable products,d 0.2-1%,true,14532,571,0.0393
+growth,10,III Fats and oils,a 0,false,54145,9,0.0002
+growth,10,III Fats and oils,a 0,true,915,2,0.0022
+growth,10,III Fats and oils,b under 0.05%,false,17374,20,0.0012
+growth,10,III Fats and oils,b under 0.05%,true,5520,25,0.0045
+growth,10,III Fats and oils,c 0.05-0.2%,false,2821,22,0.0078
+growth,10,III Fats and oils,c 0.05-0.2%,true,3043,38,0.0125
+growth,10,III Fats and oils,d 0.2-1%,false,1873,44,0.0235
+growth,10,III Fats and oils,d 0.2-1%,true,3690,146,0.0396
+growth,10,IV Prepared foodstuffs beverages tobacco,a 0,false,104152,13,0.0001
+growth,10,IV Prepared foodstuffs beverages tobacco,a 0,true,1142,0,0.0
+growth,10,IV Prepared foodstuffs beverages tobacco,b under 0.05%,false,66346,131,0.002
+growth,10,IV Prepared foodstuffs beverages tobacco,b under 0.05%,true,13015,124,0.0095
+growth,10,IV Prepared foodstuffs beverages tobacco,c 0.05-0.2%,false,9537,145,0.0152
+growth,10,IV Prepared foodstuffs beverages tobacco,c 0.05-0.2%,true,10000,303,0.0303
+growth,10,IV Prepared foodstuffs beverages tobacco,d 0.2-1%,false,7258,384,0.0529
+growth,10,IV Prepared foodstuffs beverages tobacco,d 0.2-1%,true,12685,907,0.0715
+growth,10,V Mineral products,a 0,false,176323,231,0.0013
+growth,10,V Mineral products,a 0,true,2723,9,0.0033
+growth,10,V Mineral products,b under 0.05%,false,44467,482,0.0108
+growth,10,V Mineral products,b under 0.05%,true,12175,205,0.0168
+growth,10,V Mineral products,c 0.05-0.2%,false,8991,313,0.0348
+growth,10,V Mineral products,c 0.05-0.2%,true,6949,234,0.0337
+growth,10,V Mineral products,d 0.2-1%,false,7867,426,0.0542
+growth,10,V Mineral products,d 0.2-1%,true,9349,396,0.0424
+growth,10,VI Chemicals,a 0,false,411764,81,0.0002
+growth,10,VI Chemicals,a 0,true,4773,0,0.0
+growth,10,VI Chemicals,b under 0.05%,false,167114,278,0.0017
+growth,10,VI Chemicals,b under 0.05%,true,41625,197,0.0047
+growth,10,VI Chemicals,c 0.05-0.2%,false,16880,210,0.0124
+growth,10,VI Chemicals,c 0.05-0.2%,true,23717,533,0.0225
+growth,10,VI Chemicals,d 0.2-1%,false,11938,399,0.0334
+growth,10,VI Chemicals,d 0.2-1%,true,30278,1439,0.0475
+growth,10,VII Plastics and rubber,a 0,false,74700,8,0.0001
+growth,10,VII Plastics and rubber,a 0,true,456,0,0.0
+growth,10,VII Plastics and rubber,b under 0.05%,false,61744,192,0.0031
+growth,10,VII Plastics and rubber,b under 0.05%,true,10345,72,0.007
+growth,10,VII Plastics and rubber,c 0.05-0.2%,false,4899,228,0.0465
+growth,10,VII Plastics and rubber,c 0.05-0.2%,true,6982,418,0.0599
+growth,10,VII Plastics and rubber,d 0.2-1%,false,3323,198,0.0596
+growth,10,VII Plastics and rubber,d 0.2-1%,true,9469,889,0.0939
+growth,10,VIII Hides leather and furskins,a 0,false,44890,9,0.0002
+growth,10,VIII Hides leather and furskins,a 0,true,317,0,0.0
+growth,10,VIII Hides leather and furskins,b under 0.05%,false,21356,31,0.0015
+growth,10,VIII Hides leather and furskins,b under 0.05%,true,3734,9,0.0024
+growth,10,VIII Hides leather and furskins,c 0.05-0.2%,false,4365,16,0.0037
+growth,10,VIII Hides leather and furskins,c 0.05-0.2%,true,2727,23,0.0084
+growth,10,VIII Hides leather and furskins,d 0.2-1%,false,3050,19,0.0062
+growth,10,VIII Hides leather and furskins,d 0.2-1%,true,4023,82,0.0204
+growth,10,IX Wood and articles of wood,a 0,false,53497,1,0.0
+growth,10,IX Wood and articles of wood,a 0,true,465,0,0.0
+growth,10,IX Wood and articles of wood,b under 0.05%,false,31164,18,0.0006
+growth,10,IX Wood and articles of wood,b under 0.05%,true,5472,11,0.002
+growth,10,IX Wood and articles of wood,c 0.05-0.2%,false,4031,60,0.0149
+growth,10,IX Wood and articles of wood,c 0.05-0.2%,true,4098,82,0.02
+growth,10,IX Wood and articles of wood,d 0.2-1%,false,2652,117,0.0441
+growth,10,IX Wood and articles of wood,d 0.2-1%,true,6374,273,0.0428
+growth,10,X Pulp and paper,a 0,false,83545,18,0.0002
+growth,10,X Pulp and paper,a 0,true,527,1,0.0019
+growth,10,X Pulp and paper,b under 0.05%,false,48587,43,0.0009
+growth,10,X Pulp and paper,b under 0.05%,true,8640,28,0.0032
+growth,10,X Pulp and paper,c 0.05-0.2%,false,4592,33,0.0072
+growth,10,X Pulp and paper,c 0.05-0.2%,true,6798,123,0.0181
+growth,10,X Pulp and paper,d 0.2-1%,false,3090,68,0.022
+growth,10,X Pulp and paper,d 0.2-1%,true,8592,538,0.0626
+growth,10,XI Textiles and apparel,a 0,false,321095,7,0.0
+growth,10,XI Textiles and apparel,a 0,true,2870,0,0.0
+growth,10,XI Textiles and apparel,b under 0.05%,false,153471,148,0.001
+growth,10,XI Textiles and apparel,b under 0.05%,true,27711,48,0.0017
+growth,10,XI Textiles and apparel,c 0.05-0.2%,false,23865,195,0.0082
+growth,10,XI Textiles and apparel,c 0.05-0.2%,true,22697,219,0.0096
+growth,10,XI Textiles and apparel,d 0.2-1%,false,14954,345,0.0231
+growth,10,XI Textiles and apparel,d 0.2-1%,true,30296,876,0.0289
+growth,10,XII Footwear and headgear,a 0,false,42059,2,0.0
+growth,10,XII Footwear and headgear,a 0,true,474,0,0.0
+growth,10,XII Footwear and headgear,b under 0.05%,false,22226,33,0.0015
+growth,10,XII Footwear and headgear,b under 0.05%,true,4154,4,0.001
+growth,10,XII Footwear and headgear,c 0.05-0.2%,false,2976,39,0.0131
+growth,10,XII Footwear and headgear,c 0.05-0.2%,true,3580,59,0.0165
+growth,10,XII Footwear and headgear,d 0.2-1%,false,1509,44,0.0292
+growth,10,XII Footwear and headgear,d 0.2-1%,true,4076,108,0.0265
+growth,10,XIII Stone ceramics and glass,a 0,false,103798,0,0.0
+growth,10,XIII Stone ceramics and glass,a 0,true,770,0,0.0
+growth,10,XIII Stone ceramics and glass,b under 0.05%,false,52768,10,0.0002
+growth,10,XIII Stone ceramics and glass,b under 0.05%,true,11480,27,0.0024
+growth,10,XIII Stone ceramics and glass,c 0.05-0.2%,false,5304,26,0.0049
+growth,10,XIII Stone ceramics and glass,c 0.05-0.2%,true,7725,54,0.007
+growth,10,XIII Stone ceramics and glass,d 0.2-1%,false,3785,66,0.0174
+growth,10,XIII Stone ceramics and glass,d 0.2-1%,true,10288,299,0.0291
+growth,10,XIV Precious stones and metals,a 0,false,40486,32,0.0008
+growth,10,XIV Precious stones and metals,a 0,true,480,0,0.0
+growth,10,XIV Precious stones and metals,b under 0.05%,false,19185,254,0.0132
+growth,10,XIV Precious stones and metals,b under 0.05%,true,4136,94,0.0227
+growth,10,XIV Precious stones and metals,c 0.05-0.2%,false,2528,175,0.0692
+growth,10,XIV Precious stones and metals,c 0.05-0.2%,true,1971,140,0.071
+growth,10,XIV Precious stones and metals,d 0.2-1%,false,1727,127,0.0735
+growth,10,XIV Precious stones and metals,d 0.2-1%,true,2252,166,0.0737
+growth,10,XV Base metals,a 0,false,343317,117,0.0003
+growth,10,XV Base metals,a 0,true,2529,7,0.0028
+growth,10,XV Base metals,b under 0.05%,false,166128,407,0.0024
+growth,10,XV Base metals,b under 0.05%,true,31648,166,0.0052
+growth,10,XV Base metals,c 0.05-0.2%,false,17900,336,0.0188
+growth,10,XV Base metals,c 0.05-0.2%,true,20585,501,0.0243
+growth,10,XV Base metals,d 0.2-1%,false,12886,505,0.0392
+growth,10,XV Base metals,d 0.2-1%,true,31307,1687,0.0539
+growth,10,XVI Machinery and electrical,a 0,false,192052,6,0.0
+growth,10,XVI Machinery and electrical,a 0,true,1172,0,0.0
+growth,10,XVI Machinery and electrical,b under 0.05%,false,238016,360,0.0015
+growth,10,XVI Machinery and electrical,b under 0.05%,true,35514,758,0.0213
+growth,10,XVI Machinery and electrical,c 0.05-0.2%,false,10571,274,0.0259
+growth,10,XVI Machinery and electrical,c 0.05-0.2%,true,22399,1823,0.0814
+growth,10,XVI Machinery and electrical,d 0.2-1%,false,5805,250,0.0431
+growth,10,XVI Machinery and electrical,d 0.2-1%,true,27704,3067,0.1107
+growth,10,XVII Vehicles aircraft ships,a 0,false,78048,122,0.0016
+growth,10,XVII Vehicles aircraft ships,a 0,true,981,3,0.0031
+growth,10,XVII Vehicles aircraft ships,b under 0.05%,false,47015,311,0.0066
+growth,10,XVII Vehicles aircraft ships,b under 0.05%,true,8832,309,0.035
+growth,10,XVII Vehicles aircraft ships,c 0.05-0.2%,false,3887,171,0.044
+growth,10,XVII Vehicles aircraft ships,c 0.05-0.2%,true,5162,479,0.0928
+growth,10,XVII Vehicles aircraft ships,d 0.2-1%,false,2430,160,0.0658
+growth,10,XVII Vehicles aircraft ships,d 0.2-1%,true,6390,777,0.1216
+growth,10,XVIII Instruments clocks musical,a 0,false,109841,0,0.0
+growth,10,XVIII Instruments clocks musical,a 0,true,1171,0,0.0
+growth,10,XVIII Instruments clocks musical,b under 0.05%,false,75992,49,0.0006
+growth,10,XVIII Instruments clocks musical,b under 0.05%,true,16158,88,0.0054
+growth,10,XVIII Instruments clocks musical,c 0.05-0.2%,false,4318,69,0.016
+growth,10,XVIII Instruments clocks musical,c 0.05-0.2%,true,8100,355,0.0438
+growth,10,XVIII Instruments clocks musical,d 0.2-1%,false,2019,65,0.0322
+growth,10,XVIII Instruments clocks musical,d 0.2-1%,true,9672,780,0.0806
+growth,10,XIX Arms and ammunition,a 0,false,19554,0,0.0
+growth,10,XIX Arms and ammunition,a 0,true,354,1,0.0028
+growth,10,XIX Arms and ammunition,b under 0.05%,false,4108,2,0.0005
+growth,10,XIX Arms and ammunition,b under 0.05%,true,1242,9,0.0072
+growth,10,XIX Arms and ammunition,c 0.05-0.2%,false,658,1,0.0015
+growth,10,XIX Arms and ammunition,c 0.05-0.2%,true,852,16,0.0188
+growth,10,XIX Arms and ammunition,d 0.2-1%,false,393,8,0.0204
+growth,10,XIX Arms and ammunition,d 0.2-1%,true,1004,31,0.0309
+growth,10,XX Miscellaneous manufactures,a 0,false,58496,2,0.0
+growth,10,XX Miscellaneous manufactures,a 0,true,511,0,0.0
+growth,10,XX Miscellaneous manufactures,b under 0.05%,false,43484,35,0.0008
+growth,10,XX Miscellaneous manufactures,b under 0.05%,true,7956,51,0.0064
+growth,10,XX Miscellaneous manufactures,c 0.05-0.2%,false,3865,21,0.0054
+growth,10,XX Miscellaneous manufactures,c 0.05-0.2%,true,5654,188,0.0333
+growth,10,XX Miscellaneous manufactures,d 0.2-1%,false,1858,15,0.0081
+growth,10,XX Miscellaneous manufactures,d 0.2-1%,true,6874,329,0.0479
+growth,10,XXI Works of art,a 0,false,9110,0,0.0
+growth,10,XXI Works of art,a 0,true,67,0,0.0
+growth,10,XXI Works of art,b under 0.05%,false,10143,8,0.0008
+growth,10,XXI Works of art,b under 0.05%,true,1798,6,0.0033
+growth,10,XXI Works of art,c 0.05-0.2%,false,1009,4,0.004
+growth,10,XXI Works of art,c 0.05-0.2%,true,934,14,0.015
+growth,10,XXI Works of art,d 0.2-1%,false,567,4,0.0071
+growth,10,XXI Works of art,d 0.2-1%,true,967,36,0.0372

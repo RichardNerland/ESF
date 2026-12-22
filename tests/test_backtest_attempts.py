@@ -76,7 +76,8 @@ def test_search_sources_validates_and_maps():
     raw = pl.DataFrame({c: ["x"] for c in A.SEARCH_COLUMNS}).with_columns(
         company_or_program=pl.lit("Farmapine"), country_iso3=pl.lit("GHA"),
         start_year=pl.lit("1999"), stage_reached=pl.lit("exporting"), ended=pl.lit("closed"),
-        ended_year=pl.lit(""), source_type=pl.lit("case_study"), timing=pl.lit("ex_post"))
+        ended_year=pl.lit(""), source_type=pl.lit("case_study"), timing=pl.lit("ex_post"),
+        source_pub_year=pl.lit("2010"))
     r = A.search_sources(raw, "fruit").row(0, named=True)
     assert (r["start_year"], r["ended"], r["ended_year"]) == (1999, "closed", None)
     assert r["source_type"] == "search_case_study" and r["success_sampled"] is None
@@ -152,3 +153,43 @@ def test_build_attempts_matches_dfi_and_search_names():
     r = att.row(0, named=True)
     assert r["attempt_id"] == "MLI:nuts:mali shi" and r["n_sources"] == 2
     assert r["source_types"] == "dfi_commitment+search_news" and r["ended"] == "closed"
+
+
+def _src(rows, family="nuts", iso3="CIV"):
+    return pl.DataFrame([{**{k: None for k in A.SOURCE_SCHEMA}, "family": family,
+                          "country_iso3": iso3, "source_name": "s", **r} for r in rows],
+                        schema=A.SOURCE_SCHEMA)
+
+
+def test_claimed_stage_and_outcome_conflict():
+    src = _src([
+        # the firm's own story, relayed by the press: exporting since 2015
+        {"source_type": "search_news", "record_id": "1", "company": "Denia", "start_year": 2015,
+         "stage_reached": "exporting", "pub_year": 2023},
+        # an evaluation confirms the plant was built, and says it closed
+        {"source_type": "search_evaluation", "record_id": "2", "company": "Denia",
+         "start_year": 2015, "stage_reached": "built", "ended": "closed", "pub_year": 2021},
+        # a DFI commitment confirms financing only, and never records an end
+        {"source_type": "dfi_commitment", "record_id": "3", "company": "Kona Agro",
+         "start_year": 2012, "stage_reached": "financed", "pub_year": 2012},
+        {"source_type": "search_news", "record_id": "4", "company": "Kona Agro",
+         "start_year": 2012, "stage_reached": "built", "ended": "closed", "pub_year": 2018},
+    ])
+    _, att = A.build_attempts(src)
+    r = {x["company"]: x for x in att.iter_rows(named=True)}
+    denia, kona = r["Denia"], r["Kona Agro"]
+    assert denia["stage_reached"] == "exporting" and denia["stage_confirmed"] == "built"
+    assert denia["stage_basis"] == "claimed"
+    assert denia["outcome_conflict"]          # 2023 source still has it running after 2021 closure
+    assert kona["stage_confirmed"] == "financed" and kona["stage_basis"] == "claimed"
+    assert not kona["outcome_conflict"]       # the commitment's blank ending is no conflict
+
+
+def test_unknown_source_type_has_no_evidence_class():
+    with pytest.raises(ValueError, match="evidence class"):
+        A.evidence_of("search_blog")
+
+
+def test_family_rules_name_real_chains():
+    rules = pl.read_csv(A.SEEDS_DIR / "dfi_family_rules.csv")
+    assert set(rules["family"]) == set(A.load_families()["family"])
