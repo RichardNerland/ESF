@@ -1,23 +1,20 @@
 # Literature check: the backtest against published research
 
-Checked December 2026 against the pilot findings (fruit, nuts, wood; cashew as a case). Every
-estimate below was read in the source unless marked (abstract only) or (secondary). Full
+Checked December 2026 against the backtest on all products (1,241 HS headings) and 29
+raw-to-processed chains. Every estimate below was read in the source unless marked (abstract only) or (secondary). Full
 references at the end.
 
 **In short.** Most of what the backtest found is already known, and several effect sizes land
-close to published ones: regional peers (ours 1.4 to 1.7 times; Bahar, Hausmann and Hidalgo 2014,
-1.65 times) and relatedness (ours 2.5 to 4.5 times for the top quarter; Bahar et al. 2017, about
-2.4 times per standard deviation). Two results differ. Our raw-input lift runs against Bahar et
-al. (2017), who find supplier links do not predict new exports in developing countries; the
-all-products run since then shows it holds only for simple processing near the source. And our
-finding that relatedness adds nothing without a small existing export has not been tested in the
-literature, because its samples of "new" products start from near-zero exports by design. No one
+close to published ones: regional peers (ours 1.5 times; Bahar, Hausmann and Hidalgo 2014,
+1.65 times) and relatedness (ours 4.7 times for the top quarter; Bahar et al. 2017, about
+2.4 times per standard deviation). One result differs. Our raw-input lift runs against Bahar et
+al. (2017), who find supplier links do not predict new exports in developing countries. No one
 measures what the attempts log measures: how often announced plants actually run.
 
 ## 1. Already exporting a little
 
-- **Ours.** A 0.05 to 1% world share raises the 10-year growth-boom rate 3.6 to 5.2 times in the
-  pilot and 6.0 times across all products; absolute rates stay low.
+- **Ours.** A 0.05 to 1% world share raises the 10-year growth-boom rate 6.0 times across all
+  products (4.4 to 8.5 times by section); absolute rates stay low.
 - **Literature.** Current export level is the strongest predictor where it is allowed in:
   Hausmann and Klinger (2006) find a persistence coefficient of about 0.8, far above density, and
   Albora et al. (2023) call current RCA "a very strong benchmark" even for new products. But the
@@ -30,10 +27,10 @@ measures what the attempts log measures: how often announced plants actually run
 
 ## 2. A big raw-material base
 
-- **Ours.** In the pilot, a 1% share of the raw input lifted processed booms 15 to 26 times in
-  fruit and nuts but 2 times in wood. Across 29 chains it helps for simple steps near the source
-  (shelling, filleting, slaughter, milling, crushing) and not for capital-heavy or market-facing
-  ones (steel, paper, apparel, dairy).
+- **Ours.** Across 29 chains, a 1% share of world raw exports raised the odds of a growth boom in
+  the processed product at least 3 times in 20 of them. Reaching world scale is narrower: 14 to 19
+  times the base rate for slaughter, fish and shrimp processing, oilseed crushing and pulse
+  milling, but no big boom in 10 chains, including steel, paper, apparel and dairy.
 - **Literature.** Supplier (upstream) links do not predict new exports except in developed
   countries: diversification "does not seem to entail adding value to their natural resources"
   (Bahar, Stein, Wagner and Rosenow 2017). Forward linkages from commodities are more limited
@@ -44,11 +41,11 @@ measures what the attempts log measures: how often announced plants actually run
   (McMillan, Rodrik and Welch 2003). Against that, Côte d'Ivoire's cashew processing capacity
   rose from 68,515 t in 2015 to about 350,000 t in 2024 (World Bank 2025).
 - **Verdict.** Partly contradicted. Industry-level input-output tables may miss narrow chains
-  such as raw nut to kernel, and part of our lift is scale.
+  such as whole fish to fillets, and part of our lift is scale.
 
 ## 3. Regional peers
 
-- **Ours.** 1.4 to 1.7 times (1.5 times across all products).
+- **Ours.** 1.5 times across all products (1.2 to 1.8 times by section).
 - **Literature.** A product is 65% more likely to enter a country's export basket if a neighbour
   exports it (Bahar, Hausmann and Hidalgo 2014). More same-country exporters raise survival of
   new African exporters (Cadot, Iacovone, Pierola and Rauch 2013, abstract only).
@@ -56,30 +53,31 @@ measures what the attempts log measures: how often announced plants actually run
 
 ## 4. Relatedness
 
-- **Ours.** The top quarter lifts booms 2.5 to 4.5 times in the pilot and 4.7 times across all
-  products. Without a small existing export there were no fruit or nut booms. Across all
-  products, at the same starting share it adds most in machinery, vehicles and instruments, 1 to 2 points in farm and food products, and nothing in wood, minerals, precious metals or footwear.
+- **Ours.** The top quarter lifts booms 4.7 times across all products. Without a small existing
+  export it still separates countries, but at low rates: 0.78% against 0.09%. At the same starting
+  share it adds most in machinery, vehicles and instruments, 1 to 2 points in farm and food
+  products, and nothing in wood, minerals, precious metals or footwear.
 - **Literature.** One standard deviation more density takes the 10-year rate from 1.9% to 4.6%
   (Bahar et al. 2017). Five-year transitions are "almost nil" at proximity 0.1 and about 15% at
   0.8 (Hidalgo et al. 2007). Density adds 2 to 3% out-of-sample R-squared in the median model
   and 10 to 16% at best (Li and Neffke 2023), and loses power in developed countries (Bahar et
   al. 2017). About half of new export entries in 1995 to 2015 were unrelated to the prior basket
   (Coniglio, Vurchio and Cantore 2018).
-- **Verdict.** Consistent on size. That it adds nothing without a small existing export appears
-  new.
+- **Verdict.** Consistent. That the gain varies this much by sector at a fixed starting share is
+  not something these papers report.
 
 ## 5. Processed first, then fresh
 
-- **Ours.** 3.3 to 4.8 times in the pilot; above 1 in every chain with a boom across all
-  products, mostly 2 to 5 times.
+- **Ours.** Above 1 in all 28 chains with a raw-product boom, mostly 2 to 5 times.
 - **Literature.** An existing buyer (downstream) industry raises the odds of a new export about
   2.5 times, driven by developing countries (Bahar, Stein, Wagner and Rosenow 2017).
 - **Verdict.** Consistent, with a known mechanism.
 
 ## 6. The attempts log
 
-- **Ours.** 53% of 755 attempts reach their furthest stage only on claims; some are described as
-  running after a closure report. Failures turn on management or state ownership, buyer-standard
+- **Ours.** 47% of 1,566 attempts across 29 chains reach their furthest stage only on claims; four
+  are described as running after a closure report. In the cases read closely (fruit, nuts and wood,
+  the only chains searched for failures so far), failures turn on management or state ownership, buyer-standard
   shifts and support ending.
 - **Literature.** No published estimate of how many announced plants actually run; UNCTAD treats
   greenfield announcements as intentions. Analogues: about 12 to 14% of large land deals failed
@@ -110,8 +108,8 @@ measures what the attempts log measures: how often announced plants actually run
 - **No fixed effects.** Our lifts are raw ratios; published estimates control for country,
   product and year, so commodity cycles and fast-growing products are not confounded.
 - **Persistence.** Their outcome usually must last; ours can be a one-off spike.
-- **Granularity.** Input-output linkages are measured at industry level, too coarse for raw nut
-  to kernel or fresh fruit to juice.
+- **Granularity.** Input-output linkages are measured at industry level, too coarse for
+  whole fish to fillets or cocoa beans to butter.
 
 ## Tests to run next
 

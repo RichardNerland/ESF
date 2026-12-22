@@ -26,6 +26,8 @@ api_limits:
     min_interval_s: 2.0
   aidstream.s3.us-west-2.amazonaws.com:
     min_interval_s: 1.0
+  dataverse.nl:
+    min_interval_s: 2.0
   dataverse.harvard.edu:
     min_interval_s: 1.0    # bulk files; be polite
   unstats.un.org:
@@ -167,11 +169,15 @@ atlas_history:
     atlas_hist_product_sitc: {dataset: classifications, file: product_sitc.csv}
     atlas_hist_country: {dataset: classifications, file: location_country.csv}
 
+long_run:                  # esf/etl/long_run.py: incomes from 1950, US prices from 1960
+  maddison_url: https://dataverse.nl/api/access/datafile/421302   # doi:10.34894/INZBF2, CC BY 4.0
+  deflator_url: https://api.worldbank.org/v2/country/USA/indicator/NY.GDP.DEFL.ZS
+
 backtest:
-  # PRD section 9. Outcomes from atlas_hist_hs92_6 (esf/backtest/outcomes.py).
+  # PRD section 9. Outcomes from atlas_hist_hs92_6 (esf/backtest/all_products.py).
   horizons: [5, 10]
   boom:
-    horizon_years: 10        # the horizon reported in reports/backtest_booms_pilot.csv
+    horizon_years: 10        # the horizon reported in reports/backtest_chains_booms.csv
     share_min: 0.01          # at t+h the country holds at least 1% of world exports
     share_multiple: 3.0      # ... and at least 3x its share at t
     share_floor: 0.001       # share at t is floored at 0.1% so tiny bases don't all boom
@@ -187,3 +193,44 @@ backtest:
     related_pct_min: 0.75      # in the top quarter of countries by Atlas relatedness to the target
   # entrepots whose exports are largely re-exports: left out of calibration
   re_export_hubs: [BEL, NLD, LUX, HKG, SGP, ARE, PAN]
+  booms:                     # esf/backtest/booms.py: signals learned on 1962+ history
+    income_max: 0.3              # real income per person, share of the US
+    min_usd: 1000000             # in each of the last four years, constant dollars
+    share_max: 0.01
+    min_world_usd: 1000000000
+    established_share: 0.001     # splits the ranking into established and early industries
+    list_n: 25
+    test_n: 10
+    hubs: [BEL, NLD, LUX, HKG, SGP, ARE, PAN]
+    systems:
+      sitc:
+        table: atlas_hist_sitc_4
+        code: product_sitc_code
+        machinery: ["71", "72", "73", "74", "75", "76", "77", "78", "87", "88"]
+        # mining, fuels, metals, raw logs, gems, tobacco, arms, coins, ships and aircraft, unspecified
+        exclude: ["12", "2470", "2471", "2472", "2479", "27", "28", "32", "33", "34", "35", "667",
+                  "67", "68", "79", "91", "93", "94", "95", "96", "97", "XX"]
+      hs:
+        table: atlas_hist_hs92_4
+        code: product_hs92_code
+        machinery: ["84", "85", "87", "90"]
+        exclude: ["24", "25", "26", "27", "4403", "71", "72", "74", "75", "76", "78", "79", "80",
+                  "81", "86", "88", "89", "93", "97", "98", "99", "XX"]
+  prospects:                 # esf/backtest/prospects.py: the long list and its past record
+    min_value_usd: 1000000       # exported in each of the last four years
+    min_world_usd: 1000000000    # world market
+    min_headroom_usd: 25000000   # extra exports a year at the target share
+    share_max: 0.01              # not already an established exporter; also caps the target share
+    share_floor: 0.0001
+    target_multiple: 3.0         # GUESS: target = 3x today's share ...
+    target_min: 0.001            # GUESS: ... or 0.1% of world exports if that is more
+    max_recent_growth: 2.0       # already taking off if the share has more than doubled in 5 years
+    export_import_min: 0.25      # GUESS: exports below this share of imports are likely re-exports
+    export_import_min_machinery: 1.0   # GUESS: stricter where used and hired equipment moves
+    per_country: 4
+    per_heading: 3
+    longlist: 80
+    best_n: 25                   # after desk review (data/prospects.yaml)
+    best_per_country: 3
+    best_per_heading: 2
+    history_years: [2009, 2010, 2011, 2012, 2013, 2014]

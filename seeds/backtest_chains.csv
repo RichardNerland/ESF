@@ -88,8 +88,6 @@ nuts,hs92,0801,raw,Coconuts brazil nuts cashew nuts,HS92 0801/0802 do not split 
 nuts,hs92,0802,raw,Other nuts,
 nuts,hs92,200811,upgraded,Groundnuts prepared or preserved,Roasting and preserving are processing steps
 nuts,hs92,200819,upgraded,Other nuts prepared or preserved,
-nuts_cashew_hs12,hs12,080131,raw,Cashew nuts in shell,Case study inside nuts (HS12 only 2012+): shelling is the processing step
-nuts_cashew_hs12,hs12,080132,upgraded,Cashew kernels (shelled),
 coffee,hs92,090111,raw,Coffee not roasted not decaffeinated,Green coffee is primary
 coffee,hs92,090112,raw,Coffee not roasted decaffeinated,
 coffee,hs92,090121,upgraded,Coffee roasted not decaffeinated,Roasting and extraction are processing steps
@@ -180,7 +178,7 @@ textiles_to_apparel,hs92,5212,raw,Other woven cotton fabric,
 textiles_to_apparel,hs92,61,upgraded,Apparel knitted or crocheted,Garment making is the processing step
 textiles_to_apparel,hs92,62,upgraded,Apparel not knitted,
 wood,hs92,4403,raw,Wood in the rough (logs),Logs are primary
-wood,hs92,4407,upgraded,Sawnwood (thicker than 6 mm),Same processed set as the pilot wood family
+wood,hs92,4407,upgraded,Sawnwood (thicker than 6 mm),Sawing slicing pressing and joinery are processing steps
 wood,hs92,4408,upgraded,Veneer sheets,
 wood,hs92,4409,upgraded,Wood continuously shaped,
 wood,hs92,4410,upgraded,Particle board,

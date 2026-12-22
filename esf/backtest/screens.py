@@ -8,7 +8,7 @@ For every country x family x year t, screens use only trade data for year t (HS9
 - related:   the country is among the most related to the target products, by the Growth Lab's
              relatedness (1 - `distance` in the Atlas 4-digit file, averaged over the target
              role's 4-digit codes): in the top (1 - related_pct_min) of countries that year.
-             This is the "what can a country make next" measure; HS12 cashew kernels use 0801.
+             This is the "what can a country make next" measure.
 
 Reverse test (`reverse_calibration`): does exporting the processed product predict a later
 boom in the raw or fresh one? ("A country may export raisins but not grapes.") Among
@@ -18,9 +18,8 @@ processed export.
 Calibration: among country-years not yet big in the target role (share < boom share_min) and
 not re-export hubs, the boom rate at t+h (esf/backtest/outcomes.py) with and without each screen,
 and by the number of screens passed, for each boom definition (big: boom_t{h}; growth:
-grow_t{h}) and horizon. HS12 families (cashew) start in 2012, so they have t+10 outcomes only
-for 2012-2014 and lean on the 5-year horizon. Overlapping base years are not independent, so `n` overstates
-the effective sample; rates are descriptive, not tests.
+grow_t{h}) and horizon. Overlapping base years are not independent, so `n` overstates the
+effective sample; rates are descriptive, not tests.
 
 Attempt-level: each attempt with a start year is scored on its screens at start_year - 1 and on
 the industry outcome at (start_year - 1) + 10. That table is where "the a priori view said yes and
@@ -29,27 +28,19 @@ it failed" (and the reverse) becomes visible.
 
 from __future__ import annotations
 
-import logging
-from pathlib import Path
-
 import polars as pl
 
-from esf.backtest.outcomes import load_families
-from esf.config import REPO_ROOT, paths, settings
-
-log = logging.getLogger(__name__)
-
 SCREENS = ["feedstock", "nascent", "peers", "related"]
-TARGET_ROLES = ["upgraded", "raw_or_upgraded"]
+TARGET_ROLE = "upgraded"
 
 
 def relatedness(h4: pl.LazyFrame, families: pl.DataFrame) -> pl.DataFrame:
     """Atlas 4-digit rows (country_iso3_code, product_hs92_code, year, distance) and the family
     seed -> iso3, year, family, role, relatedness (1 - mean distance over the role's 4-digit
     codes) and related_pct (its percentile among countries that family-role-year, 1 = most).
-    A 6-digit code counts as its heading (HS12 cashew 080132 -> 0801); a chapter code covers
+    A 6-digit code counts as its heading (160520 -> 1605); a chapter code covers
     every heading in it."""
-    tgt = families.filter(pl.col("role").is_in(TARGET_ROLES)).with_columns(
+    tgt = families.filter(pl.col("role") == TARGET_ROLE).with_columns(
         pl.col("hs_code").str.slice(0, 4).alias("prefix"))
     codes = h4.select(pl.col("product_hs92_code").alias("hs4")).unique().collect()
     pairs = (codes.join(tgt.select("family", "role", "prefix").unique(), how="cross")
@@ -58,7 +49,8 @@ def relatedness(h4: pl.LazyFrame, families: pl.DataFrame) -> pl.DataFrame:
     return (h4.filter(pl.col("distance").is_not_null())
               .join(pairs.lazy(), left_on="product_hs92_code", right_on="hs4")
               .group_by(pl.col("country_iso3_code").alias("iso3"), "year", "family", "role")
-              .agg((1 - pl.col("distance").mean()).alias("relatedness"))
+              .agg((1 - pl.col("distance").mean()).round(12)   # so float noise cannot break ties
+                   .alias("relatedness"))
               .with_columns(pl.col("relatedness").rank("average").over("year", "family", "role")
                             .truediv(pl.len().over("year", "family", "role"))
                             .alias("related_pct"))
@@ -74,7 +66,7 @@ def screen_table(fam: pl.DataFrame, region_of: dict[str, str], cfg: dict,
                            .alias("region"))
     raw = (fam.filter(pl.col("role") == "raw")
               .select("iso3", "year", "family", pl.col("world_share").alias("raw_share")))
-    tgt = fam.filter(pl.col("role").is_in(TARGET_ROLES)).with_columns(
+    tgt = fam.filter(pl.col("role") == TARGET_ROLE).with_columns(
         (pl.col("world_share").sum().over("region", "year", "family", "role")
          - pl.col("world_share")).alias("peer_share"))
     out = (tgt.join(raw, on=["iso3", "year", "family"], how="left")
@@ -259,46 +251,3 @@ def attempt_screens(attempts: pl.DataFrame, screens: pl.DataFrame,
     return (a.join(screens, on=["iso3", "family", "year"])
              .join(o, on=["iso3", "family", "role", "year"], how="left")
              .rename({"year": "screen_year"}))
-
-
-def run() -> dict[str, Path]:
-    pq = paths().parquet
-    cfg = {**settings()["backtest"]["boom"], **settings()["backtest"]["screens"]}
-    hubs = settings()["backtest"]["re_export_hubs"]
-    geo = pl.read_parquet(pq / "dim_geography" / "*.parquet")
-    region_of = dict(geo.select("iso3", "region_name").iter_rows())
-    fam = pl.read_parquet(pq / "backtest_family_exports" / "*.parquet")
-    outcomes = pl.read_parquet(pq / "backtest_outcomes" / "*.parquet")
-    families = load_families()
-    h4 = pl.scan_parquet(pq / "atlas_hist_hs92_4" / "data.parquet").select(
-        "country_iso3_code", "product_hs92_code", "year", "distance")
-    screens = screen_table(fam, region_of, cfg, relatedness(h4, families))
-    horizons = [int(h) for h in settings()["backtest"]["horizons"]]
-    calib = calibration(screens, outcomes, cfg, hubs, horizons)
-    out = {}
-    tables = [("backtest_screens", screens), ("backtest_calibration", calib)]
-    attempts_path = pq / "backtest_attempts" / "data.parquet"
-    if attempts_path.exists():
-        tables.append(("backtest_attempt_screens",
-                       attempt_screens(pl.read_parquet(attempts_path), screens, outcomes)))
-    for table, df in tables:
-        dest = pq / table / "data.parquet"
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        df.write_parquet(dest)
-        out[table] = dest
-    report = REPO_ROOT / "reports" / "backtest_calibration_pilot.csv"
-    calib.with_columns(pl.col("share_of_all_booms", "boom_rate", "base_rate", "lift").round(4)
-                       ).write_csv(report)
-    out["calibration_report"] = report
-    combos = combination_rates(screens, outcomes, cfg, hubs)
-    dest = pq / "backtest_screen_combos" / "data.parquet"
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    combos.write_parquet(dest)
-    out["backtest_screen_combos"] = dest
-    rev = reverse_calibration(fam, outcomes, cfg, hubs)
-    rev_report = REPO_ROOT / "reports" / "backtest_reverse_pilot.csv"
-    rev.with_columns(pl.col("share_of_all_booms", "boom_rate", "base_rate", "lift").round(4)
-                     ).write_csv(rev_report)
-    out["reverse_report"] = rev_report
-    log.info("screens: %d rows; calibration: %d rows", screens.height, calib.height)
-    return out

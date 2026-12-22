@@ -102,14 +102,19 @@ def step_atlas_history(args) -> None:
     atlas_history.run(refresh=args.refresh)
 
 
-def step_backtest_outcomes(args) -> None:
-    from esf.backtest import outcomes
-    outcomes.run()
+def step_long_run(args) -> None:
+    from esf.etl import long_run
+    long_run.run(refresh=args.refresh)
 
 
-def step_backtest_screens(args) -> None:
-    from esf.backtest import screens
-    screens.run()
+def step_booms(args) -> None:
+    from esf.backtest import booms
+    booms.run()
+
+
+def step_prospects(args) -> None:
+    from esf.backtest import prospects
+    prospects.run()
 
 
 def step_backtest_all(args) -> None:
@@ -152,9 +157,10 @@ STEPS = {
     "dfi": step_dfi,
     "backtest-attempts": step_backtest_attempts,
     "atlas-history": step_atlas_history,
-    "backtest-outcomes": step_backtest_outcomes,
-    "backtest-screens": step_backtest_screens,
     "backtest-all": step_backtest_all,
+    "long-run": step_long_run,
+    "booms": step_booms,
+    "prospects": step_prospects,
     "backtest-site": step_backtest_site,
     "rank": step_rank,
     "warehouse": step_warehouse,

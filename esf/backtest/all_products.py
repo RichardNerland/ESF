@@ -1,8 +1,6 @@
-"""The backtest on every product, not just the pilot families (PRD section 9.5).
+"""The backtest on every product (PRD section 9.5): run the outcomes and screens and write tables.
 
-The pilot (outcomes.py, screens.py) tests the screens on four hand-picked families. This module
-asks whether the findings hold across all trade, with the same boom definitions and screens
-(config `backtest`), in two layers:
+Same boom definitions and screens throughout (config `backtest`), in two layers:
 
 Layer 1, every HS92 heading. Each 4-digit heading (Atlas `atlas_hist_hs92_4`, 1995+; the
 unassigned codes 9999 and XXXX left out) is its own target, with no raw input, so the feedstock
@@ -12,14 +10,15 @@ section (21 sections by chapter) and by heading. Also the nascent x related tabl
 related only / nascent only / both): does relatedness add anything beyond already exporting a
 little?
 
-Layer 2, raw -> processed chains (seeds/backtest_chains.csv): all agri-food chains in chapters
-01-24 plus leather, cotton, wood, paper, metals, petroleum and rubber. Roles are assigned by HS
+Layer 2, raw -> processed chains (seeds/backtest_chains.csv): the agri-food chains in
+chapters 01-24 (not flowers 06, beverages 22, or 05, 13 and 14) plus leather, cotton, apparel, wood,
+paper, metals, petroleum and rubber. Roles are assigned by HS
 heading with a rationale in the seed's note column, not from the official HS-BEC correlation.
-The HS12 cashew pair is kept as a case study inside nuts. For each chain: the pilot calibration
-(including the feedstock screen) and the reverse test (processed first -> later raw boom).
+For each chain: the calibration (including the feedstock screen), the boom rate for each exact
+combination of screens, and the reverse test (processed first -> later raw boom).
 
-Re-export hubs are excluded from calibration but stay in world-share denominators, as in the
-pilot. Base years overlap, so `n` overstates the independent evidence.
+Re-export hubs are excluded from calibration but stay in world-share denominators. Base years
+overlap, so `n` overstates the independent evidence.
 """
 
 from __future__ import annotations
@@ -30,7 +29,13 @@ from pathlib import Path
 import polars as pl
 
 from esf.backtest import screens as S
-from esf.backtest.outcomes import family_exports, load_families, outcomes, seed_exports
+from esf.backtest.outcomes import (
+    family_exports,
+    first_booms,
+    load_families,
+    outcomes,
+    seed_exports,
+)
 from esf.config import REPO_ROOT, paths, settings
 
 log = logging.getLogger(__name__)
@@ -63,6 +68,39 @@ SECTION_OF_CHAPTER = {f"{c:02d}": label for lo, hi, label in HS_SECTIONS
                       for c in range(lo, hi + 1)}
 ALL = "All products"
 SECTION_ORDER = pl.Enum([ALL] + [label for _, _, label in HS_SECTIONS])
+
+# Reader's name for each chain in seeds/backtest_chains.csv, in the seed's order (by HS chapter).
+CHAIN_LABELS = {
+    "live_to_meat": "Live animals → meat",
+    "meat_to_prepared": "Meat → prepared meat",
+    "fish": "Fish → fillets, preserved fish",
+    "shrimp": "Shrimp → prepared shrimp",
+    "salmon": "Salmon → smoked, prepared salmon",
+    "dairy": "Milk → dairy products",
+    "vegetables": "Vegetables → frozen, dried, preserved",
+    "pulses": "Pulses → flour, prepared beans",
+    "fruit": "Fruit → frozen, dried, preserved, juice",
+    "nuts": "Nuts → prepared nuts",
+    "coffee": "Coffee → roasted, extracts",
+    "tea": "Tea → extracts",
+    "cereals": "Cereals → flour, malt, pasta, bakery",
+    "rice": "Paddy → milled rice",
+    "oilseeds": "Oilseeds → oils, oilcake",
+    "sugar": "Sugar → syrups, confectionery",
+    "cocoa": "Cocoa → paste, butter, chocolate",
+    "tobacco": "Tobacco leaf → cigarettes, other tobacco",
+    "hides_to_leather": "Hides → leather",
+    "leather_to_goods": "Leather → footwear, bags",
+    "cotton_to_textiles": "Cotton → yarn, fabric",
+    "textiles_to_apparel": "Cotton yarn, fabric → apparel",
+    "wood": "Logs → sawnwood, panels, furniture",
+    "pulp_to_paper": "Pulp → paper",
+    "iron": "Iron ore → iron, steel",
+    "aluminium": "Bauxite → aluminium",
+    "copper": "Copper ore → copper metal",
+    "petroleum": "Crude → refined petroleum",
+    "rubber": "Natural rubber → tyres, gloves",
+}
 
 
 def section(code: pl.Expr) -> pl.Expr:
@@ -184,7 +222,7 @@ def run_headings() -> dict[str, Path]:
 def run_chains() -> dict[str, Path]:
     """Layer 2: raw -> processed chains from seeds/backtest_chains.csv."""
     pq, cfg, hubs, horizons, region_of = _setup()
-    families = load_families("backtest_chains.csv")
+    families = load_families()
     series = seed_exports(families, pq)
     out = outcomes(series, horizons, cfg)
     screens = S.screen_table(series, region_of, cfg, S.relatedness(_h4(pq), families))
@@ -196,13 +234,30 @@ def run_chains() -> dict[str, Path]:
                     for d, p in S.DEFINITIONS.items() for h in horizons])
     nr = nr.select("definition", "horizon", pl.exclude("definition", "horizon"))
     rev = pl.concat([S.reverse_calibration(series, out, cfg, hubs, h) for h in horizons])
+    h = int(cfg["horizon_years"])
+    booms = pl.concat([first_booms(out, h, f).with_columns(definition=pl.lit(d))
+                       for d, f in S.DEFINITIONS.items()]).filter(~pl.col("iso3").is_in(hubs))
+    booms = (booms.with_columns((pl.col(f"value_after_{h}y") / 1e6).round(1)
+                                .alias(f"musd_after_{h}y")).drop(f"value_after_{h}y")
+                  .select("definition", pl.exclude("definition"))
+                  .sort("definition", "family", "role", "first_base_year", "iso3"))
+    written = {}
+    attempts_path = pq / "backtest_attempts" / "data.parquet"
+    if attempts_path.exists():
+        written["backtest_attempt_screens"] = _write(
+            S.attempt_screens(pl.read_parquet(attempts_path), screens, out),
+            "backtest_attempt_screens", pq)
     log.info("chains: %d families, %d calibration rows", families["family"].n_unique(),
              calib.height)
     return {
+        **written,
         "backtest_chain_exports": _write(series, "backtest_chain_exports", pq),
         "backtest_chain_outcomes": _write(out, "backtest_chain_outcomes", pq),
         "backtest_chain_screens": _write(screens, "backtest_chain_screens", pq),
         "backtest_chain_calibration": _write(calib, "backtest_chain_calibration", pq),
+        "backtest_chain_combos": _write(S.combination_rates(screens, out, cfg, hubs, h),
+                                        "backtest_chain_combos", pq),
+        "chains_booms": _report(booms, "backtest_chains_booms.csv"),
         "chains_calibration": _report(calib, "backtest_chains_calibration.csv"),
         "chains_nascent_related": _report(nr, "backtest_chains_nascent_related.csv"),
         "chains_reverse": _report(rev, "backtest_chains_reverse.csv"),

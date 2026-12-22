@@ -82,16 +82,15 @@ def test_a_code_may_sit_in_two_families():
 
 
 def test_chain_seed_is_valid():
-    fam = outcomes.load_families("backtest_chains.csv")
+    fam = outcomes.load_families()
     roles = fam.group_by("family").agg(pl.col("role").unique().sort())
     assert all(r == ["raw", "upgraded"] for r in roles["role"].to_list())
     # every agri-food chapter group asked for is covered by some chain
     chapters = set(fam["hs_code"].str.slice(0, 2))
     assert {"01", "02", "03", "04", "07", "08", "09", "10", "12", "15", "16", "17", "18",
             "20", "21", "23", "24"} <= chapters
-    # cashew is a case study inside nuts, not a top-level family
-    assert "cashew" not in set(fam["family"])
-    assert set(fam.filter(pl.col("family") == "nuts_cashew_hs12")["classification"]) == {"hs12"}
+    # every chain has a reader's label, in the seed's order
+    assert list(A.CHAIN_LABELS) == fam["family"].unique(maintain_order=True).to_list()
 
 
 def test_relatedness_expands_chapter_codes_to_headings():
