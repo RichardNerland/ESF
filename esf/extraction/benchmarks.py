@@ -1,13 +1,10 @@
-"""Load datamint exports (and manual entries) into validated benchmark tables.
+"""Load extracted benchmarks (and manual entries) into validated benchmark tables.
 
 Inputs
-- data/raw/datamint/*.csv: datamint exports, one row per extracted value (long format).
-  Column names are mapped through config `datamint.columns`, so a change in datamint's
-  export format is a config edit.
-- data/raw/agent_extraction/*.csv: our own sub-agent extraction, mapped through config
-  `agent_extraction.columns`.
-- Any export may cite a document by its PDF file name instead of its doc_id; it is resolved
-  through report_documents.local_file.
+- data/raw/agent_extraction/*.csv: sub-agent extraction (tools/extraction/extract_brief.md),
+  one row per extracted value, columns mapped through config `agent_extraction.columns`.
+  A row may cite its document by PDF file name; it is resolved through
+  report_documents.local_file.
 - seeds/manual_benchmarks.csv: benchmarks typed in by the team, same canonical columns.
 - seeds/report_documents.csv: document registry (doc_id, publisher, url, local_file, ...).
 - data/raw/reports/<local_file>: the PDFs, when available, to verify quotes against pages.
@@ -17,6 +14,10 @@ Outputs (Parquet + DuckDB views)
 - extracted_benchmarks: rows that passed BenchmarkRecord validation, with
   quote_on_stated_page / quote_found_on_pages when the PDF is available.
 - benchmark_rejects: every row that failed, with the reason. Nothing is dropped silently.
+
+A row whose value is blank but which gives native_value (with native_currency / native_per)
+is converted by esf.extraction.native; the arithmetic is appended to extractor_reasoning and
+kept in converted_from. A row that cannot be converted is rejected with the reason.
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ import polars as pl
 from pydantic import ValidationError
 
 from esf.config import SEEDS_DIR, paths, settings
+from esf.extraction import native
 from esf.extraction.schema import BenchmarkRecord, codebook
 
 log = logging.getLogger(__name__)
@@ -43,7 +45,7 @@ GOOD_SCHEMA = {
     "commodity": pl.Utf8, "conversion_process": pl.Utf8, "data_year": pl.Int64,
     "data_period": pl.Utf8,
     "scale_note": pl.Utf8, "extractor_reasoning": pl.Utf8, "number_in_quote": pl.Boolean,
-    "source_file": pl.Utf8,
+    "converted_from": pl.Utf8, "source_file": pl.Utf8,
 }
 REJECT_SCHEMA = {**{k: pl.Utf8 for k in CANONICAL}, "source_file": pl.Utf8,
                  "reject_reason": pl.Utf8}
@@ -57,7 +59,7 @@ def load_documents() -> pl.DataFrame:
 
 
 def read_exports(export_dir: Path, mapping: dict[str, str],
-                 extractor: str = "datamint") -> pl.DataFrame:
+                 extractor: str = "agent") -> pl.DataFrame:
     """All CSVs in export_dir, renamed to canonical columns, as strings."""
     frames = []
     for path in sorted(export_dir.glob("*.csv")):
@@ -80,8 +82,12 @@ def resolve_doc_ids(raw: pl.DataFrame, docs: pl.DataFrame) -> pl.DataFrame:
     """Replace a source_doc_id that is a registered local_file with that file's doc_id."""
     if raw.is_empty() or "source_doc_id" not in raw.columns:
         return raw
-    by_file = {r["local_file"]: r["doc_id"] for r in docs.iter_rows(named=True)
-               if r["local_file"]}
+    by_file = {}
+    for r in docs.iter_rows(named=True):
+        if r["local_file"]:
+            # extraction CSVs name the PDF by its file name; local_file may include a subfolder
+            by_file[r["local_file"]] = r["doc_id"]
+            by_file[r["local_file"].rsplit("/", 1)[-1]] = r["doc_id"]
     return raw.with_columns(pl.col("source_doc_id").replace(by_file))
 
 
@@ -100,30 +106,48 @@ def _to_number(value: str | None) -> float | None:
 
 
 def split_period(text: str | None) -> tuple[str | None, str | None]:
-    """'2015-2016' or '2014/2015' -> ('2015', '2015-2016'): data_year is the start year and the
-    original text is kept as data_period. Anything else passes through unchanged."""
+    """'2015-2016', '2014/2015' or '2016/17' -> ('2015', '2015-2016'): data_year is the start
+    year and the original text is kept as data_period. Anything else passes through unchanged."""
     if text is None:
         return None, None
-    m = re.fullmatch(r"(\d{4})\s*[-/\u2013]\s*(\d{4})", text)
-    if m is None or int(m.group(1)) > int(m.group(2)):
+    m = re.fullmatch(r"(\d{4})\s*[-/\u2013]\s*(\d{4}|\d{2})", text)
+    if m is None:
         return text, None
-    return m.group(1), text
+    start, end = m.group(1), m.group(2)
+    if len(end) == 2:  # '2016/17': the end shares the start's century
+        end = start[:2] + end
+    if int(start) > int(end):
+        return text, None
+    return start, text
 
 
-def validate(raw: pl.DataFrame, known_docs: set[str]) -> tuple[pl.DataFrame, pl.DataFrame]:
+def validate(raw: pl.DataFrame, known_docs: set[str],
+             tables: native.Tables | None = None) -> tuple[pl.DataFrame, pl.DataFrame]:
     units = {k: v["unit"] for k, v in codebook()["variables"].items()}
     good, bad = [], []
     for row in raw.iter_rows(named=True):
         rec = {k: _clean(row.get(k)) for k in CANONICAL if k in row}
-        rec["extractor"] = row.get("extractor", "datamint")
+        rec["extractor"] = row.get("extractor", "agent")
         rec["data_year"], period = split_period(rec.get("data_year"))
         rec["data_period"] = rec.get("data_period") or period
         if rec.get("parameter_name") in units and not rec.get("unit"):
             rec["unit"] = units[rec["parameter_name"]]
         if rec.get("extraction_confidence") is None:
-            rec["extraction_confidence"] = settings()["datamint"]["default_confidence"]
+            rec["extraction_confidence"] = settings()["agent_extraction"]["default_confidence"]
+        converted = None
         try:
             rec["value"] = _to_number(rec.get("value"))
+            if rec["value"] is None and _clean(row.get("native_value")):
+                if tables is None:
+                    raise ValueError("native_value given but no conversion tables loaded")
+                rec["value"], converted = native.convert(
+                    _to_number(_clean(row["native_value"])), _clean(row.get("native_currency")),
+                    _clean(row.get("native_per")),
+                    int(rec["data_year"]) if rec["data_year"] else None,
+                    native.density_for({k: _clean(row.get(k)) for k in
+                                        ("density_t_per_m3", "wood_form")}, tables), tables)
+                rec["extractor_reasoning"] = "; ".join(
+                    x for x in (rec.get("extractor_reasoning"), converted) if x)
             if rec.get("source_doc_id") not in known_docs:
                 raise ValueError(f"source_doc_id {rec.get('source_doc_id')!r} not in "
                                  "report_documents.csv")
@@ -135,7 +159,7 @@ def validate(raw: pl.DataFrame, known_docs: set[str]) -> tuple[pl.DataFrame, pl.
                         "source_file": row.get("source_file"), "reject_reason": msg})
             continue
         good.append({**model.model_dump(), "number_in_quote": model.number_in_quote,
-                     "source_file": row.get("source_file")})
+                     "converted_from": converted, "source_file": row.get("source_file")})
     good_df = pl.DataFrame(good, schema=GOOD_SCHEMA)
     bad_df = pl.DataFrame(bad, schema=REJECT_SCHEMA)
     return good_df, bad_df
@@ -177,23 +201,18 @@ def verify_quotes(good: pl.DataFrame, docs: pl.DataFrame, pdf_dir: Path) -> pl.D
 
 
 def run() -> dict[str, Path]:
-    cfg = settings()["datamint"]
+    cfg = settings()["agent_extraction"]
     p = paths()
-    export_dir = p.raw / "datamint"
-    export_dir.mkdir(parents=True, exist_ok=True)
     pdf_dir = p.raw / "reports"
 
     docs = load_documents()
     agent_dir = p.raw / "agent_extraction"
     agent_dir.mkdir(parents=True, exist_ok=True)
-    raw = pl.concat([read_exports(export_dir, cfg["columns"]),
-                     read_exports(agent_dir, settings()["agent_extraction"]["columns"], "agent"),
-                     read_manual()], how="diagonal")
+    raw = pl.concat([read_exports(agent_dir, cfg["columns"]), read_manual()], how="diagonal")
     if raw.is_empty():
-        log.warning("no exports in %s or %s and no seeds/manual_benchmarks.csv",
-                    export_dir, agent_dir)
+        log.warning("no extraction CSVs in %s and no seeds/manual_benchmarks.csv", agent_dir)
     raw = resolve_doc_ids(raw, docs)
-    good, bad = validate(raw, set(docs["doc_id"]))
+    good, bad = validate(raw, set(docs["doc_id"]), native.load_tables())
     good = verify_quotes(good, docs, pdf_dir)
     if not good.is_empty():
         n_off = good.filter(pl.col("quote_on_stated_page").not_()).height
@@ -207,5 +226,6 @@ def run() -> dict[str, Path]:
         dest.parent.mkdir(parents=True, exist_ok=True)
         df.write_parquet(dest)
         out[table] = dest
-    log.info("benchmarks: %d accepted, %d rejected", good.height, bad.height)
+    log.info("benchmarks: %d accepted, %d rejected; %d converted from native currency/unit",
+             good.height, bad.height, good.filter(pl.col("converted_from").is_not_null()).height)
     return out

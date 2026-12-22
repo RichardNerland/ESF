@@ -35,6 +35,8 @@ def test_codebook_renders_every_variable():
     for name in variable_names():
         assert f"### {name}" in text
     assert "verbatim" in text
+    assert "Never compute a ratio across different products" in text
+    assert "**basis**" in text
 
 
 def test_validate_splits_good_and_rejects_with_reasons():
@@ -44,7 +46,7 @@ def test_validate_splits_good_and_rejects_with_reasons():
         "verbatim_quote": [GOOD["verbatim_quote"]] * 3,
         "parameter_name": ["sme_npl_share"] * 3,
         "value": ["0.075", "0.075", "0.075"],
-        "extractor": ["datamint"] * 3,
+        "extractor": ["agent"] * 3,
         "source_file": ["x.csv"] * 3,
     })
     good, bad = benchmarks.validate(raw, {"ACELI-NPL"})
@@ -79,13 +81,13 @@ def test_documents_seed_is_valid():
 def test_run_end_to_end_with_mapped_export():
     from esf.config import paths
 
-    export = paths().raw / "datamint"
+    export = paths().raw / "agent_extraction"
     export.mkdir(parents=True)
     pl.DataFrame({
-        "document": ["ACELI-NPL", "ACELI-NPL"],
+        "filename": ["ACELI-NPL", "ACELI-NPL"],
         "page": ["12", "4"],
         "quote": [GOOD["verbatim_quote"], "Lending rates were high."],
-        "variable": ["sme_npl_share", "sme_lending_rate"],
+        "field": ["sme_npl_share", "sme_lending_rate"],
         "value": ["0.075", "0.21"],
         "confidence": ["0.8", "0.6"],
     }).write_csv(export / "export.csv")
@@ -143,6 +145,9 @@ def test_every_registered_local_file_is_unique():
     (None, (None, None)),
     ("2020-2015", ("2020-2015", None)),   # reversed: left as is, so it is rejected
     ("FY2019", ("FY2019", None)),
+    ("2016/17", ("2016", "2016/17")),
+    ("2001-02", ("2001", "2001-02")),
+    ("2019/18", ("2019/18", None)),     # reversed short form: left as is
 ])
 def test_split_period(text, expected):
     assert benchmarks.split_period(text) == expected
@@ -159,3 +164,11 @@ def test_year_range_loads_with_start_year_and_period():
     good, bad = benchmarks.validate(raw, {"ACELI-NPL"})
     assert good.select("data_year", "data_period").row(0) == (2015, "2015-2016")
     assert bad.height == 1 and bad["data_year"].item() == "sometime"
+
+
+def test_resolve_doc_ids_matches_bare_file_name_of_subfolder_local_file():
+    docs = pl.DataFrame({"doc_id": ["C2-X", "IDH-Y"],
+                         "local_file": ["corpus2/C2-X.pdf", "y.pdf"]})
+    raw = pl.DataFrame({"source_doc_id": ["C2-X.pdf", "corpus2/C2-X.pdf", "y.pdf", "z.pdf"]})
+    out = benchmarks.resolve_doc_ids(raw, docs)["source_doc_id"].to_list()
+    assert out == ["C2-X", "C2-X", "IDH-Y", "z.pdf"]

@@ -14,8 +14,9 @@ etl-macro: setup
 faostat dims comtrade wdi wto atlas rank warehouse: setup
 	$(ESF) $@
 
-## Phase 2: render the datamint codebook, then load datamint exports / manual benchmarks
-## from data/raw/datamint/ and seeds/manual_benchmarks.csv, validate provenance, rebuild DuckDB.
+## Phase 2: render the codebook, then load sub-agent extraction CSVs / manual benchmarks
+## from data/raw/agent_extraction/ and seeds/manual_benchmarks.csv, validate provenance,
+## rebuild DuckDB. Extraction itself: tools/extraction/extract_brief.md.
 etl-reports: setup
 	$(ESF) codebook
 	$(ESF) benchmarks
@@ -32,7 +33,7 @@ test:
 	$(UV) run pytest -q
 
 lint:
-	$(UV) run ruff check esf tests
+	$(UV) run ruff check esf tests tools
 
 clean:
 	rm -rf data/parquet data/esf.duckdb data/outputs
