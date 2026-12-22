@@ -96,7 +96,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </head>
 <body>
 <nav><div class="wrap"><b>ESF evidence</b>
-<a href="#overview">Overview</a><a href="#prospects">25 prospects</a><a href="#plans">Our plans</a><a href="#lessons">Lessons</a><a href="#checklist">Checklist</a><a href="#products">All products</a><a href="#literature">Literature</a><a href="#chains">Chains</a><a href="#attempts">Attempts log</a><a href="#method">Method</a>
+<a href="#overview">Overview</a><a href="#ranking">New ranking</a><a href="#playbooks">Playbooks</a><a href="#plans">Our plans</a><a href="#lessons">Lessons</a><a href="#checklist">Checklist</a><a href="#products">All products</a><a href="#literature">Literature</a><a href="#chains">Chains</a><a href="#attempts">Attempts log</a><a href="#prospects">First list</a><a href="#method">Method</a>
 </div></nav>
 <div class="notice"><div class="wrap"><b>Scope.</b> Every traded product (1,241 HS headings in 21 sections) and 29 raw-to-processed chains, checked against published research. The lifts are simple ratios without country or product controls, and they favour large economies; see <a href="#literature">Literature</a>.</div></div>
 
@@ -104,7 +104,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
  <div class="band panel"><div class="wrap hero">
   <div>
    <h1>Already exporting a little is the strongest signal we can test on every product</h1>
-   <p class="sub" style="margin-top:14px">We tested a-priori screens against every country's exports of every product since 1995. A small existing export of the product was the strongest single predictor of growing a real export industry within 10 years in 20 of 21 product sections. Published research agrees, though most of it leaves this group out by design. </p>
+   <p class="sub" style="margin-top:14px">We tested a-priori screens against every country's exports of every product since 1995. A small existing export of the product was the strongest single predictor of growing a real export industry within 10 years in 20 of 21 product sections. Published research agrees, though most of it leaves this group out by design. These odds cover all countries. In Africa, a fuller model built on such signals did no better than chance, so use them to choose what to research, not what to back. </p>
    <div class="readout" id="ov-readout">…</div>
    <p class="sub" id="ov-readout-sub">Loading the evidence…</p>
   </div>
@@ -113,15 +113,40 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
  <div class="band"><div class="wrap">
   <div class="kpis" id="ov-kpis"></div><p class="note" id="ov-coverage" style="margin-top:12px"></p>
   <h2 style="margin-top:36px">Where to look next</h2>
-  <div id="ov-prospects"></div>
+  <div id="ov-ranking"></div>
   <h2 style="margin-top:36px">What it says about our plans</h2>
   <div id="ov-plans"></div>
  </div></div>
 </section>
 
-<section class="view" id="v-prospects">
+<section class="view" id="v-ranking">
  <div class="band panel"><div class="wrap">
-  <h1>25 prospects to look at next</h1>
+  <h1 id="rk-title">The prospects that survived</h1>
+  <p class="sub" style="margin-top:14px" id="rk-sub"></p>
+  <div class="scroll"><table class="stack" id="rk-table"><thead><tr><th>#</th><th>Prospect</th><th>Country</th><th>Verdict</th><th>Score of 50</th><th>What decides it</th></tr></thead><tbody></tbody></table></div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <h2>What we learned</h2><div id="rk-findings"></div>
+  <h2 style="margin-top:36px">Each prospect</h2><div id="rk-cards" class="grid2"></div>
+  <h2 style="margin-top:36px">What happened to the first list</h2>
+  <div class="scroll"><table class="stack" id="rk-moved"><thead><tr><th>Place then</th><th>Prospect</th><th>Country</th><th>Now</th><th>Why</th></tr></thead><tbody></tbody></table></div>
+  <h2 style="margin-top:36px">Looked at and set aside</h2>
+  <div class="scroll"><table class="stack" id="rk-out"><thead><tr><th>Prospect</th><th>Country</th><th>Score of 50</th><th>Why</th></tr></thead><tbody></tbody></table></div>
+  <h2 style="margin-top:36px">Can trade data pick winners?</h2>
+  <p class="sub">We fitted a model on two thirds of countries, then scored its yearly top 10 once on the third it had never seen. Beyond Africa it clearly beats chance, partly by picking the right countries. In Africa it does not, so its list only says where to research.</p>
+  <div class="scroll"><table class="stack" id="rk-test"><thead><tr><th>Held-back countries</th><th>Years</th><th>Big booms picked</th><th>Expected by chance</th><th>Times chance (90% range)</th></tr></thead><tbody></tbody></table></div>
+ </div></div>
+</section>
+
+<section class="view" id="v-playbooks"><div class="band"><div class="wrap checklist">
+ <h2>How export booms started</h2>
+ <div id="pb-body"></div>
+</div></div></section>
+
+<section class="view" id="v-prospects">
+ <div class="notice"><div class="wrap"><b>Replaced.</b> This was our first list. We have since retested all 25, and three are still possible. See the <a href="#ranking">new ranking</a>.</div></div>
+ <div class="band panel"><div class="wrap">
+  <h1>The first list: 25 prospects</h1>
   <p class="sub" style="margin-top:14px" id="pr-sub"></p>
   <div class="scroll"><table class="stack" id="pr-table"><thead><tr><th>#</th><th>Product</th><th>Country</th><th>Our read</th><th>Heading: exports now</th><th>Heading: world market</th><th>Heading: extra at target</th><th>Score</th></tr></thead><tbody></tbody></table></div>
   <p class="note" style="margin-top:10px">The dollar figures cover the whole trade heading each product falls under, which can be far wider than the product itself.</p>
@@ -268,12 +293,27 @@ function overview(){
   $('#ov-plans').innerHTML=D.plans.length?D.plans.map(r=>`<div class="strip" style="grid-template-columns:minmax(0,16em) minmax(0,1fr)"><div class="lbl"><a href="#plans">${esc(r.plan.name)}</a></div><div>${esc(verdict(r))}</div></div>`).join(''):'<p class="note">No plans file found when the site was built.</p>';
 }
 
+function ranking(){
+  const R=D.ranking;$('#pb-body').innerHTML=D.playbooks_html;
+  if(!R){$('#rk-sub').textContent='No ranking was found when the site was built.';return}
+  const src=a=>a.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('; ');
+  $('#rk-title').textContent=R.title;$('#rk-sub').textContent=R.summary;
+  $('#ov-ranking').innerHTML=`<p>${esc(R.summary)}</p><p>Top of the <a href="#ranking">new ranking</a>: ${R.rows.slice(0,3).map(r=>`${esc(r.product)} (${esc(r.country)})`).join('; ')}.</p>`;
+  $('#rk-table tbody').innerHTML=R.rows.map(r=>`<tr><td>${r.place}</td><td><a href="#ranking" data-go="rk-${r.place}">${esc(r.product)}</a></td><td>${esc(r.country)}</td><td>${esc(r.verdict)}</td><td>${r.score}</td><td>${esc(r.decides)}</td></tr>`).join('');
+  $('#rk-findings').innerHTML=`<ul>${R.findings.map(f=>`<li><strong>${esc(f.head)}</strong> ${esc(f.text)}</li>`).join('')}</ul>`;
+  $('#rk-cards').innerHTML=R.rows.map(r=>`<article class="card" id="rk-${r.place}"><h3 style="margin-top:0">${r.place}. ${esc(r.product)}, ${esc(r.country)}</h3><div class="meta"><span><b>${esc(r.verdict)}</b></span><span>Score ${r.score} of 50</span><span>Playbook: ${esc(r.playbook)}</span></div><p>${esc(r.why)}</p><p><strong>Against it:</strong> ${esc(r.against)}</p><p><strong>What would end it:</strong> ${esc(r.kill)}</p><p><strong>First steps:</strong></p><ul>${r.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p><strong>Ask on the ground:</strong> ${esc(r.ask)}</p><p class="note">Sources: ${src(r.sources)}</p></article>`).join('');
+  $('#rk-moved tbody').innerHTML=R.moved.map(r=>`<tr><td>${r.was}</td><td>${esc(r.product)}</td><td>${esc(r.country)}</td><td>${esc(r.now)}</td><td>${esc(r.why)}</td></tr>`).join('');
+  $('#rk-out tbody').innerHTML=R.out.map(r=>`<tr><td>${esc(r.product)}</td><td>${esc(r.country)}</td><td>${r.score}</td><td>${esc(r.why)}</td></tr>`).join('');
+  const W={africa:'Africa',all_poor:'All poorer countries'};
+  $('#rk-test tbody').innerHTML=R.test.map(t=>`<tr><td>${W[t.countries]}, ${t.codes=='hs'?'modern':'older'} product codes</td><td>${esc(t.years)}</td><td>${t.booms} of ${t.picks}</td><td>${t.by_chance.toFixed(1)}</td><td>${t.times_chance.toFixed(1)} (${t.low90.toFixed(1)} to ${t.high90.toFixed(1)})</td></tr>`).join('');
+}
+
 function prospects(){
   const rows=D.prospects.rows,top=rows.filter(r=>r.place).sort((a,b)=>a.place-b.place),rest=rows.filter(r=>!r.place);
   if(!top.length){$('#pr-sub').textContent='No reviewed list was found when the site was built.';return}
   const H=D.prospects.history,sum=k=>H.reduce((t,h)=>t+h[k],0),READ={keep:'Stronger case',maybe:'Worth a look'},ndrop=rows.filter(r=>r.verdict=='drop').length,nkeep=top.filter(r=>r.verdict=='keep').length,ncloth=top.filter(r=>/^(6[0-4]|42)/.test(r.hs4)).length,bn=v=>'$'+(v/1e9).toFixed(0)+'B',max=2*Object.keys(top[0].scores).length;
   $('#pr-sub').textContent=`We screened every African country and product in the trade data, kept the ${rows.length} with the most to gain relative to local incomes, and researched each one. ${ndrop} did not hold up. Of the ${top.length} here, ${nkeep} have a stronger case and the rest are worth a look.`;
-  $('#ov-prospects').innerHTML=`<p>The strongest of <a href="#prospects">25 researched prospects</a>: ${top.filter(r=>r.verdict=='keep').map(r=>`${esc(r.product.charAt(0).toLowerCase()+r.product.slice(1))} (${esc(r.country)})`).join('; ')}.</p>`;
+  if(!D.ranking)$('#ov-ranking').innerHTML=`<p>The strongest of <a href="#prospects">25 researched prospects</a>: ${top.filter(r=>r.verdict=='keep').map(r=>`${esc(r.product.charAt(0).toLowerCase()+r.product.slice(1))} (${esc(r.country)})`).join('; ')}.</p>`;
   $('#pr-table tbody').innerHTML=top.map(r=>`<tr><td>${r.place}</td><td><a href="#prospects" data-go="pr-${r.place}">${esc(r.product)}</a></td><td>${esc(r.country)}</td><td>${READ[r.verdict]}</td><td>${musd(r.value)}</td><td>${bn(r.world)}</td><td>${musd(r.headroom)}</td><td>${r.total} of ${max}</td></tr>`).join('');
   $('#pr-how').innerHTML=`<ul><li><strong>Screens.</strong> The country has exported at least $1M of it in each of the last four years, holds under 1% of the world market, has not already more than doubled its share in five years, and the world market is at least $1B. Mines, fuels, basic metals, tobacco, unprocessed bulk crops, and industries that need very large plants or are run by large multinationals are left out.</li><li><strong>Trade figures are for the whole trade heading</strong>, which is often wider than the product named. “Extra exports at target” is what three times today's share (at least 0.1%, at most 1% of the world market) would add each year. The target is our assumption, not a forecast.</li><li><strong>Score.</strong> Desk research gave 0 to 2 points each for market, plausibility, additionality, whether one founder could start it, and strength of evidence. The points are judgements. Nobody in these countries has been interviewed yet, and some claims rest on search summaries because the page would not open. Check a source before relying on it.</li><li><strong>What the list leans on.</strong> ${ncloth} of the ${top.length} are clothing, shoes or bags. Several of those depend on US duty-free access that ends in December 2028.</li><li><strong>Past record.</strong> We ran the same screens as of ${H[0].year} to ${H[H.length-1].year} and checked ten years later. ${pct(sum('pool_takeoffs')/sum('pool'),0)} of what passed took off (doubled its share and added $25M a year). Ordering by size of the prize did no better than chance: the top 25s had ${sum('top25_takeoffs')} take-offs in ${25*H.length} picks, against ${sum('expected_at_random').toFixed(0)} expected at random. The desk research is there to do what the trade data cannot, and it has no track record yet.</li></ul>`;
   $('#pr-cards').innerHTML=top.map(r=>`<article class="card" id="pr-${r.place}"><h3 style="margin-top:0">${r.place}. ${esc(r.product)}, ${esc(r.country)}</h3><div class="meta"><span><b>${READ[r.verdict]}</b></span><span>Score ${r.total} of ${max}</span><span>${Object.entries(r.scores).map(([k,v])=>`${esc(k)} ${v}`).join(' · ')}</span><span>Trade heading ${esc(r.hs4)}, ${esc(r.heading)}: ${musd(r.value)} exported in ${r.year}, ${pct(r.share,2)} of the world (${pct(r.share_l5,2)} five years before)</span></div><p>${esc(r.what_it_is)}</p><p><strong>Why it is not bigger:</strong> ${esc(r.constraint)}</p><p><strong>First cheap test:</strong> ${esc(r.first_step)}</p><p><strong>Main risk:</strong> ${esc(r.main_risk)}</p><p class="note">Sources: ${r.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('; ')}</p></article>`).join('');
@@ -365,7 +405,7 @@ function attempts(){
   window._rows=rows;
 }
 
-const views=['overview','prospects','plans','lessons','checklist','products','literature','chains','attempts','method'];
+const views=['overview','ranking','playbooks','prospects','plans','lessons','checklist','products','literature','chains','attempts','method'];
 function route(){let v=location.hash.slice(1);if(!views.includes(v))v='overview';
   views.forEach(n=>$('#v-'+n).classList.toggle('on',n==v));
   document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+v));tip.style.display='none'}
@@ -386,7 +426,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('attempts.json').then(r=
   $('#cov-table tbody').innerHTML=D.attempt_summary.by_chain.map(c=>`<tr><td>${esc(c.label)}</td><td>${c.n}</td><td>${c.commitments}</td><td>${c.reports}</td><td>${c.searches||'not searched'}</td><td>${c.failed}</td></tr>`).join('');
   [...new Set(A.map(r=>r.country).filter(Boolean))].sort().forEach(v=>$('#f-country').insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`));
   $('#gen-note').textContent=`Plans as of ${D.as_of||'—'}. Trade data through ${Math.max(...D.chains.flatMap(c=>c.years))}.`;
-  overview();prospects();plans();lessons();products();chains();attempts();
+  overview();ranking();prospects();plans();lessons();products();chains();attempts();
 }).catch(err=>{$('#ov-readout-sub').textContent='Could not load the data files: '+err});
 }
 </script>
