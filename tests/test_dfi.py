@@ -3,6 +3,7 @@ import datetime as dt
 import polars as pl
 import pytest
 
+from esf.config import SEEDS_DIR
 from esf.etl import dfi
 
 IFC = {"project_number": "10006", "project_name": "AEF Kabojja", "company_name": "Kabojja School",
@@ -64,10 +65,25 @@ def test_family_rules_match_whole_words_only():
     deals = pl.DataFrame({"source": ["a"] * n, "deal_id": [str(i) for i in range(n)],
                           "project_name": names, "company": [None] * n, "sector": [None] * n,
                           "description": [None] * n})
-    rules = pl.read_csv(dfi.SEEDS_DIR / "dfi_family_rules.csv")
+    rules = pl.read_csv(SEEDS_DIR / "dfi_family_rules.csv")
     hits = dfi.match_families(deals, rules)
     assert set(zip(hits["deal_id"], hits["family"])) == {("0", "nuts"), ("2", "wood"),
-                                                         ("5", "fruit")}
+                                                         ("3", "pulp_to_paper"),
+                                                         ("4", "dairy"), ("5", "fruit")}
+
+
+def test_family_needs_more_than_a_passing_mention():
+    filler = "The company plans to expand its operations and hire more staff. " * 5
+    texts = {"passing": filler + "It also sells rice.",
+             "twice": filler + "It mills rice. The rice is exported.",
+             "short": "Rice milling",
+             "retailer": "Supermarket chain selling rice"}
+    deals = pl.DataFrame({"source": ["a"] * 5, "deal_id": [*texts, "named"],
+                          "project_name": ["P"] * 4 + ["Delta Rice Mill"], "company": [None] * 5,
+                          "description": [*texts.values(), filler]})
+    rules = pl.DataFrame({"family": ["rice"], "pattern": [r"\brice\b"],
+                          "unless": [r"\bsupermarket\b"]})
+    assert set(dfi.match_families(deals, rules)["deal_id"]) == {"twice", "short", "named"}
 
 
 def test_ifc_detail_strips_html_and_handles_empty():

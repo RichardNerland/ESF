@@ -1,15 +1,19 @@
-"""The attempts log (PRD section 9.1): every documented try at an export industry, by source.
+"""The attempts log (PRD section 9.1): documented attempts to build one of the backtest's chains.
 
-v0 inputs
-- DFI deals matched to a pilot family (dfi_deals + dfi_deal_families). A commitment record is
-  written when the deal is financed, before its outcome: timing `ex_ante`, not success-sampled.
+`family` is a chain name from seeds/backtest_chains.csv.
+
+Inputs
+- DFI deals (dfi_deals), matched to chains by keyword (seeds/dfi_family_rules.csv). A commitment
+  record is written when the deal is financed, before its outcome: timing `ex_ante`, not
+  success-sampled.
 - Named operators extracted from reports (known_operators), matched to a family by the same
   keyword rules on their commodity and process text. A report names operators that exist when it
   is written, so they are success-sampled, and timing depends on the report's year.
 
 - Targeted searches for documented attempts (data/raw/agent_attempts/<family>[__<round>].csv, one row per
   attempt per source, each with URL, page and verbatim quote; written by research sub-agents
-  that look for failures first). The search is not success-sampled in the way an operator list
+  that look for failures first). Coverage is uneven: only fruit, nuts and wood have been
+  searched so far, so counts and failure rates cannot be compared across chains. The search is not success-sampled in the way an operator list
   is, but it is not a census either, so `success_sampled` is left null for these rows.
 
 Outputs
@@ -18,6 +22,7 @@ Outputs
   different sources are merged on a normalized name key; `n_sources` and `source_types` then
   give the overlap that capture-recapture (PRD 9.4) needs.
 - episodes: country x family x decade counts.
+- dfi_deal_families: which rule matched which deal.
 
 Claimed vs confirmed. Firms overstate what they do, and the press and case studies often repeat
 them. Each source record gets an evidence class (EVIDENCE): an independent record (an
@@ -41,6 +46,7 @@ from pathlib import Path
 import polars as pl
 
 from esf.backtest import survivorship
+from esf.backtest.outcomes import load_families
 from esf.config import REPO_ROOT, SEEDS_DIR, paths
 from esf.etl.dfi import match_families
 
@@ -99,6 +105,14 @@ enterprises development developments investment investments integrated farm farm
 estates companhia compagnie societe sociedad empresa cooperative cooperativa cooperatives
 association project programme program sector cluster cohort comercio commerce
 e y et des du da do la le los las el
+abattoir slaughterhouse meat meats beef pork poultry pig pigs cattle broilers fish fishing
+fisheries seafood shrimp salmon aquaculture dairy dairies milk cheese vegetable vegetables tomato
+potato pulses coffee cafe tea grain grains flour flours maize wheat malt rice paddy bakery
+biscuit biscuits milling miller millers oil oils oilseed oilseeds edible soy soya sesame
+sunflower sugar sucre azucar azucarera acucar cocoa cacao chocolate tobacco leather tannery
+tanneries tanning shoe shoes footwear cotton coton ginnery ginneries ginning ginners spinning
+yarn textile textiles weaving garment garments apparel clothing pulp paper papers steel iron
+aluminium copper mine mining refinery petroleum rubber tyre tyres food foods
 """
 GENERIC = frozenset(_GENERIC_WORDS.split())
 
@@ -410,8 +424,13 @@ def run() -> dict[str, Path]:
     geo = read("dim_geography")
     resolver = country_resolver(geo,
                                 pl.read_csv(SEEDS_DIR / "country_aliases.csv"))
+    unknown = set(rules["family"]) - set(load_families()["family"])
+    if unknown:
+        raise ValueError(f"dfi_family_rules.csv names no such chain: {sorted(unknown)}")
+    deals = read("dfi_deals")
+    deal_families = match_families(deals, rules)
     sources = pl.concat([
-        dfi_sources(read("dfi_deals"), read("dfi_deal_families"), resolver),
+        dfi_sources(deals, deal_families, resolver),
         operator_sources(read("known_operators"), read("report_documents"), rules),
         *(search_sources(pl.read_csv(f, infer_schema_length=0), f.stem)
           for f in sorted((paths().raw / "agent_attempts").glob("*.csv"))),
@@ -423,10 +442,11 @@ def run() -> dict[str, Path]:
     keyed, attempts = build_attempts(sources, place_words(geo))
     episodes = build_episodes(attempts)
     strata = survivorship.estimate(attempts, dict(geo.select("iso3", "region_name").iter_rows()))
-    report = REPO_ROOT / "reports" / "backtest_survivorship_pilot.csv"
+    report = REPO_ROOT / "reports" / "backtest_survivorship.csv"
     strata.with_columns(pl.col("n_hat", "n_hat_se", "detection_weight").round(2)).write_csv(report)
     out = {"survivorship_report": report}
-    for table, df in (("backtest_attempt_sources", keyed), ("backtest_attempts", attempts),
+    for table, df in (("dfi_deal_families", deal_families),
+                      ("backtest_attempt_sources", keyed), ("backtest_attempts", attempts),
                       ("backtest_episodes", episodes), ("backtest_survivorship", strata)):
         dest = pq / table / "data.parquet"
         dest.parent.mkdir(parents=True, exist_ok=True)
