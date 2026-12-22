@@ -239,6 +239,28 @@ def fetch_all_hs6(fetch: Fetcher, years: list[int], reporter_codes: list[int],
     return pl.concat(frames) if frames else pl.DataFrame(schema=SCHEMA)
 
 
+def run_targeted(hs6: list[str], years: list[int], african_partner_codes: list[int],
+                 table: str, refresh: bool = False) -> Path:
+    """A small extra pull for a few HS6 codes over more years (all reporters' exports to World
+    plus mirror imports from African partners), written to its own table so the main
+    comtrade_hs6 pull is untouched. Used for price reconciliation of older report prices."""
+    fetch, uses_key = make_fetcher(refresh)
+    cfg = settings()["comtrade"]
+    log.info("Comtrade targeted pull -> %s: %d HS6 codes, years %s", table, len(hs6), years)
+    groups = [years[i:i + 12] for i in range(0, len(years), 12)]  # API: <= 12 periods per call
+    frames = []
+    for ys in groups:
+        frames.append(fetch_reported(fetch, hs6, ys, uses_key, cfg["cmd_batch_size"]))
+        frames.append(fetch_mirror(fetch, hs6, ys, african_partner_codes, uses_key))
+    df = pl.concat(frames).unique(
+        ["query_kind", "flow", "year", "reporter_code", "partner_code", "hs6"], keep="first")
+    dest = paths().parquet / table / "data.parquet"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    df.write_parquet(dest)
+    log.info("Comtrade -> %s (%d rows)", dest, df.height)
+    return dest
+
+
 def resolve_scope(cfg: dict) -> str:
     scope = cfg["scope"]
     if scope == "auto":

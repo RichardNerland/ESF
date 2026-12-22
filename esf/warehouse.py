@@ -27,7 +27,11 @@ TABLES = {
     "report_documents": "report_documents/*.parquet",
     "extracted_benchmarks": "extracted_benchmarks/*.parquet",
     "benchmark_rejects": "benchmark_rejects/*.parquet",
+    "known_operators": "known_operators/*.parquet",
+    "known_operator_rejects": "known_operator_rejects/*.parquet",
+    "branch_additionality": "branch_additionality/*.parquet",
     "benchmark_aliases": "benchmark_aliases/*.parquet",
+    "price_reconciliation": "price_reconciliation/*.parquet",
 }
 
 EXTRA_VIEWS = {
