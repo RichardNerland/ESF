@@ -1,13 +1,13 @@
-"""Static Atlas-style site for the backtest pilot (PRD section 9.7), v0.
+"""The ESF evidence site (PRD section 9.7): backtest findings across all products and chains, the
+attempts log, the scoping checklist, and checks of the team's current plans, in one static page.
 
-One page per pilot family plus an index, generated from the backtest Parquet tables into
-data/site/. Plain HTML + inline SVG + a few lines of JS for hover; no build step, no
-dependencies. Each family page:
-  - headline counts (attempts, ended in failure, booms, estimated unseen attempts);
-  - "who boomed": world share of the family's upgraded exports for the top boomers, by year;
-  - "what predicted it": boom rate lift for each a-priori screen (PRD 9.5 calibration);
-  - the attempts log, each attempt with its screens at start_year - 1 and the +10y outcome.
-Quotes are not shown: the site only links each attempt's sources.
+Python assembles everything into data/site/data.json (summary tables, chain series, plans) and
+data/site/attempts.json (the attempts log); data/site/index.html is the page template
+(esf/backtest/site_template.html) that renders them. No build step and no dependencies.
+
+Plans, lessons and their wording come only from data/plans.yaml (gitignored): the repository is
+public, the plans are not. Without that file the site has no plans or lessons views.
+Quotes are never shown: the site shows each attempt's source types, not its text.
 """
 
 from __future__ import annotations
@@ -15,293 +15,337 @@ from __future__ import annotations
 import html
 import json
 import logging
+import math
+import re
+import shutil
 from pathlib import Path
 
 import polars as pl
+import yaml
 
-from esf.backtest.outcomes import load_families
-from esf.config import paths, settings
+from esf.backtest import plans as P
+from esf.backtest import prospects
+from esf.backtest.all_products import CHAIN_LABELS
+from esf.backtest.attempts import FAILED
+from esf.backtest.screens import SCREENS
+from esf.config import REPO_ROOT, paths, settings
 
 log = logging.getLogger(__name__)
 
-SERIES = ["--series-1", "--series-2", "--series-3", "--series-4"]
-FAILED = ("discontinued", "cancelled", "closed", "never_built")
-
-CSS = """
-.viz-root { color-scheme: light; --surface-1:#ffffff; --surface-2:#f6f6f4; --text-primary:#191919;
-  --text-secondary:#666666; --grid:#e4e4e4; --series-1:#257de0; --series-2:#f47230;
-  --series-3:#00b894; --series-4:#f2a600; --ref:#999999; }
-@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .viz-root {
-  color-scheme: dark; --surface-1:#191919; --surface-2:#222222; --text-primary:#efefef;
-  --text-secondary:#9c9c9c; --grid:#333333; --series-1:#338ced; --series-2:#e76624;
-  --series-3:#00a888; --series-4:#d28e05; --ref:#777777; } }
-body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-.viz-root { background:var(--surface-1); color:var(--text-primary); min-height:100vh; }
-main { max-width:1040px; margin:0 auto; padding:32px 24px 64px; }
-h1 { font-size:28px; margin:0 0 4px; } h2 { font-size:19px; margin:40px 0 4px; }
-h3 { font-size:15px; margin:20px 0 4px; font-weight:600; }
-.sub, .note { color:var(--text-secondary); } .note { font-size:13px; }
-nav a { margin-right:16px; color:var(--text-primary); }
-.tiles { display:flex; gap:16px; flex-wrap:wrap; margin:24px 0; }
-.tile { background:var(--surface-2); border-radius:8px; padding:14px 18px; min-width:160px; }
-.tile b { display:block; font-size:28px; font-variant-numeric:tabular-nums; }
-.tile span { color:var(--text-secondary); font-size:13px; }
-svg text { fill:var(--text-secondary); font-size:12px; }
-svg .lbl { fill:var(--text-primary); }
-.legend { display:flex; gap:16px; font-size:13px; margin:8px 0; }
-.legend i { display:inline-block; width:12px; height:3px; margin-right:6px; vertical-align:middle; }
-.tip { position:absolute; pointer-events:none; background:var(--surface-1); color:var(--text-primary);
-  border:1px solid var(--grid); border-radius:6px; padding:6px 10px; font-size:13px; display:none;
-  box-shadow:0 2px 8px rgba(0,0,0,.12); }
-table { border-collapse:collapse; width:100%; font-size:13px; font-variant-numeric:tabular-nums; }
-th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--grid); vertical-align:top; }
-th { color:var(--text-secondary); font-weight:600; cursor:pointer; }
-.chart { position:relative; }
-"""
-
-TIP_JS = """
-document.querySelectorAll('.chart').forEach(function (box) {
-  var tip = box.querySelector('.tip'), data = JSON.parse(box.dataset.points || 'null');
-  box.querySelectorAll('[data-tip]').forEach(function (el) {
-    el.addEventListener('mousemove', function (e) { show(e, el.dataset.tip); });
-    el.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
-  });
-  var hit = box.querySelector('.hit'); if (!hit || !data) return;
-  var cross = box.querySelector('.cross');
-  hit.addEventListener('mousemove', function (e) {
-    var r = hit.getBoundingClientRect(), f = (e.clientX - r.left) / r.width;
-    var i = Math.max(0, Math.min(data.years.length - 1, Math.round(f * (data.years.length - 1))));
-    var x = data.x0 + i * data.dx; cross.setAttribute('x1', x); cross.setAttribute('x2', x);
-    cross.style.display = '';
-    show(e, '<b>' + data.years[i] + '</b><br>' + data.series.map(function (s) {
-      return s.name + ': ' + s.values[i].toFixed(1) + '%'; }).join('<br>'));
-  });
-  hit.addEventListener('mouseleave', function () { tip.style.display = 'none'; cross.style.display = 'none'; });
-  function show(e, text) {
-    var r = box.getBoundingClientRect(); tip.innerHTML = text; tip.style.display = 'block';
-    tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px';
-  }
-});
-document.querySelectorAll('table.sortable th').forEach(function (th, col) {
-  th.addEventListener('click', function () {
-    var tb = th.closest('table').tBodies[0], rows = Array.from(tb.rows), asc = th.dataset.asc !== '1';
-    rows.sort(function (a, b) {
-      var x = a.cells[col].dataset.v || a.cells[col].textContent, y = b.cells[col].dataset.v || b.cells[col].textContent;
-      var nx = parseFloat(x), ny = parseFloat(y);
-      var c = (!isNaN(nx) && !isNaN(ny)) ? nx - ny : x.localeCompare(y);
-      return asc ? c : -c; });
-    th.dataset.asc = asc ? '1' : '0'; rows.forEach(function (r) { tb.appendChild(r); });
-  });
-});
-"""
+TEMPLATE = Path(__file__).with_name("site_template.html")
+RAW_LIFT_MATTERS = 1.5    # ask for supply evidence where a raw base raised the odds this much
+SCREEN_LABELS = {"feedstock": "Raw-material exporter", "nascent": "Already exports a little",
+                 "peers": "Regional peers export it", "related": "Highly related (Atlas)"}
 
 
-def esc(v) -> str:
-    return html.escape("" if v is None else str(v))
+def md_to_html(md: str) -> str:
+    """The small Markdown subset our docs use: #/## headings, '- ' bullets (with continuation
+    lines), paragraphs, simple tables, **bold**, *italic* and `code`. Text is escaped first."""
+    out, para, items, table = [], [], [], []
+
+    def inline(t: str) -> str:
+        t = html.escape(t, quote=False)
+        t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+        t = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", t)
+        return re.sub(r"`(.+?)`", r"<code>\1</code>", t)
+
+    def flush():
+        if table:
+            head, *body = [[inline(c.strip()) for c in r.strip("|").split("|")] for r in table
+                           if not re.fullmatch(r"[|\s:-]+", r)]
+            out.append('<div class="scroll"><table class="stack"><thead><tr>'
+                       + "".join(f"<th>{c}</th>" for c in head) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
+                                 for r in body) + "</tbody></table></div>")
+            table.clear()
+        if para:
+            out.append(f"<p>{inline(' '.join(para))}</p>")
+            para.clear()
+        if items:
+            out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>")
+            items.clear()
+
+    for line in md.splitlines():
+        s = line.strip()
+        if not s:
+            flush()
+        elif s.startswith("|"):
+            if para or items:
+                flush()
+            table.append(s)
+        elif s.startswith("## "):
+            flush()
+            out.append(f"<h3>{inline(s[3:])}</h3>")
+        elif s.startswith("# "):
+            flush()
+        elif s.startswith("- "):
+            if para:
+                flush()
+            items.append(s[2:])
+        elif items and line.startswith("  "):
+            items[-1] += " " + s
+        else:
+            para.append(s)
+    flush()
+    return "\n".join(out)
 
 
-def nice_ticks(v: float) -> list[float]:
-    """Gridline values 0..top: a round tick (1, 2, 2.5 or 5 x 10^k) about v/5, top the first
-    tick at or above v. Four to six lines, and the top hugs the data."""
-    v = v if v > 0 else 1.0
-    tick = next(s * m for m in (0.001, 0.01, 0.1, 1, 10, 100, 1000)
-                for s in (1, 2, 2.5, 5) if s * m >= v / 5)
-    n = max(1, -(-round(v / tick, 9) // 1))
-    return [tick * i for i in range(int(n) + 1)]
+def plan_questions(res: dict, cfg: dict) -> list[dict]:
+    """What the backtest says to check next for one plan: [{text, ref}] (ref = checklist
+    section). General rules on the plan's screens, its chain's history and its attempts."""
+    p, a, q = res["plan"], res["attempts"], []
+    if p["kind"] == "non_trade":
+        q.append({"text": "Not a traded good, so the trade screens do not apply. Test buyer "
+                          "demand and verification directly, and name who has tried it before.",
+                  "ref": 7})
+    else:
+        s = res["screens"]
+        share, nmin = s["target_share"], cfg["nascent_min"]
+        recent = [r["export_value"] for r in s["target_series"][-6:]]
+        if s["flags"]["nascent"]:
+            q.append({"text": "It already exports a little. Ask those exporters, and separately "
+                              "their buyers and suppliers, what stops them exporting more.",
+                      "ref": 5})
+        elif share < nmin:
+            q.append({"text": f"Exports are {share * 100:.3f}% of world trade in these codes, "
+                              f"below the {nmin * 100:.2f}% where the nascent signal starts. "
+                              "Find who exports today, and why not more.", "ref": 1})
+        if recent and recent[0] > 0:
+            q.append({"text": f"Exports in these codes went from ${recent[0] / 1e6:.1f}M to "
+                              f"${recent[-1] / 1e6:.1f}M over the last five years. Check how "
+                              "much of that is your product.", "ref": 1})
+        raw, big = res["evidence"], res["evidence_big"]
+        lift = raw["lift"]["feedstock"]
+        if not s["flags"]["feedstock"] and lift is not None and lift >= RAW_LIFT_MATTERS:
+            q.append({"text": "No raw-material base shows in trade data. In this chain, "
+                              f"countries with one boomed at {lift:.1f} times the base rate. "
+                              "Show the supply exists at the volume needed (harvests, named "
+                              "suppliers).", "ref": 2})
+        if big["n_if_passed"]["feedstock"] and big["rate_if_passed"]["feedstock"] == 0:
+            q.append({"text": f"None of the {big['n_if_passed']['feedstock']} past country-years "
+                              "with a raw-material base in this chain reached 1% of world trade "
+                              "and tripled its share within 10 years. Size the case to growth, "
+                              "not a world-share jump.", "ref": 7})
+        if p.get("code_note"):
+            q.append({"text": p["code_note"], "ref": 1})
+    if a["n_failed"]:
+        q.append({"text": f"{a['n_failed']} documented failure(s) in this country and chain. "
+                          "The pitch should say why this attempt is different.", "ref": 6})
+    if a["n_claimed"]:
+        q.append({"text": f"{a['n_claimed']} of {a['n']} logged attempts here rest on claims "
+                          "only. Confirm key firms with people outside their management.",
+                  "ref": 4})
+    q.append({"text": "Who will run the plant, and has it run a season without support?",
+              "ref": 5})
+    return q
 
 
-def nice_max(v: float) -> float:
-    return nice_ticks(v)[-1]
+def chain_blocks(t: dict) -> list[dict]:
+    """One block per chain, in CHAIN_LABELS (HS) order: who boomed in the processed product
+    (either definition, hubs excluded), the five highest world-share series among them, the
+    lift of each screen, and the reverse test."""
+    up = lambda df: df.filter((pl.col("role") == "upgraded") & ~pl.col("iso3").is_in(t["hubs"]))
+    booms = up(t["outcomes"]).group_by("family", "iso3").agg(
+        pl.col("boom_t10").fill_null(False).any().alias("big"),
+        pl.col("grow_t10").fill_null(False).any().alias("growth"),
+    ).filter(pl.col("big") | pl.col("growth"))
+    exports = up(t["exports"])
+    ranked = booms.join(exports.group_by("family", "iso3").agg(pl.col("world_share").max()
+                                                               .alias("peak")),
+                        on=["family", "iso3"]).sort("peak", "iso3", descending=[True, False])
+    years = sorted(exports["year"].unique().to_list())
+    share = {(f, i, y): v for f, i, y, v in exports.join(booms, on=["family", "iso3"])
+             .select("family", "iso3", "year", "world_share").iter_rows()}
+    cal = t["calibration"].filter((pl.col("horizon") == 10) & (pl.col("value") == "True"))
+    lifts: dict[tuple, list] = {}
+    for r in cal.iter_rows(named=True):
+        lifts.setdefault((r["family"], r["definition"]), []).append(
+            {"screen": r["screen"], "lift": r["lift"], "rate": r["boom_rate"],
+             "base": r["base_rate"], "n": r["n_country_years"], "booms": r["n_booms"]})
+    name = lambda iso3: t["names"].get(iso3, iso3)
+    out = []
+    for fam, label in CHAIN_LABELS.items():
+        rows = ranked.filter(pl.col("family") == fam).to_dicts()
+        out.append({
+            "family": fam, "label": label, "years": years,
+            "series": [{"iso3": r["iso3"], "name": name(r["iso3"]),
+                        "values": [share.get((fam, r["iso3"], y), 0.0) for y in years]}
+                       for r in rows[:5]],
+            "booms": [{"iso3": r["iso3"], "name": name(r["iso3"]), "big": r["big"],
+                       "growth": r["growth"]} for r in rows],
+            "lifts": {d: sorted(lifts[(fam, d)], key=lambda r: SCREENS.index(r["screen"]))
+                      for d in ("growth", "big")},
+            "reverse": t["reverse"].filter((pl.col("family") == fam) & pl.col("value")
+                                           & (pl.col("horizon") == 10)).to_dicts()})
+    return out
 
 
-def line_chart(years: list[int], series: list[tuple[str, list[float]]], title: str) -> str:
-    """World-share lines (values in %), direct end labels, legend, crosshair tooltip."""
-    w, h, left, right, top, bottom = 960, 300, 48, 120, 12, 28
-    pw, ph = w - left - right, h - top - bottom
-    ymax = nice_max(max((max(v) for _, v in series), default=1.0) or 1.0)
-
-    dx = pw / max(len(years) - 1, 1)
-    x = lambda i: left + i * dx
-    y = lambda v: top + ph - v / ymax * ph
-    parts = [f'<svg viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="{esc(title)}">']
-    for v in nice_ticks(ymax):
-        parts.append(f'<line x1="{left}" x2="{left + pw}" y1="{y(v):.1f}" y2="{y(v):.1f}" '
-                     f'stroke="var(--grid)" stroke-width="1"/>'
-                     f'<text x="{left - 8}" y="{y(v) + 4:.1f}" text-anchor="end">{v:g}%</text>')
-    for i, yr in enumerate(years):
-        if yr % 5 == 0:
-            parts.append(f'<text x="{x(i):.1f}" y="{h - 8}" text-anchor="middle">{yr}</text>')
-    ends = []
-    for k, (name, vals) in enumerate(series):
-        pts = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(vals))
-        parts.append(f'<polyline points="{pts}" fill="none" stroke="var({SERIES[k]})" '
-                     f'stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')
-        ends.append([y(vals[-1]), name])
-    ends.sort()
-    for i in range(1, len(ends)):                  # keep end labels at least 14px apart
-        ends[i][0] = max(ends[i][0], ends[i - 1][0] + 14)
-    for ly, name in ends:
-        parts.append(f'<text class="lbl" x="{left + pw + 8}" y="{ly + 4:.1f}">{esc(name)}</text>')
-    parts.append(f'<line class="cross" x1="0" x2="0" y1="{top}" y2="{top + ph}" '
-                 f'stroke="var(--ref)" stroke-width="1" style="display:none"/>')
-    parts.append(f'<rect class="hit" x="{left}" y="{top}" width="{pw}" height="{ph}" '
-                 f'fill="transparent"/></svg>')
-    points = {"years": years, "x0": left, "dx": dx,
-              "series": [{"name": n, "values": v} for n, v in series]}
-    legend = "".join(f'<span><i style="background:var({SERIES[k]})"></i>{esc(n)}</span>'
-                     for k, (n, _) in enumerate(series))
-    return (f'<div class="legend">{legend}</div><div class="chart" data-points="'
-            f'{esc(json.dumps(points))}">{"".join(parts)}<div class="tip"></div></div>')
+def attempt_coverage(attempts: pl.DataFrame) -> list[dict]:
+    """Attempts per chain (HS order) by the kind of source that found them: how much of the log
+    rests on each, and where the failures come from."""
+    has = lambda kind: pl.col("source_types").str.contains(kind).sum().cast(pl.Int64)
+    n = {r["family"]: r for r in attempts.group_by("family").agg(
+        pl.len().alias("n"), has("dfi_commitment").alias("commitments"),
+        has("report_operator").alias("reports"), has("search_").alias("searches"),
+        pl.col("ended").is_in(FAILED).sum().cast(pl.Int64).alias("failed")).to_dicts()}
+    none = {"n": 0, "commitments": 0, "reports": 0, "searches": 0, "failed": 0}
+    return [{**none, **n.get(f, {}), "family": f, "label": label}
+            for f, label in CHAIN_LABELS.items()]
 
 
-def lift_bars(rows: list[dict]) -> str:
-    """Horizontal bars: boom-rate lift per screen, reference line at 1 (the base rate)."""
-    w, bar, gap, left = 960, 22, 14, 260
-    h = len(rows) * (bar + gap) + 30
-    vmax = nice_max(max([r["lift"] or 0 for r in rows] + [2]))
-    sx = lambda v: left + v / vmax * (w - left - 80)
-    parts = [f'<svg viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="Boom-rate lift">']
-    for i, r in enumerate(rows):
-        yy = i * (bar + gap) + 8
-        lift = r["lift"] or 0
-        tip = (f'{esc(r["label"])}<br>boom rate {r["boom_rate"] * 100:.1f}% vs base '
-               f'{r["base_rate"] * 100:.1f}%<br>{r["n_booms"]} booms in '
-               f'{r["n_country_years"]} country-years')
-        parts.append(f'<text class="lbl" x="{left - 10}" y="{yy + 15}" text-anchor="end">'
-                     f'{esc(r["label"])}</text>')
-        parts.append(f'<rect x="{left}" y="{yy}" width="{max(sx(lift) - left, 1):.1f}" '
-                     f'height="{bar}" rx="4" fill="var(--series-1)" data-tip="{esc(tip)}"/>')
-        parts.append(f'<text x="{sx(lift) + 6:.1f}" y="{yy + 15}">{lift:.1f}×</text>')
-    parts.append(f'<line x1="{sx(1):.1f}" x2="{sx(1):.1f}" y1="0" y2="{h - 22}" '
-                 f'stroke="var(--ref)" stroke-dasharray="4 3"/>'
-                 f'<text x="{sx(1):.1f}" y="{h - 6}" text-anchor="middle">base rate</text></svg>')
-    return f'<div class="chart">{"".join(parts)}<div class="tip"></div></div>'
+def all_products(reports: Path, horizon: int = 10) -> dict:
+    """Summary tables from the all-products backtest (esf/backtest/all_products.py)."""
+    rd = lambda name: pl.read_csv(reports / name)
+    at = lambda d, definition="growth": d.filter((pl.col("definition") == definition)
+                                                  & (pl.col("horizon") == horizon))
+    sec = at(rd("backtest_all_products_by_section.csv")).filter(
+        pl.col("screen").is_in(["nascent", "related", "peers"]) & (pl.col("value") == "True"))
+    n_all = at(rd("backtest_all_products_by_section.csv")).filter(
+        pl.col("screen") == "nascent").group_by("section").agg(
+        pl.col("n_country_years").sum().alias("n"), pl.col("n_booms").sum().alias("booms"),
+        pl.col("base_rate").first().alias("base"))
+    sections = []
+    for r in n_all.sort("section").iter_rows(named=True):
+        lifts = {x["screen"]: x["lift"] for x in sec.filter(pl.col("section") == r["section"])
+                 .iter_rows(named=True)}
+        rates = {x["screen"]: x["boom_rate"] for x in sec.filter(pl.col("section") == r["section"])
+                 .iter_rows(named=True)}
+        sections.append({**r, "lift": lifts, "rate": rates})
+    bands = at(rd("backtest_all_products_share_bands.csv"))
+    chains = at(rd("backtest_chains_calibration.csv"), "big").filter(
+        (pl.col("screen") == "feedstock") & (pl.col("value") == "True"))
+    grow = at(rd("backtest_chains_calibration.csv")).filter(
+        (pl.col("screen") == "feedstock") & (pl.col("value") == "True"))
+    rev = at(rd("backtest_chains_reverse.csv")).filter(pl.col("value"))
+    nas = dict(at(rd("backtest_chains_calibration.csv")).filter(
+        (pl.col("screen") == "nascent") & (pl.col("value") == "True"))
+        .select("family", "lift").iter_rows())
+    g = {r["family"]: r for r in grow.iter_rows(named=True)}
+    v = {r["family"]: r for r in rev.iter_rows(named=True)}
+    return {
+        "sections": sections,
+        "nascent_related": at(rd("backtest_all_products_nascent_related.csv")).to_dicts(),
+        "bands": bands.to_dicts(),
+        "chains": [{"family": r["family"], "label": CHAIN_LABELS[r["family"]],
+                    "big_lift": r["lift"], "big_n": r["n_country_years"],
+                    "big_booms": r["n_booms"],
+                    "growth_lift": g.get(r["family"], {}).get("lift"),
+                    "nascent_growth_lift": nas.get(r["family"]),
+                    "reverse_lift": v.get(r["family"], {}).get("lift")}
+                   for r in chains.sort(pl.col("family").cast(pl.Enum(list(CHAIN_LABELS))))
+                   .iter_rows(named=True)]}
 
 
-def page(title: str, body: str, families: list[str]) -> str:
-    nav = '<a href="index.html">Overview</a>' + "".join(
-        f'<a href="{f}.html">{f.title()}</a>' for f in families)
-    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{esc(title)}</title><style>{CSS}</style></head>'
-            f'<body class="viz-root"><main><nav>{nav}</nav>{body}</main>'
-            f'<script>{TIP_JS}</script></body></html>')
+def prospects_block(reports: Path, reviews: Path, cfg: dict) -> dict:
+    """The long list and past record from the reports, and the reviewed list if there is one."""
+    longlist = pl.read_csv(reports / "prospects_longlist.csv", schema_overrides={"hs4": pl.Utf8})
+    if not reviews.exists():
+        log.warning("site: no %s, so no prospects view", reviews)
+    return {"history": pl.read_csv(reports / "prospects_history.csv").to_dicts(),
+            "rows": prospects.best(longlist, reviews, cfg) if reviews.exists() else []}
 
 
-SCREEN_LABELS = {"feedstock": "Raw-material exporter (≥1% of world)",
-                 "nascent": "Already exports a little (0.05–1%)",
-                 "peers": "Regional peers hold ≥5%"}
+def ranking_block(reports: Path, path: Path) -> dict | None:
+    """The reviewed ranking (private, gitignored) with the held-back test of the model."""
+    if not path.exists():
+        log.warning("site: no %s, so no ranking view", path)
+        return None
+    doc = yaml.safe_load(path.read_text())
+    places = [r["place"] for r in doc["rows"]]
+    if places != list(range(1, len(places) + 1)):
+        raise ValueError(f"{path}: places must run 1, 2, 3 in order, got {places}")
+    return {**doc, "test": pl.read_csv(reports / "booms_heldback_test.csv").to_dicts()}
 
 
-def family_page(family: str, t: dict[str, pl.DataFrame]) -> str:
-    att = t["attempts"].filter(pl.col("family") == family)
-    n_failed = att.filter(pl.col("ended").is_in(FAILED)).height
-    booms = t["booms"].filter((pl.col("family") == family) & (pl.col("role") != "raw")
-                              & ~pl.col("iso3").is_in(t["hubs"]))
-    big, grew = booms.filter(pl.col("boom_t10")), booms.filter(pl.col("grow_t10"))
-    since = t["first_year"][family]
-    surv = t["survivorship"].filter(pl.col("family") == family)
-    unseen = (surv.filter(pl.col("estimable"))
-                  .select((pl.col("n_hat") - pl.col("observed")).sum()).item() or 0)
-    big_lbl = f"countries with a big export boom since {since} (≥1% of world within 10y)"
-    grow_lbl = f"countries with a growth boom since {since} (2× share, ≥$100M, within 10y)"
-    unseen_lbl = "attempts no list recorded (rough capture–recapture estimate, wide error)"
-    tiles = [(big.height, big_lbl), (grew.height, grow_lbl)]
-    if att.height:
-        tiles = [(att.height, "documented attempts"), (n_failed, "ended in failure"), *tiles,
-                 (f"≥{unseen:.0f}", unseen_lbl)]
-    body = [(f'<h1>{family.title()}</h1><p class="sub">Who tried to build an export industry, '
-            f'what the a-priori screens said at the time, and what happened.</p>'),
-            '<div class="tiles">' + "".join(f'<div class="tile"><b>{esc(v)}</b><span>{esc(k)}'
-                                            f'</span></div>' for v, k in tiles) + "</div>"]
-    # who boomed
-    fam = t["family_exports"].filter((pl.col("family") == family) & (pl.col("role") != "raw"))
-    shares = fam.group_by("iso3", "year").agg(pl.col("world_share").sum()).sort("year")
-    top = (booms.join(shares.group_by("iso3").agg(pl.col("world_share").max().alias("peak")),
-                      on="iso3").sort("peak", descending=True)["iso3"].unique(maintain_order=True)
-           .head(4).to_list())
-    years = sorted(shares["year"].unique().to_list())
-    if top:
-        series = []
-        for iso3 in top:
-            s = dict(shares.filter(pl.col("iso3") == iso3).select("year", "world_share").iter_rows())
-            series.append((t["names"].get(iso3, iso3), [100 * s.get(yr, 0.0) for yr in years]))
-        body.append('<h2>Who boomed</h2><p class="note">World share of the family\'s processed '
-                    f'exports ({t["classification"][family].upper()}), for the largest booming '
-                    'countries (either definition).</p>')
-        body.append(line_chart(years, series, f"{family} world share"))
-    # what predicted it
-    cal = t["calibration"].filter((pl.col("family") == family) & (pl.col("value") == "True")
-                                  & (pl.col("horizon") == 10))
-    role = "upgraded" if (cal["role"] == "upgraded").any() else cal["role"].first()
-    cal = cal.filter(pl.col("role") == role)
-    if cal.height:
-        body.append('<h2>What the screens predicted</h2><p class="note">Boom rate within 10 '
-                    'years among country-years that passed each screen, relative to all '
-                    'country-years not yet big. Base years overlap, so counts overstate the '
-                    f'independent evidence. Trade data starts in {since}, so base years run '
-                    f'from {since} to 10 years before the latest data.</p>')
-        for definition, title in (("big", "Big boom: ≥1% of world exports and ≥3× its share"),
-                                  ("growth", "Growth boom: ≥2× its share and ≥$100M")):
-            rows = [{**r, "label": SCREEN_LABELS.get(r["screen"], r["screen"])}
-                    for r in cal.filter(pl.col("definition") == definition)
-                                .unique("screen", maintain_order=True).iter_rows(named=True)]
-            if rows:
-                body.append(f'<h3>{esc(title)}</h3>')
-                body.append(lift_bars(rows))
-    # attempts
-    sc = t["attempt_screens"].filter(pl.col("family") == family)
-    sc = sc.group_by("attempt_id").agg(pl.col("n_screens").max(), pl.col("boom_t10").any(),
-                                       pl.col("grow_t10").any())
-    att = att.join(sc, on="attempt_id", how="left").sort("start_year", nulls_last=True)
-    head = ["Attempt", "Country", "Start", "Stage reached", "Ended", "Screens passed (t−1)",
-            "Big boom by +10y", "Growth boom by +10y", "Sources"]
-    trs = []
-    for r in att.iter_rows(named=True):
-        yn = {True: "yes", False: "no", None: "—"}
-        trs.append("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in [
-            r["company"], t["names"].get(r["country_iso3"], r["country_iso3"]), r["start_year"],
-            r["stage_reached"], r["ended"] or "", "" if r["n_screens"] is None else r["n_screens"],
-            yn[r["boom_t10"]], yn[r["grow_t10"]], r["source_types"]]) + "</tr>")
-    if att.height == 0:
-        body.append('<h2>The attempts log</h2><p class="note">Attempts are logged under the '
-                    'broader family (cashew attempts sit under Nuts), whose HS92 series covers '
-                    'the years before 2012.</p>')
-        return "".join(body)
-    body.append(f'<h2>The attempts log</h2><p class="note">{att.height} attempts from DFI '
-                'commitment lists, operators named in reports, and targeted searches. Click a '
-                'column to sort.</p><table class="sortable"><thead><tr>'
-                + "".join(f"<th>{h}</th>" for h in head) + "</tr></thead><tbody>"
-                + "".join(trs) + "</tbody></table>")
-    return "".join(body)
+def attempts_rows(attempts: pl.DataFrame, names: dict[str, str]) -> list[dict]:
+    return [{"family": r["family"], "chain": CHAIN_LABELS[r["family"]],
+             "country": names.get(r["country_iso3"], r["country_iso3"]),
+             "iso3": r["country_iso3"], "company": r["company"], "start": r["start_year"],
+             "stage": r["stage_reached"], "confirmed": r["stage_confirmed"],
+             "basis": r["stage_basis"], "ended": r["ended"], "ended_year": r["ended_year"],
+             "conflict": r["outcome_conflict"], "sources": r["source_types"],
+             "n_sources": r["n_sources"]}
+            for r in attempts.sort("family", "country_iso3", "start_year",
+                                   nulls_last=True).iter_rows(named=True)]
+
+
+def _clean(o):
+    """JSON-safe: floats rounded, NaN -> None."""
+    if isinstance(o, float):
+        return None if math.isnan(o) else round(o, 6)
+    if isinstance(o, dict):
+        return {str(k): _clean(v) for k, v in o.items()}
+    if isinstance(o, list | tuple):
+        return [_clean(v) for v in o]
+    return o
 
 
 def run() -> Path:
-    pq = paths().parquet
+    pq, data_dir = paths().parquet, paths().data
     read = lambda name: pl.read_parquet(pq / name / "*.parquet")
-    booms = (read("backtest_outcomes")
-             .group_by("iso3", "family", "role")
-             .agg(pl.col("boom_t10").fill_null(False).any(), pl.col("grow_t10").fill_null(False).any())
-             .filter(pl.col("boom_t10") | pl.col("grow_t10")))
-    fam_x = read("backtest_family_exports")
-    seed = load_families().unique("family")
-    t = {"attempts": read("backtest_attempts"), "survivorship": read("backtest_survivorship"),
-         "calibration": read("backtest_calibration"), "attempt_screens":
-         read("backtest_attempt_screens"), "family_exports": fam_x,
-         "booms": booms, "hubs": settings()["backtest"]["re_export_hubs"],
-         "first_year": dict(fam_x.group_by("family").agg(pl.col("year").min()).iter_rows()),
-         "classification": dict(seed.select("family", "classification").iter_rows()),
-         "names": dict(read("dim_geography").select("iso3", "short_name").iter_rows())}
-    families = sorted(t["calibration"]["family"].unique().to_list())
-    out = paths().data / "site"
+    bt = settings()["backtest"]
+    cfg = {**bt["boom"], **bt["screens"]}
+    hubs = bt["re_export_hubs"]
+    geo = read("dim_geography")
+    names = dict(geo.select("iso3", "short_name").iter_rows())
+    region_of = dict(geo.select("iso3", "region_name").iter_rows())
+    chain_cal = read("backtest_chain_calibration")
+    t = {"outcomes": read("backtest_chain_outcomes"), "exports": read("backtest_chain_exports"),
+         "calibration": chain_cal.filter(pl.col("screen").is_in(SCREENS)),
+         "reverse": pl.read_csv(REPO_ROOT / "reports" / "backtest_chains_reverse.csv"),
+         "names": names, "hubs": hubs}
+    attempts, surv = read("backtest_attempts"), read("backtest_survivorship")
+
+    data = {
+        "screens": SCREENS, "screen_labels": SCREEN_LABELS, "cfg": cfg,
+        "chains": chain_blocks(t),
+        "attempt_summary": {
+            "n": attempts.height, "n_failed": int(attempts["ended"].is_in(FAILED).sum()),
+            "n_claimed": int((attempts["stage_basis"] == "claimed").sum()),
+            "n_conflict": int(attempts["outcome_conflict"].sum()),
+            "n_multi": int((attempts["n_sources"] > 1).sum()),
+            "by_chain": attempt_coverage(attempts)},
+        "survivorship": surv.filter(pl.col("estimable")).select(
+            "family", "region", "decade", "n_a", "n_b", "m", "observed", "n_hat", "n_hat_se"
+        ).to_dicts(),
+        "checklist_html": md_to_html((REPO_ROOT / "docs" / "scoping_checklist.md").read_text()),
+        "literature_html": md_to_html((REPO_ROOT / "docs" / "literature_review.md").read_text()),
+        "all_products": all_products(REPO_ROOT / "reports"),
+        "prospects": prospects_block(REPO_ROOT / "reports", data_dir / "prospects.yaml",
+                                     bt["prospects"]),
+        "ranking": ranking_block(REPO_ROOT / "reports", data_dir / "ranking.yaml"),
+        "playbooks_html": md_to_html((REPO_ROOT / "docs" / "playbooks.md").read_text()),
+        "plans": [], "lessons": [], "as_of": None,
+    }
+    plans_path = data_dir / "plans.yaml"
+    if plans_path.exists():
+        doc = P.load_plans(plans_path)
+        codes = sorted({c for p in doc["plans"] for c in p.get("target_hs92", [])
+                        + p.get("raw_hs92", [])})
+        cpy6 = (pl.scan_parquet(pq / "atlas_hist_hs92_6" / "data.parquet")
+                  .filter(pl.col("product_hs92_code").is_in(codes))
+                  .select("country_iso3_code", "product_hs92_code", "year", "export_value")
+                  .collect())
+        h4 = (pl.scan_parquet(pq / "atlas_hist_hs92_4" / "data.parquet")
+                .filter(pl.col("product_hs92_code").is_in(sorted({c[:4] for c in codes})))
+                .select("country_iso3_code", "product_hs92_code", "year", "distance").collect())
+        results = P.evaluate(doc, cpy6, h4, region_of, cfg, chain_cal,
+                             read("backtest_chain_combos"), attempts)
+        for r in results:
+            r["questions"] = plan_questions(r, cfg)
+            r["chain_label"] = CHAIN_LABELS[r["plan"]["family"]]
+            r["country_name"] = names.get(r["plan"]["country"], r["plan"]["country"])
+        data.update(plans=results, lessons=doc.get("lessons", []), as_of=doc.get("as_of"))
+    else:
+        log.warning("site: no %s, so no plans or lessons views", plans_path)
+
+    out = data_dir / "site"
     out.mkdir(parents=True, exist_ok=True)
-    for fam in families:
-        (out / f"{fam}.html").write_text(page(f"{fam.title()} — export attempts",
-                                              family_page(fam, t), families))
-    index = ('<h1>Export attempts atlas (pilot)</h1><p class="sub">A backtest of a-priori '
-             'export-industry screens against what happened, by product family. Cashew is '
-             'the HS12 split of Nuts (in shell vs kernels, 2012+).</p>'
-             + "".join(f'<h2><a href="{f}.html">{f.title()}</a></h2>' for f in families))
-    (out / "index.html").write_text(page("Export attempts atlas", index, families))
-    log.info("site: %d pages in %s", len(families) + 1, out)
+    for old in out.glob("*.html"):
+        old.unlink()
+    (out / "data.json").write_text(json.dumps(_clean(data), ensure_ascii=False))
+    (out / "attempts.json").write_text(json.dumps(_clean(attempts_rows(attempts, names)),
+                                                  ensure_ascii=False))
+    shutil.copyfile(TEMPLATE, out / "index.html")
+    log.info("site: %s (%d plans, %d attempts)", out, len(data["plans"]), attempts.height)
     return out

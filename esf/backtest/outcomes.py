@@ -1,11 +1,11 @@
 """Ex-post outcomes for the backtest (PRD section 9.3): did a country's exports boom?
 
 Industry-level outcomes come from trade data, which has a trajectory for every country x
-product, so they are not survivorship-biased. For each pilot product family
-(seeds/backtest_families.csv) we sum a country's exports over the family's HS codes, by role
-(raw, upgraded, raw_or_upgraded where the classification cannot tell them apart), and compute its
-world share. Each family uses one classification: HS92 (1995+) for most; HS12 (2012+) where HS92
-lumps raw and processed together (cashew: 080131 in shell vs 080132 kernels).
+product, so they are not survivorship-biased. A "family" is any set of HS codes with roles: one
+of the raw -> processed chains in seeds/backtest_chains.csv (roles raw and upgraded), or a single
+4-digit heading (role upgraded; esf/backtest/all_products.py). We sum a country's exports over
+the family's codes, by role, and compute its world share. Each family uses one classification,
+HS92 (1995+) in every current chain; HS12 (2012+) is also supported.
 
 For every country x family x role x base year t, outcomes at t+5 and t+10: exports, world
 share, and two boom flags (config `backtest.boom`):
@@ -14,40 +14,36 @@ share, and two boom flags (config `backtest.boom`):
   exports >= value_min_usd (current USD).
 - grow_t{h} ("growth"): at t+h, world share >= growth.share_multiple x max(share at t,
   growth.share_floor), and exports >= growth.value_min_usd. No minimum share, so a country that
-  builds a real industry without reaching 1% of world trade (Gabon's sawnwood after its 2010
-  log-export ban) counts.
+  builds a real industry without reaching 1% of world trade counts.
 Shares, not values, carry both tests so that price inflation and world growth do not make
 everything a boom.
 
-Outputs: backtest_family_exports, backtest_outcomes (Parquet), and
-reports/backtest_booms_pilot.csv (first boom year per country x family x role).
+esf/backtest/all_products.py runs these functions and writes the tables.
 """
 
 from __future__ import annotations
 
-import logging
 from pathlib import Path
 
 import polars as pl
 
-from esf.config import REPO_ROOT, SEEDS_DIR, paths, settings
-
-log = logging.getLogger(__name__)
-
+from esf.config import SEEDS_DIR
 
 CLASSIFICATIONS = {"hs92": "atlas_hist_hs92_6", "hs12": "atlas_hist_hs12_6"}
 
 
-def load_families() -> pl.DataFrame:
-    fam = pl.read_csv(SEEDS_DIR / "backtest_families.csv", infer_schema=False)
-    if fam.select("classification", "hs_code").is_duplicated().any():
-        raise ValueError("duplicate HS code in backtest_families.csv")
+def load_families(seed: str = "backtest_chains.csv") -> pl.DataFrame:
+    """A family seed (seeds/<seed>). An HS code may appear in several families (a chain step's
+    output is the next step's input), but only once within a family."""
+    fam = pl.read_csv(SEEDS_DIR / seed, infer_schema=False)
+    if fam.select("family", "classification", "hs_code").is_duplicated().any():
+        raise ValueError(f"duplicate HS code within a family in {seed}")
     bad = fam.filter(~pl.col("hs_code").str.len_chars().is_in([2, 4, 6]))
     if bad.height:
         raise ValueError(f"HS codes must have 2, 4 or 6 digits: {bad['hs_code'].to_list()}")
     unknown = set(fam["classification"]) - set(CLASSIFICATIONS)
     if unknown:
-        raise ValueError(f"unknown classification(s) {sorted(unknown)} in backtest_families.csv")
+        raise ValueError(f"unknown classification(s) {sorted(unknown)} in {seed}")
     mixed = fam.group_by("family").agg(pl.col("classification").n_unique().alias("n")) \
                .filter(pl.col("n") > 1)
     if mixed.height:
@@ -61,13 +57,14 @@ def family_exports(cpy6: pl.LazyFrame, families: pl.DataFrame) -> pl.DataFrame:
     cpy6 has columns country_iso3_code, product_code, year, export_value, all in the families'
     one classification.
 
-    A family code of 2 or 4 digits covers every 6-digit code under it. Each 6-digit code may
-    belong to one family code only (checked), so nothing is counted twice.
+    A family code of 2 or 4 digits covers every 6-digit code under it. Within a family, each
+    6-digit code may belong to one family code only (checked), so nothing is counted twice; it
+    may belong to several families.
     """
     codes = cpy6.select(pl.col("product_code").alias("hs6")).unique().collect()
     pairs = codes.join(families.select("family", "role", "hs_code"), how="cross").filter(
         pl.col("hs6").str.starts_with(pl.col("hs_code")))
-    dup = pairs.filter(pl.col("hs6").is_duplicated())
+    dup = pairs.filter(pl.struct("hs6", "family").is_duplicated())
     if dup.height:
         raise ValueError(f"6-digit codes in more than one family code: {dup.head(5).to_dicts()}")
     mapping = pairs.select("hs6", "family", "role")
@@ -127,35 +124,12 @@ def first_booms(out: pl.DataFrame, h: int, flag: str = "boom") -> pl.DataFrame:
                .sort("family", "role", "first_base_year", "iso3"))
 
 
-def run() -> dict[str, Path]:
-    cfg = settings()["backtest"]
-    p = paths()
-    families = load_families()
+def seed_exports(families: pl.DataFrame, parquet_dir: Path) -> pl.DataFrame:
+    """family_exports for a seed, each family from its own classification's 6-digit file."""
     parts = []
     for cls, sub in families.group_by("classification", maintain_order=True):
-        cpy6 = pl.scan_parquet(p.parquet / CLASSIFICATIONS[cls[0]] / "data.parquet").select(
+        cpy6 = pl.scan_parquet(parquet_dir / CLASSIFICATIONS[cls[0]] / "data.parquet").select(
             "country_iso3_code", pl.col(f"product_{cls[0]}_code").alias("product_code"),
             "year", "export_value")
         parts.append(family_exports(cpy6, sub))
-    series = pl.concat(parts)
-    out = outcomes(series, [int(h) for h in cfg["horizons"]], cfg["boom"])
-    h = int(cfg["boom"]["horizon_years"])
-    booms = pl.concat([first_booms(out, h, f).with_columns(definition=pl.lit(name))
-                       for f, name in (("boom", "big"), ("grow", "growth"))])
-
-    written = {}
-    for table, df in (("backtest_family_exports", series), ("backtest_outcomes", out)):
-        dest = p.parquet / table / "data.parquet"
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        df.write_parquet(dest)
-        written[table] = dest
-    report = REPO_ROOT / "reports" / "backtest_booms_pilot.csv"
-    report.parent.mkdir(exist_ok=True)
-    booms.with_columns(pl.col("^share_.*$").round(4),
-                       ((pl.col(f"value_after_{h}y") / 1e6).round(1)).alias(f"musd_after_{h}y"))\
-         .drop(f"value_after_{h}y").write_csv(report)
-    written["backtest_booms_pilot"] = report
-    log.info("backtest outcomes: %d country-family-role series, %d rows, %d big and %d growth "
-             "booms at +%dy", series.select("iso3", "family", "role").unique().height, out.height,
-             (booms["definition"] == "big").sum(), (booms["definition"] == "growth").sum(), h)
-    return written
+    return pl.concat(parts)

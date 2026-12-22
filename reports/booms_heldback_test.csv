@@ -1,0 +1,5 @@
+codes,countries,years,picks,booms,distinct_booms,by_chance,times_chance,low90,high90
+sitc,africa,1980-2013,340,14,6,6.97,2.01,0.20,4.27
+sitc,all_poor,1980-2013,340,62,29,12.32,5.03,2.08,8.36
+hs,africa,2000-2013,140,2,1,1.57,1.27,0.00,3.67
+hs,all_poor,2000-2013,140,26,15,4.65,5.59,2.13,9.19

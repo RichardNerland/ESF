@@ -76,7 +76,8 @@ def test_search_sources_validates_and_maps():
     raw = pl.DataFrame({c: ["x"] for c in A.SEARCH_COLUMNS}).with_columns(
         company_or_program=pl.lit("Farmapine"), country_iso3=pl.lit("GHA"),
         start_year=pl.lit("1999"), stage_reached=pl.lit("exporting"), ended=pl.lit("closed"),
-        ended_year=pl.lit(""), source_type=pl.lit("case_study"), timing=pl.lit("ex_post"))
+        ended_year=pl.lit(""), source_type=pl.lit("case_study"), timing=pl.lit("ex_post"),
+        source_pub_year=pl.lit("2010"))
     r = A.search_sources(raw, "fruit").row(0, named=True)
     assert (r["start_year"], r["ended"], r["ended_year"]) == (1999, "closed", None)
     assert r["source_type"] == "search_case_study" and r["success_sampled"] is None
@@ -99,3 +100,96 @@ def test_dfi_completed_is_an_exit_not_a_failure():
                         "rule": ["x"], "matched": ["Cashew"]})
     r = A.dfi_sources(_deals(status="Completed", outcome_flag=None), fam, {}).row(0, named=True)
     assert r["ended"] == "dfi_exit"
+
+
+PLACES = frozenset({"ghana", "mali", "malawi", "tanzania", "cote", "ivoire"})
+
+
+def test_name_core_keeps_the_distinctive_words():
+    assert A.name_core("Mim Cashew and Agricultural Products Ltd - cashew processing",
+                       PLACES) == ("mim",)
+    assert A.name_core("MALI SHI SA", PLACES) == ("shi",)
+    assert A.name_core("Newala II factory (CATA)", PLACES) == ("newala", "ii")
+    # nothing distinctive left: exact-only marker
+    assert A.name_core("Malawi Mangoes (Salima)", PLACES) == ("=", "malawi", "mangoes")
+
+
+def test_same_firm_prefix_spelling_and_plant_numbers():
+    core = lambda n: A.name_core(n, PLACES)
+    assert A.same_firm(core("Dorado FZCO"), core("Dorado Free Zone Company"))
+    assert A.same_firm(core("INDUSTRIA DE COMPENSADOS SUDATI LTDA"),
+                       core("Industria de Compensados Sudati - 2nd MDF line"))
+    assert A.same_firm(core("PATISEN SA"), core("PATISSEN"))
+    assert A.same_firm(core("Mohamed Enterprises Ltd"), core("Mohammed Enterprises Tanzania"))
+    assert not A.same_firm(core("Newala I factory"), core("Newala II factory"))
+    assert not A.same_firm(core("Mtama Cashewnut Processing Factory"),
+                           core("Mtwara Cashewnut Company"))
+    assert not A.same_firm(core("Ghana cashew processing plants"), core("Ghana cashew exporters"))
+
+
+def test_firm_clusters_do_not_chain_different_plants():
+    names = ["Newala I factory (CATA)", "Newala II factory (CATA)", "Newala Processing group"]
+    cl = A.firm_clusters(names, PLACES)
+    assert cl["Newala I factory (CATA)"] != cl["Newala II factory (CATA)"]
+    cl = A.firm_clusters(["Farmapine GH Ltd (cooperative-owned)", "Farmapine Ghana Ltd",
+                          "Blue Skies Ltd"], PLACES)
+    assert cl["Farmapine GH Ltd (cooperative-owned)"] == cl["Farmapine Ghana Ltd"] == "farmapine gh"
+    assert cl["Blue Skies Ltd"] == "blue skies"
+
+
+def test_build_attempts_matches_dfi_and_search_names():
+    rows = [
+        {"source_type": "dfi_commitment", "source_name": "ifc", "record_id": "1",
+         "company": "MALI SHI SA", "start_year": 2006, "stage_reached": "financed",
+         "success_sampled": False, "timing": "ex_ante"},
+        {"source_type": "search_news", "source_name": "u", "record_id": "2",
+         "company": "Mali Shi SA shea butter plant, Bamako (IFC loan)", "start_year": 2007,
+         "stage_reached": "built", "ended": "closed", "timing": "ex_post"},
+    ]
+    src = pl.DataFrame([{**{k: None for k in A.SOURCE_SCHEMA}, "family": "nuts",
+                         "country_iso3": "MLI", **r} for r in rows], schema=A.SOURCE_SCHEMA)
+    _, att = A.build_attempts(src, PLACES)
+    assert att.height == 1
+    r = att.row(0, named=True)
+    assert r["attempt_id"] == "MLI:nuts:mali shi" and r["n_sources"] == 2
+    assert r["source_types"] == "dfi_commitment+search_news" and r["ended"] == "closed"
+
+
+def _src(rows, family="nuts", iso3="CIV"):
+    return pl.DataFrame([{**{k: None for k in A.SOURCE_SCHEMA}, "family": family,
+                          "country_iso3": iso3, "source_name": "s", **r} for r in rows],
+                        schema=A.SOURCE_SCHEMA)
+
+
+def test_claimed_stage_and_outcome_conflict():
+    src = _src([
+        # the firm's own story, relayed by the press: exporting since 2015
+        {"source_type": "search_news", "record_id": "1", "company": "Denia", "start_year": 2015,
+         "stage_reached": "exporting", "pub_year": 2023},
+        # an evaluation confirms the plant was built, and says it closed
+        {"source_type": "search_evaluation", "record_id": "2", "company": "Denia",
+         "start_year": 2015, "stage_reached": "built", "ended": "closed", "pub_year": 2021},
+        # a DFI commitment confirms financing only, and never records an end
+        {"source_type": "dfi_commitment", "record_id": "3", "company": "Kona Agro",
+         "start_year": 2012, "stage_reached": "financed", "pub_year": 2012},
+        {"source_type": "search_news", "record_id": "4", "company": "Kona Agro",
+         "start_year": 2012, "stage_reached": "built", "ended": "closed", "pub_year": 2018},
+    ])
+    _, att = A.build_attempts(src)
+    r = {x["company"]: x for x in att.iter_rows(named=True)}
+    denia, kona = r["Denia"], r["Kona Agro"]
+    assert denia["stage_reached"] == "exporting" and denia["stage_confirmed"] == "built"
+    assert denia["stage_basis"] == "claimed"
+    assert denia["outcome_conflict"]          # 2023 source still has it running after 2021 closure
+    assert kona["stage_confirmed"] == "financed" and kona["stage_basis"] == "claimed"
+    assert not kona["outcome_conflict"]       # the commitment's blank ending is no conflict
+
+
+def test_unknown_source_type_has_no_evidence_class():
+    with pytest.raises(ValueError, match="evidence class"):
+        A.evidence_of("search_blog")
+
+
+def test_family_rules_name_real_chains():
+    rules = pl.read_csv(A.SEEDS_DIR / "dfi_family_rules.csv")
+    assert set(rules["family"]) == set(A.load_families()["family"])
