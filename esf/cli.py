@@ -139,7 +139,7 @@ def step_warehouse(args) -> None:
 
 def step_codebook(args) -> None:
     from esf.extraction import codebook
-    log.info("datamint codebook -> %s", codebook.write())
+    log.info("codebook -> %s", codebook.write())
 
 
 def step_benchmarks(args) -> None:

@@ -24,11 +24,15 @@ CREATE TABLE IF NOT EXISTS extracted_benchmarks (
     value                 DOUBLE PRECISION NOT NULL,
     unit                  TEXT NOT NULL,
     extraction_confidence REAL NOT NULL CHECK (extraction_confidence BETWEEN 0 AND 1),
-    extractor             TEXT NOT NULL CHECK (extractor IN ('datamint', 'manual')),
+    extractor             TEXT NOT NULL CHECK (extractor IN ('agent', 'manual')),
+    basis                 TEXT CHECK (basis IN ('observed', 'modelled', 'scenario')),
+    borrower              TEXT,
+    extraction_run        TEXT,
     country_iso3          TEXT,
     commodity             TEXT,
     conversion_process    TEXT,
-    data_year             INT,
+    data_year             INT,            -- start year when the source gives a period
+    data_period           TEXT,           -- original multi-year text, e.g. '2015-2016'
     scale_note            TEXT,
     extractor_reasoning   TEXT,
     number_in_quote       BOOLEAN,

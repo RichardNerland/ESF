@@ -53,11 +53,15 @@ class BenchmarkRecord(BaseModel):
     value: float
     unit: str
     extraction_confidence: float = Field(ge=0.0, le=1.0)
-    extractor: Literal["datamint", "manual"] = "datamint"
+    extractor: Literal["agent", "manual"] = "agent"
+    basis: Literal["observed", "modelled", "scenario"] | None = None
+    borrower: str | None = None
+    extraction_run: str | None = None
     country_iso3: str | None = None
     commodity: str | None = None
     conversion_process: str | None = None
     data_year: int | None = Field(default=None, ge=1950, le=2100)
+    data_period: str | None = None   # original multi-year text, e.g. "2015-2016"; data_year = start
     scale_note: str | None = None
     extractor_reasoning: str | None = None
 
