@@ -1,7 +1,7 @@
 # Forecaster: train an Inkling model on export and cost questions
 
 Builds forecasting questions from our data, scores any forecast the same way, and trains an Inkling model on [Tinker](https://tinker-docs.thinkingmachines.ai/tinker/).
-**No trained model has been scored yet.** The training loop has run end to end on the free Mini. It needs a Tinker login.
+**Two practice runs on the free Mini are scored below. Inkling 2 Small has not been trained.** Training needs a Tinker login.
 
 The idea follows Mantic and Thinking Machines, [Training a scalable forecasting agent](https://thinkingmachines.ai/news/training-a-scalable-forecasting-agent/): reward a model with the log score of its forecast.
 Our version is simpler. The model gets one page of facts and has no search tools. It is also shown two simple forecasts, past rates and boosted trees, and is scored only on what happened.
@@ -54,6 +54,30 @@ Average log score, closer to 0 is better. Ranges resample whole countries or rep
 - Shown the two simple forecasts, it improves on `farm_prices` (-0.399) and does not change on `costs` (-0.394).
 - `exports` should not be trained on or used as proof until the country is better hidden.
 
+## How trained Mini does
+
+Two practice runs, scored on the same 300 test questions a set, 25 December 2026. Average log score, closer to 0 is better.
+
+| Test | Trees | Untrained | Untrained, shown forecasts | Run 1 | Run 2, shown forecasts |
+| --- | --- | --- | --- | --- | --- |
+| `costs` | -0.436 | -0.394 | -0.394 | -0.354 | -0.363 |
+| `eu_imports` | -0.349 | -0.391 | -0.368 | -0.367 | -0.352 |
+| `farm_prices` | -0.401 | -0.427 | -0.399 | not trained on it | -0.373 |
+
+Run 1 trained on `costs` and `eu_imports` for 88 steps with no forecasts shown, and its reward was partly the trees' forecast. Run 2 is the current default: 132 steps, all three sets, forecasts shown, scored only on outcomes.
+
+| Gap (95% range), above 0 is better | `costs` | `eu_imports` | `farm_prices` |
+| --- | --- | --- | --- |
+| Run 1 against the same untrained model | +0.035 (+0.016 to +0.054) | +0.024 (+0.004 to +0.042) | |
+| Run 2 against the same untrained model | +0.032 (-0.002 to +0.061) | +0.015 (+0.000 to +0.029) | +0.026 (+0.009 to +0.043) |
+| Run 1 against trees | +0.082 (+0.040 to +0.129) | -0.018 (-0.034 to -0.002) | |
+| Run 2 against trees | +0.074 (+0.027 to +0.116) | -0.003 (-0.008 to +0.004) | +0.028 (+0.003 to +0.056) |
+
+- **`costs` and `farm_prices`:** trained Mini beats the trees. The two runs are too close to separate on `costs`.
+- **`eu_imports`:** run 2 only ties the trees, mostly by repeating them: 73% of its chances are within 2 points of theirs, up from 41% before training. Averaging the two adds nothing.
+- Run 2 changed the forecasts, the reward and the question sets at once, so these runs cannot say which mattered.
+- Each is one run and 300 questions. The full test sets have not been used.
+
 ## Run it
 
 ```bash
@@ -65,14 +89,14 @@ uv run python -m esf_forecaster.build --parquet ../data/parquet                 
 uv run tinker auth login                                                          # once; or set TINKER_API_KEY
 uv run python -m esf_forecaster.sample --set eu_imports_test --limit 300          # the untrained model, on the free Mini
 uv run python -m esf_forecaster.sample --set exports_test_2003_20y --limit 300 --recognise
-uv run python -m esf_forecaster.train                                             # free Mini, about 131 steps
+uv run python -m esf_forecaster.train                                             # free Mini, 132 steps
 uv run python -m esf_forecaster.train model_name=thinkingmachines/Inkling-2-Small  # the real run
 uv run python -m esf_forecaster.sample --set eu_imports_test --model thinkingmachines/Inkling-2-Small --checkpoint tinker://... --name trained
 ```
 
 `build` needs an ESF checkout with its data tables. `costs` also needs the extracted report figures, which are private.
 
-**Cost of the real run:** roughly $115 for 131 steps by our estimate, if Small writes about 1,000 tokens a reply as Mini does at this effort. Longer replies cost more. Prices read on 24 December 2026: $0.30 prompt, $1.00 reply, $1.50 training per million tokens. Check [the price page](https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/) first.
+**Cost of the real run:** roughly $115 for 132 steps by our estimate, if Small writes about 1,000 tokens a reply as Mini does at this effort. Longer replies cost more. Prices read on 24 December 2026: $0.30 prompt, $1.00 reply, $1.50 training per million tokens. Check [the price page](https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/) first.
 
 **What leaves your computer:** training and sampling send the questions to Thinking Machines. `exports` and `eu_imports` are public data. `costs` holds figures from our private report extractions. To leave it out, pass `families=eu_imports,farm_prices`.
 
