@@ -2,6 +2,7 @@
 
 Builds forecasting questions from our data, scores any forecast the same way, and trains an Inkling model on [Tinker](https://tinker-docs.thinkingmachines.ai/tinker/).
 **Two practice runs on the free Mini are scored below. Inkling 2 Small has not been trained.** Training needs a Tinker login.
+**Claude Opus 5.6, untrained, beats every one of them on all three tests, so it is the forecaster to use for now.**
 
 The idea follows Mantic and Thinking Machines, [Training a scalable forecasting agent](https://thinkingmachines.ai/news/training-a-scalable-forecasting-agent/): reward a model with the log score of its forecast.
 Our version is simpler. The model gets one page of facts and has no search tools. It is also shown two simple forecasts, past rates and boosted trees, and is scored only on what happened.
@@ -18,7 +19,7 @@ Each one asks for the chance that a number reaches each of three to five levels.
 | `farm_prices` | What farmers were paid for a crop in one country, given its price in others (official UN figures) | 12,709 / 2,845 | Possibly. Countries in the test are never in training, and prices our `costs` test may quote are left out |
 | `eu_imports` | What the EU buys from a poor country in the next two months | 28,654 / 2,960 | **No.** The test is September and October 2026, after Inkling 2 Small's stated cutoff of 15 September 2026. We found no cutoff for Mini |
 
-`eu_imports_live` holds 2,928 questions for November and December 2026, which nobody can answer yet. The rivals' forecasts, saved on 24 December 2026, are in `live/`.
+`eu_imports_live` holds 2,928 questions for November and December 2026, which nobody can answer yet. The rivals' forecasts, saved on 24 December 2026, are in `live/`. So are Opus 5.6's forecasts for 300 of them, saved on 25 December 2026.
 
 Export training lines all resolve by 2004, and the tests start from 2003 (20 years) and 2013 (10 years). Lines are sampled by starting size, never by outcome, and `weight` corrects for it.
 
@@ -90,6 +91,20 @@ The same 300 questions a set, forecasts shown, one reply each, 25 December 2026.
 
 Untrained Small does about as well as trained Mini. Neither adds anything to the trees on `eu_imports`, even averaged with them.
 
+## How Claude Opus 5.6 does
+
+The same 300 questions a set, forecasts shown, high effort, one question a call with no tools, files or memory, 25 December 2026.
+
+| Test | Opus 5.6 | Against trees (95% range) | Against Mini run 2 (95% range) | Against untrained Small (95% range) |
+| --- | --- | --- | --- | --- |
+| `costs` | -0.272 | +0.164 (+0.128 to +0.202) | +0.090 (+0.051 to +0.137) | +0.101 (+0.077 to +0.129) |
+| `eu_imports` | -0.335 | +0.015 (+0.006 to +0.024) | +0.018 (+0.008 to +0.027) | +0.024 (+0.014 to +0.034) |
+| `farm_prices` | -0.251 | +0.149 (+0.094 to +0.229) | +0.122 (+0.079 to +0.177) | +0.119 (+0.089 to +0.154) |
+
+- It is the first to beat the trees on `eu_imports`.
+- Averaging three replies changes nothing, and averaging it with either Inkling makes it worse. One reply is enough.
+- On `costs` and `farm_prices` it reasons from market prices it remembers, and may have seen some of the published answers. It is close to certain on every level in under 1% of questions, so exact recall looks rare. `eu_imports` is the fairest test of forecasting, and its lead there is much smaller.
+
 ## Run it
 
 ```bash
@@ -106,11 +121,17 @@ uv run python -m esf_forecaster.train model_name=thinkingmachines/Inkling-2-Smal
 uv run python -m esf_forecaster.sample --set eu_imports_test --model thinkingmachines/Inkling-2-Small --checkpoint tinker://... --name trained
 ```
 
+With Claude, on your Claude Code subscription (no Tinker login). Replies are saved, so a stopped run carries on:
+
+```bash
+uv run python -m esf_forecaster.sample --set eu_imports_test --limit 300 --model claude-opus-5-6 --effort high --at-once 8 --name opus
+```
+
 `build` needs an ESF checkout with its data tables. `costs` also needs the extracted report figures, which are private.
 
 **Cost of the real run:** roughly $115 for 132 steps by our estimate, if Small writes about 1,000 tokens a reply as Mini does at this effort. Longer replies cost more. Prices read on 24 December 2026: $0.30 prompt, $1.00 reply, $1.50 training per million tokens. Check [the price page](https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/) first.
 
-**What leaves your computer:** training and sampling send the questions to Thinking Machines. `exports` and `eu_imports` are public data. `costs` holds figures from our private report extractions. To leave it out, pass `families=eu_imports,farm_prices`.
+**What leaves your computer:** training and sampling send the questions to Thinking Machines, or to Anthropic with a Claude model. `exports` and `eu_imports` are public data. `costs` holds figures from our private report extractions. To leave it out, pass `families=eu_imports,farm_prices`.
 
 ## Rules
 
