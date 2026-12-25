@@ -82,6 +82,7 @@ Phase 4 markups are meant to replace them.
 ## Layout
 
 ```
+forecaster/              estimates uncertain prices and costs with Claude, with tests against Inkling and simple models (own README and environment)
 config/pipeline.yaml     years, endpoints, scoring and pruning parameters
 seeds/                   analyst-editable CSVs: African countries, product crosswalk, templates
 esf/etl/                 faostat, comtrade, wdi, wto, references (M49, Comtrade code lists)
