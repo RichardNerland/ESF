@@ -1,0 +1,23 @@
+[project]
+name = "esf-forecaster"
+version = "0.1.0"
+description = "Train and test an Inkling model to forecast export and cost numbers"
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.24", "polars>=1.10", "scikit-learn>=1.5", "httpx>=0.27"]
+
+[project.optional-dependencies]
+train = ["tinker-cookbook>=0.9.0"]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
