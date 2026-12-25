@@ -1,7 +1,7 @@
 # Forecaster: train an Inkling model on export and cost questions
 
 Builds forecasting questions from our data, scores any forecast the same way, and trains an Inkling model on [Tinker](https://tinker-docs.thinkingmachines.ai/tinker/).
-**No model has been trained yet.** The questions, rivals, scoring and training code are ready. It needs a Tinker login.
+**No trained model has been scored yet.** The training loop has run end to end on the free Mini. It needs a Tinker login.
 
 The idea follows Mantic and Thinking Machines, [Training a scalable forecasting agent](https://thinkingmachines.ai/news/training-a-scalable-forecasting-agent/): reward a model with the log score of its forecast, and mix in a reference forecast to cut noise.
 Our version is simpler. The model gets one page of facts and has no search tools, and the reference is a small statistical model, not a group of frontier models.
@@ -12,7 +12,7 @@ Each one asks for the chance that a number reaches each of three to five levels.
 
 | Set | Question | Training / test | Can the model have memorised the answer? |
 | --- | --- | --- | --- |
-| `exports` | A small export line in a poor country: how big in 5, 10 or 20 years? | 12,000 / 4,000 | **Yes.** Country and year are hidden, but run `--recognise` before trusting a score |
+| `exports` | A small export line in a poor country: how big in 5, 10 or 20 years? | 12,000 / 4,000 | **Yes.** Country and year are hidden, but untrained Mini still named the country in 147 of 300 questions |
 | `costs` | A price, yield or cost hidden from one report, given the same figure in others | 1,515 / 502 | Possibly, from the report itself. General knowledge is fair here |
 | `eu_imports` | What the EU buys from a poor country in the next two months | 28,654 / 2,960 | **No.** The test is September and October 2026, after Inkling 2 Small's stated cutoff of 15 September 2026. We found no cutoff for Mini |
 
@@ -34,6 +34,21 @@ Average log score, closer to 0 is better. Ranges resample whole countries or rep
 - **On long-run exports, trees do not beat a table of base rates by starting size.** Both say booms are two to three times as common as they turned out to be, because growth before 2003 was faster. Only 40 of the 2,000 lines in the 2003 test reached $50M, so that level is a weak test.
 - **On fresh EU imports, trees are good and well calibrated.** A trained model that cannot beat them there has learned nothing useful about trade.
 
+## How untrained Inkling 2 Mini does
+
+300 questions a set, one reply each, 24 December 2026. The gap is Mini minus the rival, so above 0 means Mini was better.
+
+| Test | Mini | Against base rate (95% range) | Against trees (95% range) |
+| --- | --- | --- | --- |
+| `eu_imports` | -0.391 | +0.050 (+0.027 to +0.075) | -0.042 (-0.058 to -0.022) |
+| `costs` | -0.394 | +0.086 (+0.033 to +0.149) | +0.042 (-0.007 to +0.092) |
+| `exports`, 2003 to 2023 | -0.245 | -0.016 (-0.031 to +0.001) | -0.012 (-0.036 to +0.020) |
+| `exports`, 2013 to 2023 | -0.178 | -0.050 (-0.063 to -0.036) | -0.027 (-0.044 to -0.008) |
+
+- It is already useful for missing costs, and trails the trees on EU imports.
+- On long-run exports it is too hopeful. It gave a 41% chance of reaching $1M after 2013, and 14.5% did.
+- `exports` should not be trained on or used as proof until the country is better hidden.
+
 ## Run it
 
 ```bash
@@ -45,16 +60,16 @@ uv run python -m esf_forecaster.build --parquet ../data/parquet                 
 uv run tinker auth login                                                          # once; or set TINKER_API_KEY
 uv run python -m esf_forecaster.sample --set eu_imports_test --limit 300          # the untrained model, on the free Mini
 uv run python -m esf_forecaster.sample --set exports_test_2003_20y --limit 300 --recognise
-uv run python -m esf_forecaster.train                                             # free Mini, 132 steps
-uv run python -m esf_forecaster.train model_name=thinkingmachines/Inkling-2-Small # the real run
+uv run python -m esf_forecaster.train families=costs,eu_imports                   # free Mini, about 88 steps
+uv run python -m esf_forecaster.train families=costs,eu_imports model_name=thinkingmachines/Inkling-2-Small  # the real run
 uv run python -m esf_forecaster.sample --set eu_imports_test --model thinkingmachines/Inkling-2-Small --checkpoint tinker://... --name trained
 ```
 
 `build` needs an ESF checkout with its data tables. `costs` also needs the extracted report figures, which are private.
 
-**Cost of the real run:** roughly $80 to $360 by our estimate, for replies of 600 to 4,000 tokens, at the list prices we read on 24 December 2026 ($0.30 prompt, $1.00 reply, $1.50 training per million tokens). Check [the price page](https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/) first.
+**Cost of the real run:** roughly $75 for 88 steps by our estimate, if Small writes about 1,000 tokens a reply as Mini does at this effort. Longer replies cost more. Prices read on 24 December 2026: $0.30 prompt, $1.00 reply, $1.50 training per million tokens. Check [the price page](https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/) first.
 
-**What leaves your computer:** training and sampling send the questions to Thinking Machines. `exports` and `eu_imports` are public data. `costs` holds figures from our private report extractions. To leave it out, pass `families=exports,eu_imports`.
+**What leaves your computer:** training and sampling send the questions to Thinking Machines. `exports` and `eu_imports` are public data. `costs` holds figures from our private report extractions. To leave it out, pass `families=eu_imports`.
 
 ## Rules
 
