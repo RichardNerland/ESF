@@ -1,0 +1,300 @@
+{"id": "p-test-MAR-Almonds, in shell-2005", "p": [0.92, 0.78, 0.48, 0.12, 0.03]}
+{"id": "p-test-AUS-Apples-2000", "p": [0.9, 0.78, 0.4, 0.12, 0.04]}
+{"id": "p-test-CYP-Apples-2021", "p": [0.96, 0.9, 0.7, 0.16, 0.03]}
+{"id": "p-test-CAN-Apricots-2017", "p": [0.95, 0.85, 0.48, 0.11, 0.03]}
+{"id": "p-test-CYP-Apricots-2009", "p": [0.95, 0.85, 0.62, 0.16, 0.03]}
+{"id": "p-test-GEO-Apricots-2010", "p": [0.96, 0.74, 0.3, 0.1, 0.03]}
+{"id": "p-test-TUN-Apricots-2011", "p": [0.95, 0.82, 0.32, 0.11, 0.02]}
+{"id": "p-test-JPN-Asparagus-2003", "p": [0.95, 0.88, 0.78, 0.45, 0.15]}
+{"id": "p-test-JPN-Asparagus-2007", "p": [0.94, 0.82, 0.6, 0.34, 0.06]}
+{"id": "p-test-AUS-Avocados-2004", "p": [0.98, 0.94, 0.84, 0.45, 0.04]}
+{"id": "p-test-GUY-Avocados-2020", "p": [0.9, 0.78, 0.48, 0.17, 0.04]}
+{"id": "p-test-CYP-Bananas-2014", "p": [0.97, 0.87, 0.47, 0.14, 0.03]}
+{"id": "p-test-MAR-Bananas-2019", "p": [0.92, 0.62, 0.3, 0.09, 0.02]}
+{"id": "p-test-MWI-Bananas-2010", "p": [0.82, 0.48, 0.22, 0.07, 0.03]}
+{"id": "p-test-PAN-Bananas-2020", "p": [0.96, 0.84, 0.48, 0.12, 0.05]}
+{"id": "p-test-TON-Bananas-2021", "p": [0.97, 0.9, 0.6, 0.3, 0.12]}
+{"id": "p-test-TTO-Bananas-2009", "p": [0.97, 0.9, 0.6, 0.27, 0.06]}
+{"id": "p-test-ZMB-Bananas-2011", "p": [0.93, 0.65, 0.3, 0.08, 0.03]}
+{"id": "p-test-GHA-Bananas cavendish-2022", "p": [0.92, 0.58, 0.3, 0.07, 0.02]}
+{"id": "p-test-GEO-Barley-2016", "p": [0.985, 0.9, 0.42, 0.1, 0.025]}
+{"id": "p-test-AUS-Beans, dry-2005", "p": [0.95, 0.74, 0.38, 0.1, 0.03]}
+{"id": "p-test-GEO-Beans, dry-2022", "p": [0.97, 0.88, 0.58, 0.22, 0.04]}
+{"id": "p-test-GHA-Beans, dry-2018", "p": [0.97, 0.9, 0.35, 0.07, 0.02]}
+{"id": "p-test-LUX-Beans, dry-2002", "p": [0.96, 0.82, 0.58, 0.26, 0.06]}
+{"id": "p-test-MAR-Beans, dry-2019", "p": [0.97, 0.9, 0.4, 0.07, 0.02]}
+{"id": "p-test-MLI-Beeswax-2014", "p": [0.97, 0.86, 0.4, 0.1, 0.02]}
+{"id": "p-test-HUN-Blueberries-2015", "p": [0.92, 0.8, 0.4, 0.06, 0.02]}
+{"id": "p-test-IRQ-Broad beans and horse beans, dry-2014", "p": [0.97, 0.92, 0.72, 0.28, 0.03]}
+{"id": "p-test-MAR-Broad beans and horse beans, dry-2019", "p": [0.95, 0.78, 0.45, 0.15, 0.05]}
+{"id": "p-test-IRQ-Broad beans and horse beans, green-2014", "p": [0.93, 0.74, 0.55, 0.15, 0.035]}
+{"id": "p-test-IRQ-Broad beans and horse beans, green-2018", "p": [0.96, 0.88, 0.62, 0.25, 0.08]}
+{"id": "p-test-GEO-Buckwheat-2021", "p": [0.97, 0.82, 0.35, 0.06, 0.02]}
+{"id": "p-test-CAN-Cabbages-2016", "p": [0.98, 0.95, 0.8, 0.45, 0.1]}
+{"id": "p-test-QAT-Cabbages-2021", "p": [0.97, 0.89, 0.66, 0.16, 0.05]}
+{"id": "p-test-JPN-Cantaloupes and other melons-2005", "p": [0.95, 0.85, 0.7, 0.4, 0.13]}
+{"id": "p-test-AUS-Carrots and turnips-2011", "p": [0.95, 0.82, 0.58, 0.16, 0.05]}
+{"id": "p-test-BLZ-Carrots and turnips-2003", "p": [0.97, 0.87, 0.45, 0.16, 0.04]}
+{"id": "p-test-MLT-Carrots and turnips-2020", "p": [0.97, 0.9, 0.68, 0.38, 0.12]}
+{"id": "p-test-PAN-Carrots and turnips-2021", "p": [0.96, 0.74, 0.4, 0.16, 0.05]}
+{"id": "p-test-PAN-Carrots and turnips-2020", "p": [0.98, 0.88, 0.55, 0.28, 0.11]}
+{"id": "p-test-BRA-Cashew nuts, in shell-2022", "p": [0.93, 0.78, 0.45, 0.12, 0.03]}
+{"id": "p-test-MOZ-Cassava, fresh-2021", "p": [0.95, 0.82, 0.55, 0.16, 0.05]}
+{"id": "p-test-TLS-Cassava, fresh-2021", "p": [0.96, 0.87, 0.38, 0.13, 0.05]}
+{"id": "p-test-ZMB-Cassava, fresh-2012", "p": [0.99, 0.92, 0.55, 0.09, 0.03]}
+{"id": "p-test-CYP-Cauliflowers and broccoli-2015", "p": [0.97, 0.9, 0.62, 0.18, 0.05]}
+{"id": "p-test-HUN-Cauliflowers and broccoli-2020", "p": [0.97, 0.86, 0.62, 0.13, 0.03]}
+{"id": "p-test-IRQ-Cauliflowers and broccoli-2008", "p": [0.95, 0.78, 0.42, 0.15, 0.04]}
+{"id": "p-test-JPN-Cauliflowers and broccoli-2003", "p": [0.97, 0.85, 0.62, 0.22, 0.05]}
+{"id": "p-test-MAR-Cherries-2016", "p": [0.8, 0.58, 0.18, 0.04, 0.02]}
+{"id": "p-test-HUN-Chestnuts, in shell-2014", "p": [0.97, 0.9, 0.55, 0.09, 0.02]}
+{"id": "p-test-PAN-Chillies and peppers, green (Capsicum spp. and Pimenta spp.)-2012", "p": [0.97, 0.65, 0.4, 0.15, 0.05]}
+{"id": "p-test-SUR-Chillies and peppers, green (Capsicum spp. and Pimenta spp.)-2000", "p": [0.95, 0.78, 0.45, 0.13, 0.04]}
+{"id": "p-test-BRA-Coconuts, in shell-2024", "p": [0.97, 0.82, 0.38, 0.13, 0.03]}
+{"id": "p-test-COG-Coconuts, in shell-2002", "p": [0.97, 0.92, 0.72, 0.14, 0.04]}
+{"id": "p-test-MOZ-Coconuts, in shell-2006", "p": [0.97, 0.88, 0.45, 0.15, 0.04]}
+{"id": "p-test-LKA-Cow peas, dry-2009", "p": [0.9, 0.75, 0.45, 0.17, 0.05]}
+{"id": "p-test-CAN-Cucumbers and gherkins-2020", "p": [0.97, 0.9, 0.68, 0.36, 0.06]}
+{"id": "p-test-LKA-Cucumbers and gherkins-2000", "p": [0.95, 0.7, 0.36, 0.12, 0.03]}
+{"id": "p-test-MAR-Cucumbers and gherkins-2010", "p": [0.88, 0.62, 0.25, 0.05, 0.02]}
+{"id": "p-test-QAT-Cucumbers and gherkins-2002", "p": [0.95, 0.8, 0.58, 0.28, 0.1]}
+{"id": "p-test-TTO-Cucumbers and gherkins-2012", "p": [0.88, 0.64, 0.45, 0.08, 0.02]}
+{"id": "p-test-TUN-Cucumbers and gherkins-2000", "p": [0.96, 0.78, 0.4, 0.08, 0.03]}
+{"id": "p-test-AUS-Currants-2009", "p": [0.9, 0.6, 0.34, 0.11, 0.03]}
+{"id": "p-test-AUS-Dates-2007", "p": [0.93, 0.88, 0.74, 0.45, 0.22]}
+{"id": "p-test-GHA-Edible roots and tubers with high starch or inulin content, n.e.c., fresh-2000", "p": [0.96, 0.9, 0.42, 0.1, 0.03]}
+{"id": "p-test-VUT-Edible roots and tubers with high starch or inulin content, n.e.c., fresh-2006", "p": [0.94, 0.8, 0.62, 0.15, 0.03]}
+{"id": "p-test-COG-Eggplants (aubergines)-2003", "p": [0.95, 0.82, 0.46, 0.18, 0.06]}
+{"id": "p-test-GHA-Eggplants (aubergines)-2016", "p": [0.95, 0.82, 0.4, 0.2, 0.08]}
+{"id": "p-test-MAR-Eggplants (aubergines)-2021", "p": [0.97, 0.82, 0.36, 0.12, 0.04]}
+{"id": "p-test-NCL-Eggplants (aubergines)-2015", "p": [0.95, 0.78, 0.38, 0.13, 0.04]}
+{"id": "p-test-IRQ-Figs-2021", "p": [0.9, 0.72, 0.38, 0.11, 0.03]}
+{"id": "p-test-GHA-Ginger, raw-2019", "p": [0.85, 0.7, 0.32, 0.07, 0.02]}
+{"id": "p-test-HUN-Gooseberries-2011", "p": [0.97, 0.86, 0.36, 0.1, 0.02]}
+{"id": "p-test-HUN-Grapes-2008", "p": [0.97, 0.9, 0.72, 0.18, 0.02]}
+{"id": "p-test-HUN-Green corn (maize)-2017", "p": [0.78, 0.28, 0.09, 0.03, 0.01]}
+{"id": "p-test-JPN-Green corn (maize)-2008", "p": [0.97, 0.82, 0.5, 0.21, 0.06]}
+{"id": "p-test-CAN-Green garlic-2011", "p": [0.9, 0.8, 0.37, 0.09, 0.02]}
+{"id": "p-test-MAR-Green garlic-2021", "p": [0.96, 0.84, 0.47, 0.2, 0.05]}
+{"id": "p-test-BRA-Groundnuts, excluding shelled-2003", "p": [0.99, 0.92, 0.55, 0.14, 0.05]}
+{"id": "p-test-LKA-Groundnuts, excluding shelled-2001", "p": [0.97, 0.82, 0.55, 0.18, 0.03]}
+{"id": "p-test-MAR-Groundnuts, excluding shelled-2009", "p": [0.88, 0.62, 0.3, 0.06, 0.02]}
+{"id": "p-test-BRA-Hen eggs in shell, fresh-2006", "p": [0.97, 0.86, 0.45, 0.11, 0.02]}
+{"id": "p-test-GEO-Hen eggs in shell, fresh-2009", "p": [0.95, 0.84, 0.45, 0.13, 0.04]}
+{"id": "p-test-LKA-Hen eggs in shell, fresh-2004", "p": [0.96, 0.83, 0.4, 0.1, 0.02]}
+{"id": "p-test-MLI-Hen eggs in shell, fresh-2007", "p": [0.97, 0.83, 0.28, 0.05, 0.01]}
+{"id": "p-test-MLT-Horse meat, fresh or chilled-2000", "p": [0.97, 0.86, 0.43, 0.1, 0.02]}
+{"id": "p-test-HUN-Horse meat, fresh or chilled (biological)-2007", "p": [0.97, 0.9, 0.78, 0.25, 0.04]}
+{"id": "p-test-AUS-Kiwi fruit-2004", "p": [0.96, 0.89, 0.55, 0.1, 0.02]}
+{"id": "p-test-MLT-Lemons and limes-2001", "p": [0.93, 0.78, 0.45, 0.12, 0.04]}
+{"id": "p-test-NCL-Lemons and limes-2020", "p": [0.9, 0.82, 0.58, 0.3, 0.05]}
+{"id": "p-test-IRQ-Lentils, dry-2014", "p": [0.985, 0.94, 0.62, 0.22, 0.03]}
+{"id": "p-test-MLI-Lettuce and chicory-2012", "p": [0.97, 0.8, 0.42, 0.1, 0.02]}
+{"id": "p-test-PAN-Lettuce and chicory-2012", "p": [0.91, 0.66, 0.35, 0.13, 0.035]}
+{"id": "p-test-TTO-Lettuce and chicory-2009", "p": [0.97, 0.88, 0.74, 0.42, 0.09]}
+{"id": "p-test-TTO-Lettuce and chicory-2007", "p": [0.88, 0.7, 0.32, 0.1, 0.04]}
+{"id": "p-test-HUN-Linseed-2001", "p": [0.99, 0.93, 0.62, 0.18, 0.03]}
+{"id": "p-test-HUN-Linseed-2005", "p": [0.99, 0.96, 0.6, 0.13, 0.02]}
+{"id": "p-test-BLR-Maize (corn)-2018", "p": [0.99, 0.96, 0.28, 0.04, 0.02]}
+{"id": "p-test-CAF-Maize (corn)-2012", "p": [0.98, 0.95, 0.72, 0.27, 0.05]}
+{"id": "p-test-CAN-Maize (corn)-2013", "p": [0.95, 0.9, 0.38, 0.08, 0.02]}
+{"id": "p-test-LUX-Maize (corn)-2010", "p": [0.98, 0.9, 0.58, 0.05, 0.02]}
+{"id": "p-test-PAN-Maize (corn)-2005", "p": [0.99, 0.95, 0.37, 0.03, 0.01]}
+{"id": "p-test-PAN-Maize (corn)-2012", "p": [0.98, 0.95, 0.6, 0.22, 0.08]}
+{"id": "p-test-TTO-Maize (corn)-2001", "p": [0.95, 0.88, 0.68, 0.28, 0.06]}
+{"id": "p-test-BLZ-Mangoes, guavas and mangosteens-2024", "p": [0.98, 0.87, 0.42, 0.22, 0.07]}
+{"id": "p-test-MOZ-Mangoes, guavas and mangosteens-2005", "p": [0.97, 0.78, 0.4, 0.15, 0.04]}
+{"id": "p-test-TLS-Meat of buffalo, fresh or chilled-2008", "p": [0.9, 0.55, 0.15, 0.05, 0.02]}
+{"id": "p-test-QAT-Meat of camels, fresh or chilled-2023", "p": [0.97, 0.9, 0.68, 0.32, 0.03]}
+{"id": "p-test-IRQ-Meat of camels, fresh or chilled (biological)-2013", "p": [0.97, 0.85, 0.58, 0.15, 0.03]}
+{"id": "p-test-QAT-Meat of camels, fresh or chilled (biological)-2023", "p": [0.95, 0.82, 0.66, 0.28, 0.05]}
+{"id": "p-test-LUX-Meat of cattle with the bone, fresh or chilled-2008", "p": [0.98, 0.95, 0.78, 0.12, 0.02]}
+{"id": "p-test-QAT-Meat of cattle with the bone, fresh or chilled-2000", "p": [0.96, 0.88, 0.74, 0.36, 0.04]}
+{"id": "p-test-ZMB-Meat of cattle with the bone, fresh or chilled-2010", "p": [0.96, 0.7, 0.18, 0.04, 0.01]}
+{"id": "p-test-BLZ-Meat of cattle with the bone, fresh or chilled (biological)-2001", "p": [0.98, 0.92, 0.74, 0.2, 0.04]}
+{"id": "p-test-GUY-Meat of cattle with the bone, fresh or chilled (biological)-2023", "p": [0.93, 0.82, 0.4, 0.1, 0.02]}
+{"id": "p-test-MAR-Meat of cattle with the bone, fresh or chilled (biological)-2002", "p": [0.97, 0.84, 0.38, 0.09, 0.02]}
+{"id": "p-test-MOZ-Meat of cattle with the bone, fresh or chilled (biological)-2014", "p": [0.96, 0.8, 0.25, 0.05, 0.01]}
+{"id": "p-test-NCL-Meat of cattle with the bone, fresh or chilled (biological)-2017", "p": [0.99, 0.95, 0.6, 0.14, 0.02]}
+{"id": "p-test-TUN-Meat of cattle with the bone, fresh or chilled (biological)-2004", "p": [0.97, 0.94, 0.5, 0.13, 0.03]}
+{"id": "p-test-COG-Meat of chickens, fresh or chilled-2000", "p": [0.98, 0.95, 0.55, 0.13, 0.02]}
+{"id": "p-test-MWI-Meat of chickens, fresh or chilled-2013", "p": [0.96, 0.84, 0.38, 0.13, 0.02]}
+{"id": "p-test-HUN-Meat of chickens, fresh or chilled (biological)-2022", "p": [0.99, 0.93, 0.2, 0.03, 0.01]}
+{"id": "p-test-IRQ-Meat of chickens, fresh or chilled (biological)-2005", "p": [0.97, 0.88, 0.55, 0.12, 0.02]}
+{"id": "p-test-SUR-Meat of ducks, fresh or chilled-2015", "p": [0.97, 0.9, 0.45, 0.08, 0.02]}
+{"id": "p-test-BLR-Meat of ducks, fresh or chilled (biological)-2014", "p": [0.98, 0.78, 0.3, 0.06, 0.02]}
+{"id": "p-test-HUN-Meat of ducks, fresh or chilled (biological)-2005", "p": [0.97, 0.9, 0.3, 0.06, 0.02]}
+{"id": "p-test-PAN-Meat of ducks, fresh or chilled (biological)-2020", "p": [0.96, 0.92, 0.63, 0.26, 0.04]}
+{"id": "p-test-CYP-Meat of goat, fresh or chilled-2018", "p": [0.95, 0.78, 0.45, 0.06, 0.01]}
+{"id": "p-test-MLI-Meat of goat, fresh or chilled-2006", "p": [0.95, 0.84, 0.38, 0.09, 0.02]}
+{"id": "p-test-ZMB-Meat of goat, fresh or chilled-2012", "p": [0.95, 0.9, 0.3, 0.06, 0.02]}
+{"id": "p-test-GHA-Meat of goat, fresh or chilled (biological)-2001", "p": [0.97, 0.88, 0.4, 0.06, 0.02]}
+{"id": "p-test-QAT-Meat of goat, fresh or chilled (biological)-2021", "p": [0.93, 0.85, 0.68, 0.38, 0.03]}
+{"id": "p-test-CYP-Meat of pig with the bone, fresh or chilled-2004", "p": [0.98, 0.93, 0.58, 0.16, 0.02]}
+{"id": "p-test-LUX-Meat of pig with the bone, fresh or chilled-2019", "p": [0.97, 0.9, 0.38, 0.06, 0.01]}
+{"id": "p-test-MLI-Meat of pig with the bone, fresh or chilled-2004", "p": [0.99, 0.95, 0.68, 0.15, 0.03]}
+{"id": "p-test-MOZ-Meat of pig with the bone, fresh or chilled-2007", "p": [0.97, 0.88, 0.38, 0.07, 0.02]}
+{"id": "p-test-ZMB-Meat of pig with the bone, fresh or chilled-2013", "p": [0.99, 0.95, 0.38, 0.07, 0.01]}
+{"id": "p-test-BLR-Meat of pig with the bone, fresh or chilled (biological)-2000", "p": [0.99, 0.92, 0.5, 0.06, 0.02]}
+{"id": "p-test-BRA-Meat of pig with the bone, fresh or chilled (biological)-2014", "p": [0.99, 0.96, 0.3, 0.05, 0.02]}
+{"id": "p-test-CAN-Meat of pig with the bone, fresh or chilled (biological)-2003", "p": [0.98, 0.93, 0.78, 0.2, 0.04]}
+{"id": "p-test-COG-Meat of pig with the bone, fresh or chilled (biological)-2009", "p": [0.97, 0.9, 0.55, 0.14, 0.05]}
+{"id": "p-test-PAN-Meat of pig with the bone, fresh or chilled (biological)-2003", "p": [0.98, 0.95, 0.55, 0.1, 0.02]}
+{"id": "p-test-TTO-Meat of pig with the bone, fresh or chilled (biological)-2000", "p": [0.92, 0.78, 0.46, 0.11, 0.02]}
+{"id": "p-test-CYP-Meat of rabbits and hares, fresh or chilled-2000", "p": [0.95, 0.85, 0.52, 0.11, 0.02]}
+{"id": "p-test-COG-Meat of sheep, fresh or chilled-2000", "p": [0.97, 0.9, 0.5, 0.08, 0.02]}
+{"id": "p-test-COG-Meat of sheep, fresh or chilled-2011", "p": [0.98, 0.9, 0.52, 0.14, 0.02]}
+{"id": "p-test-NCL-Meat of sheep, fresh or chilled (biological)-2015", "p": [0.96, 0.86, 0.36, 0.06, 0.02]}
+{"id": "p-test-BLR-Meat of turkeys, fresh or chilled (biological)-2018", "p": [0.97, 0.9, 0.5, 0.09, 0.03]}
+{"id": "p-test-AUS-Millet-2000", "p": [0.95, 0.88, 0.7, 0.4, 0.1]}
+{"id": "p-test-HUN-Millet-2010", "p": [0.99, 0.88, 0.52, 0.04, 0.015]}
+{"id": "p-test-LKA-Millet-2021", "p": [0.95, 0.82, 0.55, 0.2, 0.07]}
+{"id": "p-test-BLR-Natural honey-2007", "p": [0.97, 0.86, 0.38, 0.12, 0.03]}
+{"id": "p-test-BLZ-Natural honey-2024", "p": [0.96, 0.5, 0.14, 0.035, 0.008]}
+{"id": "p-test-CAN-Natural honey-2006", "p": [0.93, 0.8, 0.32, 0.1, 0.02]}
+{"id": "p-test-GNB-Natural honey-2008", "p": [0.96, 0.6, 0.26, 0.06, 0.02]}
+{"id": "p-test-GNB-Natural honey-2007", "p": [0.93, 0.55, 0.2, 0.05, 0.02]}
+{"id": "p-test-MAR-Natural honey-2001", "p": [0.95, 0.79, 0.45, 0.14, 0.03]}
+{"id": "p-test-TTO-Natural honey-2000", "p": [0.92, 0.74, 0.48, 0.1, 0.025]}
+{"id": "p-test-HUN-Oats-2005", "p": [0.99, 0.95, 0.55, 0.07, 0.02]}
+{"id": "p-test-IRQ-Okra-2022", "p": [0.96, 0.84, 0.6, 0.28, 0.06]}
+{"id": "p-test-MWI-Okra-2013", "p": [0.88, 0.72, 0.38, 0.06, 0.02]}
+{"id": "p-test-AUS-Olives-2003", "p": [0.97, 0.93, 0.78, 0.4, 0.05]}
+{"id": "p-test-AUS-Onions and shallots, dry (excluding dehydrated)-2007", "p": [0.95, 0.82, 0.39, 0.08, 0.03]}
+{"id": "p-test-GHA-Onions and shallots, dry (excluding dehydrated)-2022", "p": [0.94, 0.8, 0.48, 0.1, 0.03]}
+{"id": "p-test-JPN-Onions and shallots, dry (excluding dehydrated)-2003", "p": [0.99, 0.95, 0.72, 0.34, 0.05]}
+{"id": "p-test-MLT-Onions and shallots, dry (excluding dehydrated)-2006", "p": [0.99, 0.96, 0.78, 0.18, 0.03]}
+{"id": "p-test-PAN-Onions and shallots, dry (excluding dehydrated)-2014", "p": [0.99, 0.93, 0.55, 0.2, 0.04]}
+{"id": "p-test-QAT-Onions and shallots, dry (excluding dehydrated)-2019", "p": [0.97, 0.84, 0.42, 0.16, 0.04]}
+{"id": "p-test-ZMB-Onions and shallots, dry (excluding dehydrated)-2018", "p": [0.95, 0.82, 0.55, 0.08, 0.03]}
+{"id": "p-test-CYP-Onions and shallots, green-2004", "p": [0.97, 0.87, 0.62, 0.38, 0.12]}
+{"id": "p-test-IRQ-Onions and shallots, green-2017", "p": [0.96, 0.82, 0.55, 0.3, 0.06]}
+{"id": "p-test-MAR-Onions and shallots, green-2020", "p": [0.92, 0.62, 0.33, 0.13, 0.04]}
+{"id": "p-test-BRA-Oranges-2022", "p": [0.97, 0.88, 0.55, 0.15, 0.04]}
+{"id": "p-test-GUY-Oranges-2008", "p": [0.97, 0.82, 0.45, 0.16, 0.04]}
+{"id": "p-test-MOZ-Oranges-2006", "p": [0.96, 0.76, 0.45, 0.17, 0.05]}
+{"id": "p-test-NCL-Oranges-2017", "p": [0.95, 0.88, 0.73, 0.39, 0.17]}
+{"id": "p-test-IRQ-Other beans, green-2022", "p": [0.98, 0.88, 0.45, 0.06, 0.03]}
+{"id": "p-test-JPN-Other beans, green-2006", "p": [0.97, 0.9, 0.74, 0.14, 0.05]}
+{"id": "p-test-AUS-Other berries and fruits of the genus vaccinium n.e.c.-2020", "p": [0.95, 0.88, 0.7, 0.38, 0.17]}
+{"id": "p-test-MLT-Other berries and fruits of the genus vaccinium n.e.c.-2018", "p": [0.96, 0.88, 0.72, 0.5, 0.28]}
+{"id": "p-test-TUN-Other citrus fruit, n.e.c.-2020", "p": [0.88, 0.72, 0.32, 0.08, 0.02]}
+{"id": "p-test-COG-Other fruits, n.e.c.-2002", "p": [0.9, 0.8, 0.58, 0.27, 0.07]}
+{"id": "p-test-VUT-Other fruits, n.e.c.-2000", "p": [0.9, 0.82, 0.55, 0.3, 0.12]}
+{"id": "p-test-VUT-Other fruits, n.e.c.-2002", "p": [0.88, 0.72, 0.55, 0.22, 0.07]}
+{"id": "p-test-MWI-Other pulses n.e.c.-2007", "p": [0.93, 0.55, 0.32, 0.12, 0.04]}
+{"id": "p-test-LKA-Other stimulant, spice and aromatic crops, n.e.c.-2000", "p": [0.85, 0.4, 0.15, 0.06, 0.03]}
+{"id": "p-test-JPN-Other vegetables, fresh n.e.c.-2007", "p": [0.96, 0.9, 0.66, 0.34, 0.06]}
+{"id": "p-test-QAT-Other vegetables, fresh n.e.c.-2023", "p": [0.93, 0.78, 0.55, 0.14, 0.04]}
+{"id": "p-test-SUR-Other vegetables, fresh n.e.c.-2019", "p": [0.97, 0.82, 0.6, 0.32, 0.13]}
+{"id": "p-test-VUT-Other vegetables, fresh n.e.c.-2003", "p": [0.96, 0.86, 0.7, 0.52, 0.38]}
+{"id": "p-test-GNB-Palm kernels-2009", "p": [0.95, 0.8, 0.45, 0.15, 0.06]}
+{"id": "p-test-AUS-Papayas-2024", "p": [0.93, 0.87, 0.62, 0.15, 0.03]}
+{"id": "p-test-SUR-Papayas-2016", "p": [0.97, 0.9, 0.66, 0.33, 0.09]}
+{"id": "p-test-MAR-Peaches and nectarines-2019", "p": [0.9, 0.78, 0.45, 0.12, 0.02]}
+{"id": "p-test-BLZ-Peas, dry-2021", "p": [0.97, 0.88, 0.55, 0.28, 0.05]}
+{"id": "p-test-MWI-Peas, dry-2015", "p": [0.92, 0.66, 0.36, 0.1, 0.03]}
+{"id": "p-test-BLR-Peas, green-2012", "p": [0.95, 0.78, 0.45, 0.13, 0.03]}
+{"id": "p-test-HUN-Peas, green-2020", "p": [0.88, 0.78, 0.5, 0.15, 0.03]}
+{"id": "p-test-JPN-Peas, green-2010", "p": [0.97, 0.9, 0.62, 0.2, 0.04]}
+{"id": "p-test-TUN-Peas, green-2015", "p": [0.95, 0.88, 0.55, 0.13, 0.03]}
+{"id": "p-test-BRA-Pepper (Piper spp.), raw-2022", "p": [0.88, 0.68, 0.38, 0.1, 0.04]}
+{"id": "p-test-AUS-Pineapples-2014", "p": [0.98, 0.93, 0.82, 0.55, 0.1]}
+{"id": "p-test-GNB-Pineapples-2007", "p": [0.9, 0.58, 0.34, 0.14, 0.035]}
+{"id": "p-test-JPN-Pineapples-2024", "p": [0.99, 0.97, 0.75, 0.55, 0.22]}
+{"id": "p-test-MLI-Pineapples-2004", "p": [0.96, 0.88, 0.68, 0.34, 0.06]}
+{"id": "p-test-SUR-Pineapples-2001", "p": [0.94, 0.72, 0.3, 0.1, 0.03]}
+{"id": "p-test-TLS-Pineapples-2021", "p": [0.97, 0.9, 0.55, 0.28, 0.1]}
+{"id": "p-test-GHA-Plantains and cooking bananas-2003", "p": [0.96, 0.88, 0.58, 0.2, 0.06]}
+{"id": "p-test-MLI-Plantains and cooking bananas-2024", "p": [0.8, 0.52, 0.34, 0.13, 0.04]}
+{"id": "p-test-BLR-Plums and sloes-2020", "p": [0.95, 0.78, 0.37, 0.09, 0.02]}
+{"id": "p-test-CAN-Plums and sloes-2005", "p": [0.96, 0.9, 0.78, 0.52, 0.06]}
+{"id": "p-test-CYP-Plums and sloes-2017", "p": [0.98, 0.9, 0.68, 0.34, 0.09]}
+{"id": "p-test-IRQ-Plums and sloes-2020", "p": [0.98, 0.88, 0.72, 0.52, 0.06]}
+{"id": "p-test-CYP-Pomelos and grapefruits-2023", "p": [0.96, 0.9, 0.6, 0.13, 0.04]}
+{"id": "p-test-TUN-Pomelos and grapefruits-2000", "p": [0.88, 0.72, 0.4, 0.17, 0.05]}
+{"id": "p-test-AUS-Potatoes-2011", "p": [0.985, 0.95, 0.72, 0.3, 0.05]}
+{"id": "p-test-GEO-Potatoes-2021", "p": [0.98, 0.78, 0.32, 0.08, 0.02]}
+{"id": "p-test-MOZ-Potatoes-2002", "p": [0.97, 0.82, 0.5, 0.17, 0.05]}
+{"id": "p-test-AUS-Pumpkins, squash and gourds-2007", "p": [0.95, 0.78, 0.4, 0.1, 0.02]}
+{"id": "p-test-BLZ-Pumpkins, squash and gourds-2003", "p": [0.95, 0.78, 0.4, 0.12, 0.05]}
+{"id": "p-test-GUY-Pumpkins, squash and gourds-2019", "p": [0.96, 0.62, 0.35, 0.12, 0.03]}
+{"id": "p-test-MLT-Pumpkins, squash and gourds-2014", "p": [0.97, 0.85, 0.66, 0.28, 0.05]}
+{"id": "p-test-QAT-Pumpkins, squash and gourds-2022", "p": [0.96, 0.9, 0.74, 0.34, 0.05]}
+{"id": "p-test-QAT-Pumpkins, squash and gourds-2017", "p": [0.97, 0.8, 0.68, 0.45, 0.08]}
+{"id": "p-test-TTO-Pumpkins, squash and gourds-2011", "p": [0.97, 0.9, 0.55, 0.16, 0.035]}
+{"id": "p-test-TUN-Quinces-2016", "p": [0.97, 0.84, 0.7, 0.1, 0.02]}
+{"id": "p-test-HUN-Raspberries-2008", "p": [0.96, 0.89, 0.38, 0.13, 0.03]}
+{"id": "p-test-QAT-Raw milk of camel-2020", "p": [0.98, 0.93, 0.78, 0.45, 0.06]}
+{"id": "p-test-BRA-Raw milk of cattle-2003", "p": [0.96, 0.88, 0.55, 0.2, 0.06]}
+{"id": "p-test-CAN-Raw milk of cattle-2024", "p": [0.98, 0.92, 0.62, 0.07, 0.03]}
+{"id": "p-test-GEO-Raw milk of cattle-2003", "p": [0.98, 0.8, 0.35, 0.06, 0.02]}
+{"id": "p-test-LKA-Raw milk of cattle-2014", "p": [0.98, 0.9, 0.42, 0.08, 0.025]}
+{"id": "p-test-MLT-Raw milk of cattle-2007", "p": [0.99, 0.95, 0.62, 0.04, 0.01]}
+{"id": "p-test-MOZ-Raw milk of cattle-2020", "p": [0.99, 0.9, 0.35, 0.12, 0.03]}
+{"id": "p-test-CYP-Raw milk of sheep-2004", "p": [0.97, 0.89, 0.66, 0.13, 0.03]}
+{"id": "p-test-BRA-Rice-2008", "p": [0.995, 0.97, 0.6, 0.17, 0.03]}
+{"id": "p-test-CAF-Rice-2012", "p": [0.99, 0.95, 0.72, 0.34, 0.04]}
+{"id": "p-test-GHA-Rice-2019", "p": [0.96, 0.88, 0.5, 0.08, 0.02]}
+{"id": "p-test-HUN-Rice-2015", "p": [0.97, 0.9, 0.55, 0.16, 0.03]}
+{"id": "p-test-IRQ-Rice-2004", "p": [0.99, 0.94, 0.58, 0.25, 0.06]}
+{"id": "p-test-LKA-Rice-2000", "p": [0.99, 0.94, 0.62, 0.12, 0.03]}
+{"id": "p-test-MLI-Rice-2020", "p": [0.97, 0.93, 0.58, 0.18, 0.04]}
+{"id": "p-test-NCL-Rice-2019", "p": [0.96, 0.78, 0.2, 0.04, 0.02]}
+{"id": "p-test-BRA-Rye-2023", "p": [0.97, 0.9, 0.42, 0.1, 0.02]}
+{"id": "p-test-CYP-Sesame seed-2013", "p": [0.97, 0.85, 0.6, 0.22, 0.05]}
+{"id": "p-test-LKA-Sesame seed-2003", "p": [0.98, 0.9, 0.45, 0.1, 0.03]}
+{"id": "p-test-MOZ-Sesame seed-2008", "p": [0.88, 0.66, 0.38, 0.1, 0.025]}
+{"id": "p-test-JPN-Silk-worm cocoons suitable for reeling-2006", "p": [0.94, 0.82, 0.58, 0.22, 0.05]}
+{"id": "p-test-AUS-Sorghum-2004", "p": [0.99, 0.95, 0.55, 0.15, 0.03]}
+{"id": "p-test-BLZ-Sorghum-2023", "p": [0.96, 0.88, 0.6, 0.12, 0.04]}
+{"id": "p-test-HUN-Sorghum-2020", "p": [0.97, 0.93, 0.2, 0.04, 0.02]}
+{"id": "p-test-IRQ-Sorghum-2020", "p": [0.97, 0.94, 0.6, 0.28, 0.12]}
+{"id": "p-test-AUS-Soya beans-2001", "p": [0.95, 0.9, 0.66, 0.16, 0.04]}
+{"id": "p-test-CAN-Soya beans-2005", "p": [0.99, 0.95, 0.38, 0.04, 0.01]}
+{"id": "p-test-HUN-Soya beans-2002", "p": [0.99, 0.96, 0.45, 0.07, 0.02]}
+{"id": "p-test-LKA-Soya beans-2016", "p": [0.97, 0.88, 0.45, 0.07, 0.02]}
+{"id": "p-test-SUR-Soya beans-2009", "p": [0.98, 0.95, 0.62, 0.13, 0.02]}
+{"id": "p-test-MLT-Spinach-2024", "p": [0.96, 0.86, 0.62, 0.16, 0.04]}
+{"id": "p-test-CYP-Strawberries-2008", "p": [0.97, 0.9, 0.42, 0.1, 0.03]}
+{"id": "p-test-LUX-Strawberries-2024", "p": [0.97, 0.94, 0.78, 0.42, 0.04]}
+{"id": "p-test-MAR-Strawberries-2017", "p": [0.88, 0.7, 0.36, 0.11, 0.02]}
+{"id": "p-test-HUN-Sugar beet-2016", "p": [0.98, 0.96, 0.38, 0.04, 0.02]}
+{"id": "p-test-BRA-Sugar cane-2004", "p": [0.97, 0.88, 0.6, 0.32, 0.07]}
+{"id": "p-test-COG-Sugar cane-2000", "p": [0.95, 0.88, 0.58, 0.22, 0.06]}
+{"id": "p-test-JPN-Sugar cane-2000", "p": [0.97, 0.93, 0.66, 0.38, 0.08]}
+{"id": "p-test-PAN-Sugar cane-2007", "p": [0.95, 0.88, 0.5, 0.13, 0.04]}
+{"id": "p-test-BLR-Sunflower seed-2007", "p": [0.97, 0.88, 0.4, 0.04, 0.01]}
+{"id": "p-test-HUN-Sunflower seed-2004", "p": [0.99, 0.95, 0.45, 0.1, 0.03]}
+{"id": "p-test-HUN-Sunflower seed-2023", "p": [0.98, 0.95, 0.42, 0.06, 0.02]}
+{"id": "p-test-GHA-Sweet potatoes-2018", "p": [0.97, 0.88, 0.55, 0.25, 0.12]}
+{"id": "p-test-JPN-Sweet potatoes-2006", "p": [0.97, 0.88, 0.55, 0.25, 0.04]}
+{"id": "p-test-LKA-Sweet potatoes-2023", "p": [0.88, 0.55, 0.16, 0.04, 0.015]}
+{"id": "p-test-TLS-Sweet potatoes-2008", "p": [0.88, 0.58, 0.22, 0.08, 0.02]}
+{"id": "p-test-BRA-Tangerines, mandarins, clementines-2020", "p": [0.9, 0.8, 0.4, 0.13, 0.05]}
+{"id": "p-test-JPN-Taro-2002", "p": [0.93, 0.82, 0.55, 0.3, 0.07]}
+{"id": "p-test-AUS-Tomatoes-2020", "p": [0.93, 0.78, 0.45, 0.08, 0.02]}
+{"id": "p-test-BLR-Tomatoes-2013", "p": [0.96, 0.86, 0.42, 0.09, 0.02]}
+{"id": "p-test-BRA-Tomatoes-2000", "p": [0.9, 0.72, 0.45, 0.12, 0.03]}
+{"id": "p-test-HUN-Tomatoes-2023", "p": [0.96, 0.9, 0.7, 0.18, 0.04]}
+{"id": "p-test-HUN-Tomatoes-2001", "p": [0.94, 0.73, 0.42, 0.12, 0.04]}
+{"id": "p-test-LKA-Tomatoes-2001", "p": [0.87, 0.55, 0.28, 0.12, 0.04]}
+{"id": "p-test-MLI-Tomatoes-2017", "p": [0.88, 0.78, 0.55, 0.18, 0.03]}
+{"id": "p-test-MOZ-Tomatoes-2020", "p": [0.96, 0.88, 0.52, 0.16, 0.045]}
+{"id": "p-test-SUR-Tomatoes-2010", "p": [0.97, 0.78, 0.45, 0.15, 0.04]}
+{"id": "p-test-TON-Tomatoes-2020", "p": [0.98, 0.9, 0.74, 0.36, 0.12]}
+{"id": "p-test-BLR-Triticale-2015", "p": [0.99, 0.97, 0.55, 0.04, 0.015]}
+{"id": "p-test-TUN-Triticale-2019", "p": [0.97, 0.88, 0.3, 0.06, 0.02]}
+{"id": "p-test-AUS-Unmanufactured tobacco-2000", "p": [0.95, 0.78, 0.42, 0.16, 0.05]}
+{"id": "p-test-CAN-Unmanufactured tobacco-2010", "p": [0.96, 0.86, 0.62, 0.18, 0.03]}
+{"id": "p-test-GEO-Watermelons-2009", "p": [0.98, 0.85, 0.45, 0.14, 0.05]}
+{"id": "p-test-MLI-Watermelons-2010", "p": [0.98, 0.94, 0.62, 0.17, 0.04]}
+{"id": "p-test-BLR-Wheat-2005", "p": [0.995, 0.97, 0.4, 0.045, 0.012]}
+{"id": "p-test-HUN-Wheat-2023", "p": [0.99, 0.95, 0.42, 0.04, 0.01]}
+{"id": "p-test-MAR-Wheat-2009", "p": [0.95, 0.72, 0.28, 0.06, 0.03]}
+{"id": "p-test-MAR-Wheat-2015", "p": [0.96, 0.89, 0.52, 0.17, 0.04]}
+{"id": "p-test-TUN-Wheat-2008", "p": [0.98, 0.95, 0.6, 0.24, 0.05]}
+{"id": "p-test-GNB-Yams-2007", "p": [0.8, 0.55, 0.26, 0.09, 0.03]}
+{"id": "p-test-NCL-Yams-2016", "p": [0.96, 0.85, 0.58, 0.32, 0.1]}
+{"id": "p-test-TON-Yams-2024", "p": [0.95, 0.82, 0.55, 0.1, 0.03]}
+{"id": "p-test-TTO-Yautia-2000", "p": [0.92, 0.75, 0.55, 0.25, 0.05]}

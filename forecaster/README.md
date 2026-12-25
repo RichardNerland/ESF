@@ -8,6 +8,22 @@ The idea follows Mantic and Thinking Machines, [Training a scalable forecasting 
 Our version is simpler. The model gets one page of facts and has no search tools. It is also shown two simple forecasts, past rates and boosted trees, and is scored only on what happened.
 In training, both come from models that never saw that country or report. `--no-hints` (or `hints=False` in training) leaves them out.
 
+## What we decided, 25 December 2026
+
+- **Use Claude Opus 5.6 for estimates in the larger price work.** One reply a question, high effort, one question a call.
+- **Do not pay to train Inkling 2 Small.** Trained Mini would need to cut its error by 25% on costs, 33% on farm prices and 5% on EU imports to match untrained Opus. Think again only if we need more estimates than a subscription can carry, or a newer Inkling closes the gap.
+
+What carries over to price work:
+
+- **Give the model comparable figures.** Every question lists the same kind of number from other countries or reports. We have not tested Opus without them.
+- **Ask for chances at several levels, not one number.** That shows how unsure an estimate is, and it can be scored.
+- **An estimate is not a source.** Label it as a model estimate, and never store it beside observed prices as if it were one.
+- **Opus partly works from prices it remembers.** Its lead may be smaller for goods and places nobody has published on. Test it on newly collected prices before relying on it there.
+- **It says nothing yet about export booms.** Opus was not tested on `exports`.
+- **Keep questions about the same thing in separate calls.** One question can show the answer to another.
+
+The models' forecasts on the two public test sets are in `results/`. The `costs` forecasts and all model replies stay on the computer that ran them, because those questions are private. The question files are rebuilt with `build`, and may shift if the sources revise their figures.
+
 ## Questions
 
 Each one asks for the chance that a number reaches each of three to five levels.
@@ -142,4 +158,4 @@ uv run python -m esf_forecaster.sample --set eu_imports_test --limit 300 --model
 
 ## Not built yet
 
-Search tools that only see what was known at the time, questions made from news, and the step that turns an uncertain cost into "is it worth $1,000 to find out?".
+Scoring the saved November and December forecasts once Eurostat publishes, putting recent world prices in the EU questions, search tools that only see what was known at the time, questions made from news, and the step that turns an uncertain cost into "is it worth $1,000 to find out?".
