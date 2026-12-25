@@ -1,7 +1,7 @@
 # Forecaster: train an Inkling model on export and cost questions
 
 Builds forecasting questions from our data, scores any forecast the same way, and trains an Inkling model on [Tinker](https://tinker-docs.thinkingmachines.ai/tinker/).
-**No model has been trained yet.** The questions, rivals, scoring and training code are ready. It needs a Tinker key.
+**No model has been trained yet.** The questions, rivals, scoring and training code are ready. It needs a Tinker login.
 
 The idea follows Mantic and Thinking Machines, [Training a scalable forecasting agent](https://thinkingmachines.ai/news/training-a-scalable-forecasting-agent/): reward a model with the log score of its forecast, and mix in a reference forecast to cut noise.
 Our version is simpler. The model gets one page of facts and has no search tools, and the reference is a small statistical model, not a group of frontier models.
@@ -42,7 +42,7 @@ env -u VIRTUAL_ENV uv sync --extra train
 uv run pytest -q                                                                  # no key, no network
 uv run python -m esf_forecaster.build --parquet ../data/parquet                   # about 5 minutes the first time, mostly Eurostat
 
-export TINKER_API_KEY=...
+uv run tinker auth login                                                          # once; or set TINKER_API_KEY
 uv run python -m esf_forecaster.sample --set eu_imports_test --limit 300          # the untrained model, on the free Mini
 uv run python -m esf_forecaster.sample --set exports_test_2003_20y --limit 300 --recognise
 uv run python -m esf_forecaster.train                                             # free Mini, 132 steps

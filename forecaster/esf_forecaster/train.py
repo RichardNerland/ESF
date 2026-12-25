@@ -1,16 +1,16 @@
 """Train an Inkling model on the questions.  uv run --extra train python -m esf_forecaster.train
 
-Needs TINKER_API_KEY. The default model is the free, rate-limited Inkling 2 Mini. For the real run add model_name=thinkingmachines/Inkling-2-Small.
+Needs a Tinker login (`uv run tinker auth login`) or TINKER_API_KEY. The default model is the free, rate-limited Inkling 2 Mini. For the real run add model_name=thinkingmachines/Inkling-2-Small.
 Batch, learning rate and rank follow Tinker's own forecasting recipe; group size and outcome_share are our guesses to tune on the check set.
 """
 from __future__ import annotations
 
 import asyncio
-import os
 from datetime import datetime
 
 import chz
 import tml_renderers
+from tinker.auth import tinker_has_credentials
 from tinker_cookbook import cli_utils
 from tinker_cookbook.rl import train
 
@@ -48,7 +48,7 @@ def training_config(cfg: Config) -> train.Config:
 
 
 async def main(cfg: Config) -> None:
-    assert os.environ.get("TINKER_API_KEY"), "set TINKER_API_KEY first"
+    assert tinker_has_credentials(), "run `uv run tinker auth login` first, or set TINKER_API_KEY"
     config = training_config(cfg)
     cli_utils.check_log_dir(config.log_path, behavior_if_exists=cfg.behavior_if_log_dir_exists)
     await train.main(config)

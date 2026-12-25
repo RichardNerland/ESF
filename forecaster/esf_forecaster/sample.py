@@ -8,7 +8,6 @@ from __future__ import annotations
 import argparse
 import asyncio
 import csv
-import os
 import re
 from collections.abc import Awaitable, Callable, Sequence
 from pathlib import Path
@@ -26,10 +25,11 @@ NAME_IT = "\n\nIgnore the forecast. Which country is this? Reply with only its t
 def client(model: str, checkpoint: str | None, max_tokens: int) -> Ask:
     import tinker
     import tml_renderers
+    from tinker.auth import tinker_has_credentials
     from tinker_cookbook.completers import TinkerMessageCompleter
     from tinker_cookbook.messages import get_text_content
 
-    assert os.environ.get("TINKER_API_KEY"), "set TINKER_API_KEY first"
+    assert tinker_has_credentials(), "run `uv run tinker auth login` first, or set TINKER_API_KEY"
     sampler = tinker.ServiceClient().create_sampling_client(base_model=model, model_path=checkpoint).result()
     complete = TinkerMessageCompleter(sampler, tml_renderers.get_default_renderer(model.split(":")[0]), max_tokens)
 
