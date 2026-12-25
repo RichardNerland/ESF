@@ -12,8 +12,15 @@ from tinker_cookbook.messages import Message, get_text_content
 from tinker_cookbook.rl.message_env import EnvFromMessageEnv, MessageEnv, MessageStepResult
 from tinker_cookbook.rl.types import Env, EnvGroupBuilder, RLDataset, RLDatasetBuilder
 from tml_renderers.renderer import Renderer
+from tml_renderers.renderers import Inkling2
 
 from .questions import INVALID, Question, load, parse, render, reward
+
+
+def renderer_for(model: str, effort: float) -> Renderer:
+    """Effort runs from 0 to 1. At the default of 0.9, Mini often runs out of room before it answers."""
+    assert "Inkling-2" in model, f"only set up for Inkling 2, not {model}"
+    return Inkling2(effort=effort)
 
 
 class ForecastEnv(MessageEnv):

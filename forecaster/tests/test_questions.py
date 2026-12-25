@@ -15,6 +15,11 @@ def line(*p: float) -> str:
     return json.dumps(dict(zip(("$1", "$5", "$10"), p)))
 
 
+def test_numbers_in_quotes_count():
+    assert parse('{"$1": "0.9", "$5": "0.5", "$10": "0.1"}', ask()) == (0.9, 0.5, 0.1)
+    assert parse('{"$1": "high", "$5": "0.5", "$10": "0.1"}', ask()) is None
+
+
 def test_reads_the_last_line_only():
     assert parse(f"thinking\n{line(1, 1, 1)}\nso\n{line(0.9, 0.5, 0.1)}\n", ask()) == (0.9, 0.5, 0.1)
     assert parse(f"```json\n{line(0.9, 0.5, 0.1)}\n```", ask()) == (0.9, 0.5, 0.1)

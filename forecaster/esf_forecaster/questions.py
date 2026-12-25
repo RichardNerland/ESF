@@ -42,10 +42,10 @@ class Question:
 
 def render(q: Question) -> str:
     keys = "\n".join(f"- {label}" for label in q.labels)
-    example = json.dumps({label: "probability" for label in q.labels}, ensure_ascii=False)
+    example = "{" + ", ".join(f"{json.dumps(label, ensure_ascii=False)}: <number>" for label in q.labels) + "}"
     return (f"{q.prompt}\n\nGive the probability that the number is at or above each level:\n{keys}\n\n"
             f"Each probability is between 0 and 1, and none may be higher than the one before it. "
-            f"End with one line of JSON in this form, with numbers in place of the word probability:\n{example}")
+            f"End with one line of JSON in this form, with a plain number in place of each <number>:\n{example}")
 
 
 def parse(text: str, q: Question) -> tuple[float, ...] | None:
@@ -59,10 +59,13 @@ def parse(text: str, q: Question) -> tuple[float, ...] | None:
         return None
     if not isinstance(raw, dict) or set(raw) != set(q.labels):
         return None
-    p = [raw[label] for label in q.labels]
-    if any(isinstance(x, bool) or not isinstance(x, int | float) or not 0 <= x <= 1 for x in p):
+    try:
+        p = [math.nan if isinstance(raw[label], bool) else float(raw[label]) for label in q.labels]  # "0.4" in quotes is still a clear answer
+    except (TypeError, ValueError):
         return None
-    return tuple(map(float, p)) if all(a >= b for a, b in pairwise(p)) else None
+    if not all(0 <= x <= 1 for x in p):
+        return None
+    return tuple(p) if all(a >= b for a, b in pairwise(p)) else None
 
 
 def clip(p: float) -> float:

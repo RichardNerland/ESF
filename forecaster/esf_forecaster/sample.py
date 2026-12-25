@@ -22,16 +22,17 @@ Ask = Callable[[str], Awaitable[str]]
 NAME_IT = "\n\nIgnore the forecast. Which country is this? Reply with only its three-letter ISO code, your best guess."
 
 
-def client(model: str, checkpoint: str | None, max_tokens: int) -> Ask:
+def client(model: str, checkpoint: str | None, max_tokens: int, effort: float) -> Ask:
     import tinker
-    import tml_renderers
     from tinker.auth import tinker_has_credentials
     from tinker_cookbook.completers import TinkerMessageCompleter
     from tinker_cookbook.messages import get_text_content
 
+    from .env import renderer_for
+
     assert tinker_has_credentials(), "run `uv run tinker auth login` first, or set TINKER_API_KEY"
     sampler = tinker.ServiceClient().create_sampling_client(base_model=model, model_path=checkpoint).result()
-    complete = TinkerMessageCompleter(sampler, tml_renderers.get_default_renderer(model.split(":")[0]), max_tokens)
+    complete = TinkerMessageCompleter(sampler, renderer_for(model, effort), max_tokens)
 
     async def ask(prompt: str) -> str:
         return get_text_content(await complete([{"role": "user", "content": prompt}]))
@@ -77,12 +78,13 @@ def main() -> None:
     a.add_argument("--limit", type=int)
     a.add_argument("--runs", type=int, default=1)
     a.add_argument("--max-tokens", type=int, default=8_192)
+    a.add_argument("--effort", type=float, default=0.2)
     a.add_argument("--recognise", action="store_true")
     args = a.parse_args()
     qs = load(args.data / f"{args.set}.jsonl")
     if args.limit and args.limit < len(qs):
         qs = [qs[i] for i in sorted(np.random.default_rng(0).choice(len(qs), args.limit, replace=False))]
-    ask, folder = client(args.model, args.checkpoint, args.max_tokens), args.data / "forecasts"
+    ask, folder = client(args.model, args.checkpoint, args.max_tokens, args.effort), args.data / "forecasts"
     if args.recognise:
         named = asyncio.run(recognise(ask, qs))
         with open(folder / f"{args.set}.{args.name}.recognised.csv", "w", newline="") as fh:
