@@ -39,7 +39,7 @@ def test_missing_forecasts_count_against_you():
     assert score.scores(qs, {}).tolist() == [INVALID] * 10
 
 
-def test_reference_forecasts_cover_every_training_question():
+def test_held_out_forecasts_cover_every_training_question():
     qs = many(300, 1)
     assert all(set(rivals.held_out(f, qs)) == {q.id for q in qs} for f in (rivals.trees, rivals.base_rate))
 

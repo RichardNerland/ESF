@@ -13,7 +13,8 @@ from pathlib import Path
 
 FLOOR = 0.001  # probabilities are held within 0.1% and 99.9%, so one miss cannot swamp a batch
 INVALID = -2.0  # worse than any sensible forecast: always saying 50% scores -0.69
-EXPORTS, COSTS, EU = "exports", "costs", "eu_imports"
+EXPORTS, COSTS, EU, FARM_PRICES = "exports", "costs", "eu_imports", "farm_prices"
+HINTS = {"past_rate": "How often past cases of this kind reached each level", "trees": "A statistical model that sees only the numbers above, not what the product or place is"}
 
 
 @dataclass(frozen=True)
@@ -28,11 +29,12 @@ class Question:
     value: float | None = None  # None until it resolves
     weight: float = 1.0  # how many real cases this one stands for
     features: dict[str, float] = field(default_factory=dict)
-    reference: tuple[float, ...] | None = None  # a rival's forecast, used only in the training reward
+    hints: dict[str, tuple[float, ...]] = field(default_factory=dict)  # the rivals' forecasts, shown to the model
 
     def __post_init__(self) -> None:
         assert self.levels and list(self.levels) == sorted(set(self.levels)), self.id
         assert len(self.labels) == len(self.levels), self.id
+        assert set(self.hints) <= set(HINTS) and all(len(p) == len(self.levels) for p in self.hints.values()), self.id
 
     @property
     def outcomes(self) -> tuple[int, ...]:
@@ -40,10 +42,16 @@ class Question:
         return tuple(int(self.value >= level) for level in self.levels)
 
 
-def render(q: Question) -> str:
+def show_hints(q: Question) -> str:
+    assert set(q.hints) == set(HINTS), f"{q.id} is missing the rivals' forecasts"
+    lines = "\n".join(f"- {text}: " + ", ".join(f"{label}: {p:.1%}" for label, p in zip(q.labels, q.hints[who])) for who, text in HINTS.items())
+    return f"\n\nTwo simple forecasts of the chance of reaching each level:\n{lines}\nStart from these, and move away only for a reason."
+
+
+def render(q: Question, hints: bool = True) -> str:
     keys = "\n".join(f"- {label}" for label in q.labels)
     example = "{" + ", ".join(f"{json.dumps(label, ensure_ascii=False)}: <number>" for label in q.labels) + "}"
-    return (f"{q.prompt}\n\nGive the probability that the number is at or above each level:\n{keys}\n\n"
+    return (f"{q.prompt}{show_hints(q) if hints else ''}\n\nGive the probability that the number is at or above each level:\n{keys}\n\n"
             f"Each probability is between 0 and 1, and none may be higher than the one before it. "
             f"End with one line of JSON in this form, with a plain number in place of each <number>:\n{example}")
 
@@ -72,22 +80,14 @@ def clip(p: float) -> float:
     return min(max(p, FLOOR), 1 - FLOOR)
 
 
-def log_score(p: Sequence[float], target: Sequence[float]) -> float:
-    """Average log score. Targets are 0 or 1 for a real outcome, or a rival's probabilities."""
-    assert len(p) == len(target)
-    return sum(t * math.log(clip(a)) + (1 - t) * math.log(1 - clip(a)) for a, t in zip(p, target)) / len(p)
+def log_score(p: Sequence[float], outcomes: Sequence[int]) -> float:
+    assert len(p) == len(outcomes)
+    return sum(math.log(clip(a) if y else 1 - clip(a)) for a, y in zip(p, outcomes)) / len(p)
 
 
-def reward(p: Sequence[float] | None, q: Question, outcome_share: float = 1.0) -> float:
-    """outcome_share 1 scores against what happened. Below 1, the rest scores against the reference forecast, which cuts noise."""
-    assert 0 <= outcome_share <= 1
-    if p is None:
-        return INVALID
-    real = log_score(p, q.outcomes)
-    if outcome_share == 1:
-        return real
-    assert q.reference is not None, f"{q.id} has no reference forecast"
-    return outcome_share * real + (1 - outcome_share) * log_score(p, q.reference)
+def reward(p: Sequence[float] | None, q: Question) -> float:
+    """Scores only what happened. The rivals' forecasts are in the prompt, so rewarding agreement with them would teach copying."""
+    return INVALID if p is None else log_score(p, q.outcomes)
 
 
 def save(path: Path, questions: Iterable[Question]) -> None:
@@ -99,8 +99,7 @@ def load(path: Path) -> list[Question]:
     out = []
     for line in path.read_text(encoding="utf-8").splitlines():
         d = json.loads(line)
-        for k in ("levels", "labels", "reference"):
-            d[k] = None if d[k] is None else tuple(d[k])
+        d |= {"levels": tuple(d["levels"]), "labels": tuple(d["labels"]), "hints": {k: tuple(p) for k, p in d["hints"].items()}}
         out.append(Question(**d))
     assert len({q.id for q in out}) == len(out), f"repeated ids in {path}"
     return out

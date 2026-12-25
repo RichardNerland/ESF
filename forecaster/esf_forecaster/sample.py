@@ -50,9 +50,9 @@ async def replies(ask: Ask, prompts: Sequence[str], at_once: int = 32) -> list[s
     return list(await asyncio.gather(*(one(p) for p in prompts)))
 
 
-async def forecast(ask: Ask, qs: Sequence[Question], runs: int) -> Forecasts:
+async def forecast(ask: Ask, qs: Sequence[Question], runs: int, hints: bool = True) -> Forecasts:
     """Average the valid replies. A question with none is left out, and scores as invalid."""
-    texts = await replies(ask, [render(q) for q in qs for _ in range(runs)])
+    texts = await replies(ask, [render(q, hints) for q in qs for _ in range(runs)])
     out: Forecasts = {}
     for i, q in enumerate(qs):
         good = [p for t in texts[i * runs:(i + 1) * runs] if (p := parse(t, q)) is not None]
@@ -79,6 +79,7 @@ def main() -> None:
     a.add_argument("--runs", type=int, default=1)
     a.add_argument("--max-tokens", type=int, default=8_192)
     a.add_argument("--effort", type=float, default=0.2)
+    a.add_argument("--no-hints", action="store_true", help="leave the rivals' forecasts out of the question")
     a.add_argument("--recognise", action="store_true")
     args = a.parse_args()
     qs = load(args.data / f"{args.set}.jsonl")
@@ -91,13 +92,13 @@ def main() -> None:
             csv.writer(fh).writerows([("id", "named"), *named.items()])
         print(f"named {sum(named.values())} of {len(named)} hidden countries")
         return
-    f = asyncio.run(forecast(ask, qs, args.runs))
+    f = asyncio.run(forecast(ask, qs, args.runs, not args.no_hints))
     score.save(folder / f"{args.set}.{args.name}.jsonl", f)
     if qs[0].value is None:
         print(f"saved {len(f)} forecasts; nothing to score until the numbers come out")
         return
     ids = {q.id for q in qs}
-    rivals = {who: {k: p for k, p in score.load(folder / f"{args.set}.{who}.jsonl").items() if k in ids} for who in ("base_rate", "trees")}
+    rivals = {who: {k: p for k, p in score.load(folder / f"{args.set}.{who}.jsonl").items() if k in ids} for who in ("past_rate", "trees")}
     for who, theirs in rivals.items():
         print(score.report(qs, {who: theirs, args.name: f}, who) + "\n")
 

@@ -4,7 +4,9 @@ import math
 import numpy as np
 import pytest
 
-from esf_forecaster.questions import INVALID, Question, load, log_score, money, parse, render, reward, save
+from esf_forecaster.questions import INVALID, Question, load, money, parse, render, reward, save
+
+HINTED = {"past_rate": (0.8, 0.4, 0.1), "trees": (0.7, 0.3, 0.1)}
 
 
 def ask(value: float | None = 7.0, **kw) -> Question:
@@ -32,24 +34,27 @@ def test_bad_replies_score_as_invalid(bad):
 
 
 def test_prompt_never_holds_the_answer():
-    text = render(ask(value=7.123))
+    text = render(ask(value=7.123, hints=HINTED))
     assert "7.123" not in text and all(x in text for x in ("$1", "$5", "$10"))
 
 
 def test_honest_forecast_scores_best():
     rng = np.random.default_rng(0)
     q, truth = ask(), (0.7, 0.3, 0.02)
-    expected = lambda p: log_score(p, truth)
+    expected = lambda p: sum(t * math.log(a) + (1 - t) * math.log(1 - a) for a, t in zip(p, truth))
     assert all(expected(truth) >= expected(tuple(rng.random(3))) for _ in range(500))
     assert reward((0.5, 0.5, 0.5), q) == pytest.approx(math.log(0.5)) and INVALID < math.log(0.5)
 
 
-def test_reference_mix():
-    q = ask(reference=(0.8, 0.4, 0.1))
-    p = (0.9, 0.5, 0.2)
-    assert reward(p, q, 0.5) == pytest.approx((log_score(p, (1, 1, 0)) + log_score(p, q.reference)) / 2)
+def test_hints_are_shown_only_when_asked_for():
+    q = ask(hints=HINTED)
+    assert "80.0%" in render(q) and "70.0%" in render(q) and "80.0%" not in render(q, hints=False)
     with pytest.raises(AssertionError):
-        reward(p, ask(), 0.5)
+        render(ask())
+
+
+def test_hints_do_not_change_the_reward():
+    assert reward((0.9, 0.5, 0.2), ask(hints=HINTED)) == reward((0.9, 0.5, 0.2), ask())
 
 
 def test_open_questions_cannot_be_scored():
@@ -58,7 +63,7 @@ def test_open_questions_cannot_be_scored():
 
 
 def test_round_trip(tmp_path):
-    qs = [ask(id="a", features={"x": 1.0}, reference=(0.5, 0.4, 0.3)), ask(id="b", value=None)]
+    qs = [ask(id="a", features={"x": 1.0}, hints=HINTED), ask(id="b", value=None)]
     save(tmp_path / "q.jsonl", qs)
     assert load(tmp_path / "q.jsonl") == qs
 

@@ -1,7 +1,7 @@
 """Train an Inkling model on the questions.  uv run --extra train python -m esf_forecaster.train
 
 Needs a Tinker login (`uv run tinker auth login`) or TINKER_API_KEY. The default model is the free, rate-limited Inkling 2 Mini. For the real run add model_name=thinkingmachines/Inkling-2-Small.
-Batch, learning rate and rank follow Tinker's own forecasting recipe; group size and outcome_share are our guesses to tune on the check set.
+Batch, learning rate and rank follow Tinker's own forecasting recipe; group size is our guess to tune on the check set.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from tinker_cookbook import cli_utils
 from tinker_cookbook.rl import train
 
 from .env import ForecastDatasetBuilder, renderer_for
-from .questions import COSTS, EU, EXPORTS
+from .questions import COSTS, EU, FARM_PRICES
 
 FREE_MINI = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
 
@@ -23,12 +23,12 @@ FREE_MINI = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
 class Config:
     model_name: str = FREE_MINI
     data: str = "data"
-    families: tuple[str, ...] = (EXPORTS, COSTS, EU)
+    families: tuple[str, ...] = (COSTS, EU, FARM_PRICES)  # not exports: Mini can often name the hidden country
     questions_each: int = 700
     check_each: int = 60
     batch: int = 16
     group_size: int = 16
-    outcome_share: float = 0.5  # half the reward from what happened, half from the better rival's held-out forecast
+    hints: bool = True  # show the rivals' forecasts in the question
     learning_rate: float = 1e-4
     lora_rank: int = 32
     max_tokens: int = 8_192
@@ -42,7 +42,7 @@ class Config:
 def training_config(cfg: Config) -> train.Config:
     name = f"{cfg.model_name.split('/')[-1].replace(':', '-')}-{datetime.now():%Y%m%d-%H%M}"
     builder = ForecastDatasetBuilder(renderer=renderer_for(cfg.model_name, cfg.effort), data=cfg.data, families=cfg.families, questions_each=cfg.questions_each,
-                                     check_each=cfg.check_each, batch=cfg.batch, group_size=cfg.group_size, outcome_share=cfg.outcome_share, seed=cfg.seed)
+                                     check_each=cfg.check_each, batch=cfg.batch, group_size=cfg.group_size, hints=cfg.hints, seed=cfg.seed)
     return train.Config(model_name=cfg.model_name, recipe_name="esf_forecaster", dataset_builder=builder, log_path=cfg.log_path or f"runs/{name}", learning_rate=cfg.learning_rate,
                         lora_rank=cfg.lora_rank, max_tokens=cfg.max_tokens, loss_fn="stable_reinforce", eval_every=20, save_every=20, max_steps=cfg.max_steps)
 

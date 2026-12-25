@@ -55,7 +55,7 @@ def trees(train: Sequence[Question], ask: Sequence[Question], seed: int = 0) -> 
 
 
 def held_out(rival: Callable[[Sequence[Question], Sequence[Question]], Forecasts], train: Sequence[Question], folds: int = 5) -> Forecasts:
-    """A forecast for each training question from a rival that never saw its country or report. The better one becomes the reference in the reward."""
+    """A forecast for each training question from a rival that never saw its country or report. These are the hints shown in training."""
     out: Forecasts = {}
     groups = [q.cluster for q in train]
     for a, b in GroupKFold(folds).split(np.zeros(len(train)), groups=groups):

@@ -24,16 +24,16 @@ def renderer_for(model: str, effort: float) -> Renderer:
 
 
 class ForecastEnv(MessageEnv):
-    def __init__(self, q: Question, outcome_share: float):
-        self.q, self.outcome_share = q, outcome_share
+    def __init__(self, q: Question, hints: bool):
+        self.q, self.hints = q, hints
 
     async def initial_observation(self) -> list[Message]:
-        return [{"role": "user", "content": render(self.q)}]
+        return [{"role": "user", "content": render(self.q, self.hints)}]
 
     async def step(self, message: Message) -> MessageStepResult:
         p = parse(get_text_content(message), self.q)
         metrics = {"valid": float(p is not None), "log_score": reward(p, self.q)}
-        return MessageStepResult(reward=reward(p, self.q, self.outcome_share), episode_done=True, next_messages=[], metrics=metrics, logs={"question_id": self.q.id, "forecast": str(p)})
+        return MessageStepResult(reward=reward(p, self.q), episode_done=True, next_messages=[], metrics=metrics, logs={"question_id": self.q.id, "forecast": str(p)})
 
 
 @dataclass(frozen=True)
@@ -41,25 +41,25 @@ class ForecastGroup(EnvGroupBuilder):
     q: Question
     renderer: Renderer
     size: int
-    outcome_share: float
+    hints: bool
 
     async def make_envs(self) -> Sequence[Env]:
-        return [EnvFromMessageEnv(renderer=self.renderer, message_env=ForecastEnv(self.q, self.outcome_share), failed_parse_reward=INVALID, context_overflow_reward=INVALID) for _ in range(self.size)]
+        return [EnvFromMessageEnv(renderer=self.renderer, message_env=ForecastEnv(self.q, self.hints), failed_parse_reward=INVALID, context_overflow_reward=INVALID) for _ in range(self.size)]
 
     def logging_tags(self) -> list[str]:
         return [self.q.family]
 
 
 class ForecastDataset(RLDataset):
-    def __init__(self, qs: Sequence[Question], batch: int, size: int, renderer: Renderer, outcome_share: float):
-        self.qs, self.batch, self.size, self.renderer, self.outcome_share = tuple(qs), batch, size, renderer, outcome_share
+    def __init__(self, qs: Sequence[Question], batch: int, size: int, renderer: Renderer, hints: bool):
+        self.qs, self.batch, self.size, self.renderer, self.hints = tuple(qs), batch, size, renderer, hints
 
     def __len__(self) -> int:
         return math.ceil(len(self.qs) / self.batch)
 
     def get_batch(self, index: int) -> Sequence[EnvGroupBuilder]:
         assert 0 <= index < len(self), index
-        return [ForecastGroup(q, self.renderer, self.size, self.outcome_share) for q in self.qs[index * self.batch:(index + 1) * self.batch]]
+        return [ForecastGroup(q, self.renderer, self.size, self.hints) for q in self.qs[index * self.batch:(index + 1) * self.batch]]
 
 
 def training_mix(data: Path, families: Sequence[str], each: int, held_out: int, seed: int) -> tuple[list[Question], list[Question]]:
@@ -89,7 +89,7 @@ class ForecastDatasetBuilder(RLDatasetBuilder):
     check_each: int
     batch: int
     group_size: int
-    outcome_share: float
+    hints: bool = True
     seed: int = 0
 
     def get_renderer(self) -> Renderer | None:
@@ -97,5 +97,5 @@ class ForecastDatasetBuilder(RLDatasetBuilder):
 
     async def __call__(self) -> tuple[ForecastDataset, ForecastDataset]:
         train, check = training_mix(Path(self.data).expanduser(), self.families, self.questions_each, self.check_each, self.seed)
-        return (ForecastDataset(train, self.batch, self.group_size, self.renderer, self.outcome_share),
-                ForecastDataset(check, self.batch, 2, self.renderer, 1.0))
+        return (ForecastDataset(train, self.batch, self.group_size, self.renderer, self.hints),
+                ForecastDataset(check, self.batch, 2, self.renderer, self.hints))
