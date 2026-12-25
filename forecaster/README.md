@@ -78,6 +78,18 @@ Run 1 trained on `costs` and `eu_imports` for 88 steps with no forecasts shown, 
 - Run 2 changed the forecasts, the reward and the question sets at once, so these runs cannot say which mattered.
 - Each is one run and 300 questions. The full test sets have not been used.
 
+## How untrained Inkling 2 Small does
+
+The same 300 questions a set, forecasts shown, one reply each, 25 December 2026. About $1 in all.
+
+| Test | Small, untrained | Against untrained Mini (95% range) | Against Mini run 2 (95% range) | Against trees (95% range) |
+| --- | --- | --- | --- | --- |
+| `costs` | -0.373 | +0.021 (-0.000 to +0.045) | -0.010 (-0.046 to +0.023) | +0.063 (+0.025 to +0.101) |
+| `eu_imports` | -0.359 | +0.009 (-0.004 to +0.021) | -0.007 (-0.017 to +0.005) | -0.009 (-0.021 to +0.004) |
+| `farm_prices` | -0.370 | +0.028 (+0.008 to +0.064) | +0.002 (-0.018 to +0.028) | +0.030 (+0.001 to +0.075) |
+
+Untrained Small does about as well as trained Mini. Neither adds anything to the trees on `eu_imports`, even averaged with them.
+
 ## Run it
 
 ```bash
